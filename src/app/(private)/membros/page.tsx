@@ -96,7 +96,6 @@ function MembrosContent() {
                 <Box
                     sx={{
                         display: "flex",
-                        pt: 2,
                         gap: { xs: 3, md: 5 },
                         flexDirection: { xs: "column", md: "row" },
                     }}

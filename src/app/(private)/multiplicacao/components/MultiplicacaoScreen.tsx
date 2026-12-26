@@ -150,11 +150,29 @@ export function MultiplicacaoScreen() {
       <Box
         sx={{
           display: "flex",
-          justifyContent: "flex-end",
           flexDirection: { xs: "column", md: "row" },
+          alignItems: { xs: "stretch", md: "center" },
+          gap: { xs: 2, md: "300px" },
           mb: 3,
         }}
       >
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+            gap: 2,
+            flex: 1,
+            minWidth: 0,
+          }}
+        >
+          <ResumoCard label="Membros na celula" value={membros.length} />
+          <ResumoCard label="Multiplicacoes registradas" value={multiplicacoes.length} />
+          <ResumoCard
+            label="Membros em processo"
+            value={multiplicacoes.reduce((total, item) => total + item.totalMembros, 0)}
+          />
+        </Box>
+
         <Button
           variant="contained"
           startIcon={<IconPlus size={18} />}
@@ -171,26 +189,12 @@ export function MultiplicacaoScreen() {
             textTransform: "none",
             px: 2.5,
             flexShrink: 0,
+            alignSelf: { xs: "stretch", md: "center" },
+            whiteSpace: "nowrap",
           }}
         >
-          Nova multiplicacao
+          Nova multiplicação
         </Button>
-      </Box>
-
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "260px 1fr 1fr" },
-          gap: 2,
-          mb: 3,
-        }}
-      >
-        <ResumoCard label="Membros na celula" value={membros.length} />
-        <ResumoCard label="Multiplicacoes registradas" value={multiplicacoes.length} />
-        <ResumoCard
-          label="Membros em processo"
-          value={multiplicacoes.reduce((total, item) => total + item.totalMembros, 0)}
-        />
       </Box>
 
       {multiplicacoes.length === 0 ? (

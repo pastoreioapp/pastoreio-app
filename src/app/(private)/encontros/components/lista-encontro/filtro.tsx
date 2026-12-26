@@ -6,6 +6,7 @@ import { IconPlus } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import type { Encontro } from "@/modules/celulas/domain/encontro";
 import { EncontroListItem } from "./encontroListItem";
+import { MASTER_DETAIL_SEARCH_TEXT_FIELD_SX } from "@/ui/utils/masterDetailSearchField";
 import { theme } from "@/ui/utils/theme";
 
 export function Filtro({
@@ -49,29 +50,7 @@ export function Filtro({
                     placeholder="Pesquisar encontros"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    sx={{
-                        flex: 1,
-                        height: "40px",
-                        "& .MuiOutlinedInput-root": {
-                            height: "40px",
-                            backgroundColor: theme.palette.surface.input,
-                            borderRadius: 2,
-                            "& fieldset": {
-                                borderColor: theme.palette.border.input,
-                            },
-                            "&:hover fieldset": {
-                                borderColor: theme.palette.border.hover,
-                            },
-                            "&.Mui-focused fieldset": {
-                                borderColor: theme.palette.primary.main,
-                            },
-                            "& .MuiInputBase-input::placeholder": {
-                                color: theme.palette.text.placeholder,
-                                opacity: 1,
-                                fontSize: ".9rem",
-                            },
-                        },
-                    }}
+                    sx={MASTER_DETAIL_SEARCH_TEXT_FIELD_SX}
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">

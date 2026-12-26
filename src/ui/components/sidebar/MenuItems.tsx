@@ -55,7 +55,12 @@ const MENU_ITEM_ICONS: Record<AppRoutePath, MenuIconType> = {
 
 const MENU_SECTIONS: {
   title: string;
-  items: { href: AppRoutePath; label?: string; description: string }[];
+  items: {
+    href: AppRoutePath;
+    label?: string;
+    description: string;
+    hiddenInMenu?: boolean;
+  }[];
 }[] = [
   {
     title: "Minha célula",
@@ -74,7 +79,12 @@ const MENU_SECTIONS: {
       { href: "/secretaria/usuarios", label: "Gerenciar usuários", description: "Contas, papéis e acesso ao sistema" },
       { href: "/secretaria/grupos", label: "Gerenciar grupos", description: "Estrutura hierárquica e organograma" },
       { href: "/secretaria/trajetoria", label: "Gerenciar trajetória", description: "Fases e passos da trajetória da igreja" },
-      { href: "/secretaria/multiplicacoes", label: "Solicitações", description: "Aprove ou rejeite multiplicações" },
+      {
+        href: "/secretaria/multiplicacoes",
+        label: "Solicitações de Multiplicação",
+        description: "Aprove ou rejeite solicitações de multiplicação",
+        hiddenInMenu: true,
+      },
     ],
   },
 ];
@@ -95,20 +105,38 @@ function getAccessibleMenuItems(
   );
 }
 
-export function getAccessibleMenuSections(
+function resolveMenuSectionItems(
   userRoles: readonly string[] | undefined,
-): MenuSectionType[] {
+  includeHiddenInMenu: boolean,
+): MenuItemType[] {
   const byPath = new Map(
     getAccessibleMenuItems(userRoles).map((item) => [item.href, item]),
   );
 
-  return MENU_SECTIONS.map(({ title, items }) => ({
-    title,
-    items: items.flatMap(({ href, label, description }) => {
+  return MENU_SECTIONS.flatMap(({ items }) =>
+    items.flatMap(({ href, label, description, hiddenInMenu }) => {
+      if (hiddenInMenu && !includeHiddenInMenu) return [];
       const item = byPath.get(href);
       return item
         ? [{ ...item, title: label ?? item.title, headerTitle: item.title, description }]
         : [];
+    }),
+  );
+}
+
+export function getAccessibleMenuSections(
+  userRoles: readonly string[] | undefined,
+): MenuSectionType[] {
+  const byPath = new Map(
+    resolveMenuSectionItems(userRoles, false).map((item) => [item.href, item]),
+  );
+
+  return MENU_SECTIONS.map(({ title, items }) => ({
+    title,
+    items: items.flatMap(({ href, hiddenInMenu }) => {
+      if (hiddenInMenu) return [];
+      const item = byPath.get(href);
+      return item ? [item] : [];
     }),
   })).filter((section) => section.items.length > 0);
 }
@@ -118,7 +146,7 @@ export function getCurrentPage(
   pathname: string,
   userRoles: readonly string[] | undefined,
 ): MenuItemType | undefined {
-  return getAccessibleMenuSections(userRoles)
-    .flatMap(({ items }) => items)
-    .find(({ href }) => pathname === href || pathname.startsWith(`${href}/`));
+  return resolveMenuSectionItems(userRoles, true).find(
+    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+  );
 }

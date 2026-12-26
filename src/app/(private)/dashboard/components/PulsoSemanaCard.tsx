@@ -2,11 +2,12 @@
 
 import { Box, Button, Chip, Tooltip, Typography } from "@mui/material";
 import { IconTrendingDown, IconTrendingUp } from "@tabler/icons-react";
+import { LancarFrequenciaAtalhoButton } from "./LancarFrequenciaAtalhoButton";
 import type {
     PulsoSemanaResult,
     TendenciaDirecao,
 } from "@/modules/celulas/application/dashboard-dtos";
-import { BRAND, BRAND_HOVER, CARD_STYLE, DANGER, SUCCESS, WARNING, FOCUS_OUTLINE } from "../lib/tokens";
+import { BRAND, CARD_STYLE, DANGER, SUCCESS, WARNING, FOCUS_OUTLINE } from "../lib/tokens";
 import { rotularTendencia } from "../lib/tendencia-labels";
 import { MiniChart } from "./MiniChart";
 import { alpha } from "@mui/material/styles";
@@ -15,6 +16,7 @@ import { theme } from "@/ui/utils/theme";
 type Props = {
     pulso: PulsoSemanaResult;
     onVerDetalhes?: () => void;
+    onLancarFrequencia?: () => void;
 };
 
 const TENDENCIA_CORES: Record<TendenciaDirecao, string> = {
@@ -94,7 +96,11 @@ function KpiTile({ label, valor, accent }: { label: string; valor: number; accen
     );
 }
 
-export function PulsoSemanaCard({ pulso, onVerDetalhes }: Props) {
+export function PulsoSemanaCard({
+    pulso,
+    onVerDetalhes,
+    onLancarFrequencia,
+}: Props) {
     const headerId = "pulso-semana-titulo";
 
     if (pulso.historico.length === 0) {
@@ -127,24 +133,11 @@ export function PulsoSemanaCard({ pulso, onVerDetalhes }: Props) {
                 <Typography sx={{ color: "text.secondary", fontSize: "0.9rem" }}>
                     Sem encontros registrados ainda
                 </Typography>
-                <Button
-                    variant="contained"
-                    onClick={onVerDetalhes}
-                    sx={{
-                        textTransform: "none",
-                        bgcolor: BRAND,
-                        color: theme.palette.common.white,
-                        fontWeight: 700,
-                        fontSize: "0.8rem",
-                        px: 2,
-                        py: 1.25,
-                        borderRadius: 2,
-                        "&:hover": { bgcolor: BRAND_HOVER },
-                        ...FOCUS_OUTLINE,
-                    }}
-                >
-                    Lançar primeiro encontro
-                </Button>
+                <LancarFrequenciaAtalhoButton
+                    onClick={onLancarFrequencia ?? onVerDetalhes}
+                    label="Lançar primeiro encontro"
+                    size="large"
+                />
             </Box>
         );
     }
@@ -248,23 +241,25 @@ export function PulsoSemanaCard({ pulso, onVerDetalhes }: Props) {
                         </Box>
                     </Tooltip>
 
+                    <LancarFrequenciaAtalhoButton onClick={onLancarFrequencia} />
+
                     <Button
-                        variant="contained"
+                        variant="outlined"
                         onClick={onVerDetalhes}
                         sx={{
                             textTransform: "none",
-                            bgcolor: BRAND,
-                            color: theme.palette.common.white,
-                            fontWeight: 700,
+                            color: BRAND,
+                            borderColor: alpha(theme.palette.primary.main, 0.3),
+                            bgcolor: theme.palette.background.paper,
+                            fontWeight: 600,
                             fontSize: "0.8rem",
                             px: 2,
-                            py: 1.25,
+                            py: 1.1,
                             borderRadius: 2,
-                            boxShadow: `0 1px 2px ${alpha(theme.palette.common.black, 0.05)}`,
-                            mt: { xs: 0.5, md: "auto" },
+                            mt: { xs: 0, md: "auto" },
                             "&:hover": {
-                                bgcolor: BRAND_HOVER,
-                                boxShadow: `0 1px 2px ${alpha(theme.palette.common.black, 0.08)}`,
+                                borderColor: BRAND,
+                                bgcolor: alpha(theme.palette.primary.main, 0.06),
                             },
                             ...FOCUS_OUTLINE,
                         }}

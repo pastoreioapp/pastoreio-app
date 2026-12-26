@@ -4,12 +4,14 @@ import {
     MembroAtencaoItem,
 } from "./MembroAtencaoItem";
 import type { MembroAtencao, Severidade } from "./MembroAtencaoItem";
+import { NovoMembroAtalhoButton } from "./NovoMembroAtalhoButton";
 import { CARD_STYLE, DANGER } from "../lib/tokens";
 import { alpha } from "@mui/material/styles";
 import { theme } from "@/ui/utils/theme";
 
 type Props = {
     membros: MembroAtencao[];
+    onNovoMembro?: () => void;
     onVerFicha?: (id: string) => void;
     onEnviarMensagem?: (id: string) => void;
     onRegistrarPastoreio?: (id: string) => void;
@@ -35,6 +37,7 @@ function ordenarPorSeveridade(membros: MembroAtencao[]): MembroAtencao[] {
 
 export function MembrosAtencaoCard({
     membros,
+    onNovoMembro,
     onVerFicha,
     onEnviarMensagem,
     onRegistrarPastoreio,
@@ -57,42 +60,55 @@ export function MembrosAtencaoCard({
                 gap: 2.5,
             }}
         >
-            <Box>
-                <Typography
-                    id={headerId}
-                    component="h2"
-                    sx={{
-                        fontSize: { xs: "1.05rem", md: "1.2rem" },
-                        fontWeight: 600,
-                        color: theme.palette.text.title,
-                        lineHeight: 1.3,
-                    }}
-                >
-                    Membros que precisam de atenção
-                </Typography>
-                <Typography
-                    sx={{
-                        mt: 0.5,
-                        fontSize: "0.8rem",
-                        color: "text.secondary",
-                    }}
-                >
-                    {membros.length === 0
-                        ? "Foque aqui primeiro para cuidar da sua célula"
-                        : `${membros.length} ${membros.length === 1 ? "membro precisa" : "membros precisam"} de atenção`}
-                    {criticos > 0 && (
-                        <Typography
-                            component="span"
-                            sx={{ fontSize: "0.8rem", color: DANGER, fontWeight: 600 }}
-                        >
-                            {" "}({criticos} {criticos === 1 ? "crítico" : "críticos"})
-                        </Typography>
-                    )}
-                </Typography>
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                    gap: 1.5,
+                    flexWrap: { xs: "wrap", sm: "nowrap" },
+                }}
+            >
+                <Box sx={{ minWidth: 0, flex: 1 }}>
+                    <Typography
+                        id={headerId}
+                        component="h2"
+                        sx={{
+                            fontSize: { xs: "1.05rem", md: "1.2rem" },
+                            fontWeight: 600,
+                            color: theme.palette.text.title,
+                            lineHeight: 1.3,
+                        }}
+                    >
+                        Membros que precisam de atenção
+                    </Typography>
+                    <Typography
+                        sx={{
+                            mt: 0.5,
+                            fontSize: "0.8rem",
+                            color: "text.secondary",
+                        }}
+                    >
+                        {membros.length === 0
+                            ? "Foque aqui primeiro para cuidar da sua célula"
+                            : `${membros.length} ${membros.length === 1 ? "membro precisa" : "membros precisam"} de atenção`}
+                        {criticos > 0 && (
+                            <Typography
+                                component="span"
+                                sx={{ fontSize: "0.8rem", color: DANGER, fontWeight: 600 }}
+                            >
+                                {" "}({criticos} {criticos === 1 ? "crítico" : "críticos"})
+                            </Typography>
+                        )}
+                    </Typography>
+                </Box>
+                {onNovoMembro && membros.length > 0 && (
+                    <NovoMembroAtalhoButton onClick={onNovoMembro} />
+                )}
             </Box>
 
             {membros.length === 0 ? (
-                <MembroAtencaoEmpty />
+                <MembroAtencaoEmpty onNovoMembro={onNovoMembro} />
             ) : (
                 <Box
                     component="ul"

@@ -30,6 +30,8 @@ import { GrupoDetalhePanel } from "./GrupoDetalhePanel";
 import { ModalGrupo } from "./ModalGrupo";
 import { ModalVincularCelulas } from "./ModalVincularCelulas";
 import { OrganogramaGruposFlow } from "./OrganogramaGruposFlow";
+import { MasterDetailEmptyState } from "@/ui/components/layout/MasterDetailEmptyState";
+import { MASTER_DETAIL_SEARCH_TEXT_FIELD_SX } from "@/ui/utils/masterDetailSearchField";
 import { theme } from "@/ui/utils/theme";
 
 const STYLE_TAB = {
@@ -143,24 +145,7 @@ export function GruposScreen() {
                     placeholder="Pesquisar grupos"
                     value={busca}
                     onChange={(e) => setBusca(e.target.value)}
-                    sx={{
-                      flex: 1,
-                      "& .MuiOutlinedInput-root": {
-                        height: 40,
-                        backgroundColor: theme.palette.surface.input,
-                        borderRadius: 2,
-                        "& fieldset": { borderColor: theme.palette.border.input },
-                        "&:hover fieldset": { borderColor: theme.palette.border.hover },
-                        "&.Mui-focused fieldset": {
-                          borderColor: theme.palette.primary.main,
-                        },
-                        "& .MuiInputBase-input::placeholder": {
-                          color: theme.palette.text.placeholder,
-                          opacity: 1,
-                          fontSize: ".9rem",
-                        },
-                      },
-                    }}
+                    sx={MASTER_DETAIL_SEARCH_TEXT_FIELD_SX}
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
@@ -252,29 +237,17 @@ export function GruposScreen() {
                     recarregar={recarregar}
                   />
                 ) : (
-                  <Box
-                    sx={{
-                      border: `2px dashed ${theme.palette.border.dashed}`,
-                      width: "100%",
-                      height: "100%",
-                      minHeight: 280,
-                      borderRadius: 3,
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      gap: 2,
-                    }}
+                  <MasterDetailEmptyState
+                    icon={
+                      <IconHierarchy
+                        size={48}
+                        stroke={1.5}
+                        color={theme.palette.text.secondary}
+                      />
+                    }
                   >
-                    <IconHierarchy
-                      size={48}
-                      stroke={1.5}
-                      color={theme.palette.text.secondary}
-                    />
-                    <Typography sx={{ color: "text.secondary", fontSize: "16px" }}>
-                      Selecione um grupo para ver os detalhes
-                    </Typography>
-                  </Box>
+                    Selecione um grupo para ver os detalhes
+                  </MasterDetailEmptyState>
                 )}
               </Box>
             ) : null}

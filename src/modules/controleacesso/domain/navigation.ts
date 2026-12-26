@@ -70,7 +70,7 @@ export const APP_ROUTE_ACCESS: RouteAccessConfig[] = [
     allowedRoles: SECRETARIA_ROLES,
   },
   {
-    title: "Solicitações de multiplicação",
+    title: "Solicitações de Multiplicação",
     href: "/secretaria/multiplicacoes",
     allowedRoles: SECRETARIA_ROLES,
   },

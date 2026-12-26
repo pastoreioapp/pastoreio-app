@@ -23,6 +23,7 @@ import {
   IconPencil,
   IconUserSearch,
 } from "@tabler/icons-react";
+import { MasterDetailEmptyState } from "@/ui/components/layout/MasterDetailEmptyState";
 import { enqueueSnackbar } from "notistack";
 import {
   inativarUsuario,
@@ -105,25 +106,12 @@ function InformacoesGroup({
 
 function MensagemNenhumaConta() {
   return (
-    <Box
-      sx={{
-        border: `2px dashed ${theme.palette.border.dashed}`,
-        width: "100%",
-        height: "100%",
-        minHeight: 320,
-        borderRadius: 3,
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: 2,
-      }}
+    <MasterDetailEmptyState
+      minHeight={320}
+      icon={<IconUserSearch size={48} stroke={1.5} color={theme.palette.text.secondary} />}
     >
-      <IconUserSearch size={48} stroke={1.5} color={theme.palette.text.secondary} />
-      <Typography sx={{ color: "text.secondary", fontSize: "16px" }}>
-        Selecione uma conta para ver os detalhes
-      </Typography>
-    </Box>
+      Selecione uma conta para ver os detalhes
+    </MasterDetailEmptyState>
   );
 }
 

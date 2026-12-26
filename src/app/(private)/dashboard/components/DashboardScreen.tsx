@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Box } from "@mui/material";
 import { enqueueSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
-import { DashboardHeader } from "./DashboardHeader";
 import { SaudeCelulaCard } from "./SaudeCelulaCard";
 import { SaudeCelulaDetalhesModal } from "./SaudeCelulaDetalhesModal";
 import { MetasCelulaCard } from "./MetasCelulaCard";
@@ -84,13 +83,10 @@ export function DashboardScreen() {
 
     return (
         <Box>
-            <DashboardHeader
-                onLancarFrequencia={handleLancarFrequencia}
-                onRegistrarMembro={handleCadastrarMembro}
-            />
-
             <Box
                 sx={{
+                    position: "relative",
+                    zIndex: 1,
                     display: "grid",
                     gap: { xs: 2, md: 3 },
                     gridTemplateColumns: {
@@ -156,6 +152,7 @@ export function DashboardScreen() {
                     ) : (
                         <MembrosAtencaoCard
                             membros={membros}
+                            onNovoMembro={handleCadastrarMembro}
                             onVerFicha={handleVerFicha}
                             onEnviarMensagem={handleEnviarMensagem}
                             onRegistrarPastoreio={handleRegistrarPastoreio}
@@ -174,6 +171,7 @@ export function DashboardScreen() {
                         <PulsoSemanaCard
                             pulso={pulso}
                             onVerDetalhes={handleVerDetalhesPulso}
+                            onLancarFrequencia={handleLancarFrequencia}
                         />
                     ) : null}
                 </Box>

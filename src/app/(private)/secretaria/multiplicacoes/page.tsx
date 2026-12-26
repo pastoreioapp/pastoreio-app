@@ -6,7 +6,7 @@ import { MultiplicacoesSecretariaScreen } from "./components/MultiplicacoesSecre
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Solicitações de multiplicação",
+  title: "Solicitações de Multiplicação",
   description: "Deliberação das multiplicações pela Secretaria",
 };
 

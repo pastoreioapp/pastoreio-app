@@ -77,14 +77,10 @@ export function PrivateShell({ children }: { children: ReactNode }) {
               flexDirection: "column",
               minWidth: 0,
               minHeight: 0,
-              // Sobe sobre o banner, deixando a paisagem aparecer nas laterais.
+              // Sobe sobre o banner; o conteúdo define fundo opaco nos cards.
               mt: currentPage ? { xs: -6, md: -9 } : 0,
-              mx: { xs: 1, sm: 1.5, md: 3 },
-              px: { xs: 1.5, sm: 2, md: 2 },
-              pt: { xs: 2.5, md: 3 },
-              pb: { xs: 2.5, sm: 4, md: 5 },
-              backgroundColor: theme.palette.background.paper,
-              borderRadius: "16px 16px 0 0",
+              mx: { xs: 1.5, sm: 2, md: 3 },
+              pb: { xs: 2.5, sm: 3, md: 4 },
             }}
           >
             {children}

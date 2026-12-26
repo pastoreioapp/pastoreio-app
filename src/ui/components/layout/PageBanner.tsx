@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import { SimbolosPaisagem } from "@/ui/components/paisagem/SimbolosPaisagem";
 import { theme } from "@/ui/utils/theme";
 
@@ -82,6 +83,8 @@ function PaisagemBanner() {
 }
 
 export function PageBanner({ titulo, descricao }: Props) {
+    const paper = theme.palette.background.paper;
+
     return (
         <Box
             sx={{
@@ -96,7 +99,20 @@ export function PageBanner({ titulo, descricao }: Props) {
             }}
         >
             <PaisagemBanner />
-            <Box sx={{ position: "relative" }}>
+            <Box
+                aria-hidden
+                sx={{
+                    position: "absolute",
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: { xs: 70, md: 100 },
+                    pointerEvents: "none",
+                    // zIndex: 1,
+                    background: `linear-gradient(180deg, transparent 0%, ${paper} 50%, ${paper} 100%)`,
+                }}
+            />
+            <Box sx={{ position: "relative", zIndex: 2 }}>
                 <Typography
                     component="h1"
                     sx={{

@@ -25,7 +25,9 @@ import {
 } from "@mui/material";
 import { Search } from "@mui/icons-material";
 import {
+  IconAlertTriangle,
   IconEye,
+  IconGitPullRequest,
   IconPlus,
 } from "@tabler/icons-react";
 import { enqueueSnackbar } from "notistack";
@@ -42,6 +44,7 @@ import type {
   CreateCelulaDto,
 } from "@/modules/celulas/application/dtos";
 import { useCelulas } from "../hooks/useCelulas";
+import { useMultiplicacoesEmAnalisePendentesCount } from "../hooks/useMultiplicacoesEmAnalisePendentesCount";
 import { ModalCadastroCelula } from "./ModalCadastroCelula";
 import { alpha } from "@mui/material/styles";
 import { theme } from "@/ui/utils/theme";
@@ -132,6 +135,8 @@ function filterCelulas(
 export function CelulasScreen() {
   const router = useRouter();
   const { celulas, loading, erro, criarCelula } = useCelulas();
+  const { pendentes: multiplicacoesPendentes } =
+    useMultiplicacoesEmAnalisePendentesCount();
   const [search, setSearch] = useState("");
   const [statusFiltro, setStatusFiltro] = useState<StatusFiltro>(TODOS);
   const [categoriaFiltro, setCategoriaFiltro] = useState<CategoriaFiltro>(TODOS);
@@ -185,21 +190,14 @@ export function CelulasScreen() {
         minHeight: 0,
         display: "flex",
         flexDirection: "column",
+        position: "relative",
+        zIndex: 1,
+        bgcolor: theme.palette.background.paper,
+        borderRadius: 3,
+        px: { xs: 2, md: 2.5 },
+        py: { xs: 2, md: 3 },
       }}
     >
-      <Typography
-        component="h2"
-        sx={{
-          fontSize: { xs: "1.1rem", md: "1.25rem" },
-          fontWeight: 700,
-          color: theme.palette.text.primary,
-          mb: 3,
-          flexShrink: 0,
-        }}
-      >
-        Listagem de Células
-      </Typography>
-
       <Stack
         direction={{ xs: "column", md: "row" }}
         spacing={1.5}
@@ -276,6 +274,60 @@ export function CelulasScreen() {
             ))}
           </Select>
         </FormControl>
+
+        <Button
+          variant="outlined"
+          startIcon={<IconGitPullRequest size={18} />}
+          endIcon={
+            multiplicacoesPendentes > 0 ? (
+              <Box
+                component="span"
+                aria-hidden
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                  ml: 0.25,
+                  px: 0.75,
+                  py: 0.25,
+                  borderRadius: 1.5,
+                  bgcolor: alpha(theme.palette.status.warningMuted, 0.12),
+                  color: theme.palette.status.warningMuted,
+                  fontWeight: 700,
+                  fontSize: "0.75rem",
+                  lineHeight: 1,
+                }}
+              >
+                <IconAlertTriangle size={14} stroke={2.2} />
+                {multiplicacoesPendentes > 99 ? "99+" : multiplicacoesPendentes}
+              </Box>
+            ) : undefined
+          }
+          aria-label={
+            multiplicacoesPendentes > 0
+              ? `Solicitações de Multiplicação, ${multiplicacoesPendentes} pendentes`
+              : "Solicitações de Multiplicação"
+          }
+          onClick={() => router.push("/secretaria/multiplicacoes")}
+          sx={{
+            height: 40,
+            px: 2,
+            borderRadius: 2,
+            textTransform: "none",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+            flexShrink: 0,
+            color: theme.palette.primary.main,
+            borderColor: alpha(theme.palette.primary.main, 0.35),
+            bgcolor: theme.palette.background.paper,
+            "&:hover": {
+              borderColor: theme.palette.primary.main,
+              bgcolor: alpha(theme.palette.primary.main, 0.06),
+            },
+          }}
+        >
+          Solicitações de Multiplicação
+        </Button>
 
         <Button
           variant="contained"

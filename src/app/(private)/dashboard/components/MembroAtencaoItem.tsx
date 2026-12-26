@@ -25,6 +25,7 @@ import {
     IconUser,
 } from "@tabler/icons-react";
 import type { ReactElement } from "react";
+import { NovoMembroAtalhoButton } from "./NovoMembroAtalhoButton";
 import { BRAND, BRAND_HOVER, DANGER, WARNING, FOCUS_OUTLINE } from "../lib/tokens";
 import { alpha } from "@mui/material/styles";
 import { theme } from "@/ui/utils/theme";
@@ -293,7 +294,7 @@ export function MembroAtencaoItem({
     );
 }
 
-export function MembroAtencaoEmpty() {
+export function MembroAtencaoEmpty({ onNovoMembro }: { onNovoMembro?: () => void }) {
     return (
         <Box
             sx={{
@@ -312,8 +313,15 @@ export function MembroAtencaoEmpty() {
             <IconAlertTriangle size={40} stroke={1.5} color={theme.palette.text.secondary} />
             <Typography sx={{ color: "text.secondary", fontSize: "0.95rem" }}>
                 Não há membros destacados para atenção neste momento.
-           
             </Typography>
+            {onNovoMembro && (
+                <NovoMembroAtalhoButton
+                    onClick={onNovoMembro}
+                    label="Cadastrar novo membro"
+                    size="large"
+                    fullWidth
+                />
+            )}
         </Box>
     );
 }

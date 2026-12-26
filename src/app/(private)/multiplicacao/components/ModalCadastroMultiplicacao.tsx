@@ -196,7 +196,7 @@ export function ModalCadastroMultiplicacao({
       PaperProps={{ sx: { borderRadius: 3, overflow: "hidden" } }}
     >
       <ModalHeader
-        titulo={multiplicacao ? "Editar multiplicacao" : "Nova multiplicacao"}
+        titulo={multiplicacao ? "Editar multiplicação" : "Nova multiplicação"}
         subtitulo={`${totalSelecionados} selecionados, ${totalPermanecem} permanecem na celula atual`}
         onClose={onClose}
         tituloId="cadastro-multiplicacao-titulo"

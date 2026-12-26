@@ -121,21 +121,6 @@ export function MultiplicacoesSecretariaScreen() {
 
   return (
     <Box>
-      <Box sx={{ mb: 3 }}>
-        <Typography
-          sx={{
-            fontSize: "1.35rem",
-            fontWeight: 800,
-            color: theme.palette.text.heading,
-          }}
-        >
-          Solicitações de multiplicação
-        </Typography>
-        <Typography sx={{ color: "text.secondary", fontSize: "0.95rem", mt: 0.5 }}>
-          Analise as propostas enviadas pelas células e aprove ou rejeite cada uma.
-        </Typography>
-      </Box>
-
       {visiveis.length === 0 ? (
         <Paper
           variant="outlined"

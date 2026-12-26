@@ -7,27 +7,15 @@ import type { Encontro } from "@/modules/celulas/domain/encontro";
 import { formatarDataCompleta } from "@/ui/utils/datas";
 import { EtapasTabs } from "./etapasTabs";
 import { alpha } from "@mui/material/styles";
+import { MasterDetailEmptyState } from "@/ui/components/layout/MasterDetailEmptyState";
 import { theme } from "@/ui/utils/theme";
 
 const MensagemNenhumEncontroSelecionado = () => (
-    <Box
-        sx={{
-            border: `2px dashed ${theme.palette.border.dashed}`,
-            width: "100%",
-            height: "100%",
-            borderRadius: 3,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: 2,
-        }}
+    <MasterDetailEmptyState
+        icon={<IconCalendarEvent size={48} stroke={1.5} color={theme.palette.text.secondary} />}
     >
-        <IconCalendarEvent size={48} stroke={1.5} color={theme.palette.text.secondary} />
-        <Typography sx={{ color: "text.secondary", fontSize: "16px" }}>
-            Selecione um encontro para visualizar suas informações
-        </Typography>
-    </Box>
+        Selecione um encontro para visualizar suas informações
+    </MasterDetailEmptyState>
 );
 
 export function Informacao({

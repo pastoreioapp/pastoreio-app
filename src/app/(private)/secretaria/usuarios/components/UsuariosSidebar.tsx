@@ -17,6 +17,10 @@ import { IconPlus, IconUsers } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import type { ContaUsuarioDto } from "@/modules/controleacesso/application/dtos";
 import { Perfil } from "@/modules/controleacesso/domain/types";
+import {
+  MASTER_DETAIL_FILTER_SELECT_SX,
+  MASTER_DETAIL_SEARCH_TEXT_FIELD_SX,
+} from "@/ui/utils/masterDetailSearchField";
 import { theme } from "@/ui/utils/theme";
 import { rotuloPerfil } from "../lib/perfilLabels";
 import { UsuarioListItem } from "./UsuarioListItem";
@@ -25,20 +29,6 @@ const TODOS = "Todos";
 
 type StatusFiltro = typeof TODOS | "ativa" | "inativa";
 type PapelFiltro = typeof TODOS | Perfil;
-
-const FILTER_SELECT_SX = {
-  flex: 1,
-  minWidth: 0,
-  "& .MuiOutlinedInput-root": {
-    height: 40,
-    backgroundColor: theme.palette.surface.input,
-    borderRadius: 2,
-    "& fieldset": { borderColor: theme.palette.border.input },
-    "&:hover fieldset": { borderColor: theme.palette.border.hover },
-    "&.Mui-focused fieldset": { borderColor: theme.palette.primary.main },
-  },
-  "& .MuiInputLabel-root": { fontSize: "0.9rem" },
-};
 
 const PAPEIS_FILTRO: Perfil[] = [
   Perfil.SECRETARIA,
@@ -105,22 +95,7 @@ export function UsuariosSidebar({
           placeholder="Pesquisar usuários"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          sx={{
-            flex: 1,
-            "& .MuiOutlinedInput-root": {
-              height: 40,
-              backgroundColor: theme.palette.surface.input,
-              borderRadius: 2,
-              "& fieldset": { borderColor: theme.palette.border.input },
-              "&:hover fieldset": { borderColor: theme.palette.border.hover },
-              "&.Mui-focused fieldset": { borderColor: theme.palette.primary.main },
-              "& .MuiInputBase-input::placeholder": {
-                color: theme.palette.text.placeholder,
-                opacity: 1,
-                fontSize: ".9rem",
-              },
-            },
-          }}
+          sx={MASTER_DETAIL_SEARCH_TEXT_FIELD_SX}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -153,7 +128,7 @@ export function UsuariosSidebar({
       </Box>
 
       <Box sx={{ display: "flex", gap: 1, mt: 1.5, flexDirection: { xs: "column", sm: "row" } }}>
-        <FormControl size="small" sx={FILTER_SELECT_SX}>
+        <FormControl size="small" sx={MASTER_DETAIL_FILTER_SELECT_SX}>
           <InputLabel id="filtro-status-usuarios">Status</InputLabel>
           <Select
             labelId="filtro-status-usuarios"
@@ -166,7 +141,7 @@ export function UsuariosSidebar({
             <MenuItem value="inativa">Inativas</MenuItem>
           </Select>
         </FormControl>
-        <FormControl size="small" sx={FILTER_SELECT_SX}>
+        <FormControl size="small" sx={MASTER_DETAIL_FILTER_SELECT_SX}>
           <InputLabel id="filtro-papel-usuarios">Papel</InputLabel>
           <Select
             labelId="filtro-papel-usuarios"

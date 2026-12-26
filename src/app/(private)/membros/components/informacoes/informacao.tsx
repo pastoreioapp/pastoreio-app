@@ -6,6 +6,7 @@ import { IconArrowLeft, IconPencil, IconUserMinus, IconUserSearch } from "@table
 import type { MembroDaCelulaListItemDto } from "@/modules/celulas/application/dtos";
 import { formatarDataCompleta } from "@/ui/utils/datas";
 import { PapelCelula } from "@/modules/celulas/domain/papel-celula";
+import { MasterDetailEmptyState } from "@/ui/components/layout/MasterDetailEmptyState";
 import { InformacaoHeader } from "./informacoesHeader";
 import { InformacoesGroup } from "./informacoesGroup";
 import { EtapasTabs } from "./etapasTabs";
@@ -15,24 +16,11 @@ import { alpha } from "@mui/material/styles";
 import { theme } from "@/ui/utils/theme";
 
 const MensagemNenhumMembroSelecionado = () => (
-    <Box
-        sx={{
-            border: `2px dashed ${theme.palette.border.dashed}`,
-            width: "100%",
-            height: "100%",
-            borderRadius: 3,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: 2,
-        }}
+    <MasterDetailEmptyState
+        icon={<IconUserSearch size={48} stroke={1.5} color={theme.palette.text.secondary} />}
     >
-        <IconUserSearch size={48} stroke={1.5} color={theme.palette.text.secondary} />
-        <Typography sx={{ color: "text.secondary", fontSize: "16px" }}>
-            Selecione um membro para visualizar suas informações
-        </Typography>
-    </Box>
+        Selecione um membro para visualizar suas informações
+    </MasterDetailEmptyState>
 );
 
 const FUNCOES_DESVINCULAVEIS = [

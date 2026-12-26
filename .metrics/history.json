@@ -33,5 +33,17 @@
     "compactions": 2,
     "subagentStarts": 3,
     "usageQuality": "csv-all-rows"
+  },
+  {
+    "changeSlug": "gerenciamento-trajetoria-secretaria",
+    "generatedAt": "2026-12-26T17:33:08.581Z",
+    "tasks": "19/20",
+    "executionMs": 703430,
+    "costUsd": 0,
+    "listPriceUsd": 2.9718603999999997,
+    "tokens": 9561712,
+    "compactions": 0,
+    "subagentStarts": 6,
+    "usageQuality": "csv-all-rows"
   }
 ]

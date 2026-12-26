@@ -26,10 +26,6 @@ SUPABASE_SERVICE_ROLE_KEY=sua-service-role-key
 
 A chave de serviço fica só no servidor. Não use o prefixo `NEXT_PUBLIC_` nela. Sem essa variável, a gestão de usuários da Secretaria não lista nem cria contas.
 
-Antes de publicar, rode o diagnóstico `migrations/diagnostico_usuarios_secretaria.sql` e aplique `migrations/08-gerenciamento_usuarios_secretaria.sql`, que acrescenta `user_profiles.ativo`. A migration só altera estrutura.
-
-Para a gestão da trajetória pastoral, rode `migrations/diagnostico_trajetoria_secretaria.sql` e aplique `migrations/09-gerenciamento_trajetoria_secretaria.sql` (índice de trajetória ativa única e `NOT NULL` em `ordem` e `trajetoria_id`). Publique o app só depois do bloco que protege as conclusões (`registrarAlteracoes` no formulário de membro).
-
 2. Instale as dependências e rode o servidor:
 
 ```bash

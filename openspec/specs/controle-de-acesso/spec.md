@@ -76,8 +76,8 @@ A recuperação de senha MUST ocorrer por e-mail, mesmo para quem entra por tele
 O papel Secretaria MUST conceder acesso completo às funcionalidades e telas do módulo de Secretaria. Sem outro papel que autorize outra área, esse acesso fica restrito a esse módulo.
 
 #### Scenario: Secretaria em todas as áreas do módulo
-- **WHEN** uma pessoa apenas com o papel Secretaria acessa a gestão de células, a gestão de grupos, as solicitações de multiplicação e a gestão de usuários
-- **THEN** o sistema autoriza as quatro áreas.
+- **WHEN** uma pessoa apenas com o papel Secretaria acessa a gestão de células, a gestão de grupos, a gestão da trajetória, as solicitações de multiplicação e a gestão de usuários
+- **THEN** o sistema autoriza as cinco áreas.
 
 #### Scenario: Secretaria sem acesso à célula
 - **WHEN** uma pessoa apenas com o papel Secretaria tenta abrir Membros ou Encontros pelo endereço
@@ -88,7 +88,7 @@ O papel Secretaria MUST conceder acesso completo às funcionalidades e telas do 
 O sistema MUST permitir o acesso a uma área quando pelo menos um perfil da conta a autorizar, inclusive no acesso direto.
 
 - Somente líder e auxiliar têm acesso à Central da célula, Membros, Organograma, Encontros e Multiplicação.
-- Somente Secretaria e Administrador da Igreja têm acesso à gestão de células, de grupos com o organograma da igreja, de usuários e à deliberação das multiplicações, em todas as células e grupos.
+- Somente Secretaria e Administrador da Igreja têm acesso à gestão de células, grupos e organograma da igreja, trajetória e usuários e à deliberação das multiplicações, em todas as células e grupos.
 - O perfil Membro, isoladamente, não concede essas permissões.
 
 #### Scenario: Permissões acumuladas
@@ -96,7 +96,7 @@ O sistema MUST permitir o acesso a uma área quando pelo menos um perfil da cont
 - **THEN** o perfil Secretaria autoriza a consulta, independentemente da ordem dos perfis.
 
 #### Scenario: Liderança sem permissão administrativa
-- **WHEN** um líder ou auxiliar sem perfil Secretaria nem Administrador da Igreja tenta acessar a gestão de células ou de grupos
+- **WHEN** um líder ou auxiliar sem perfil Secretaria nem Administrador da Igreja tenta acessar a gestão de células, de grupos ou da trajetória
 - **THEN** o sistema recusa o acesso.
 
 #### Scenario: Secretaria sem perfil de liderança
@@ -137,7 +137,7 @@ O sistema MUST definir a tela inicial da sessão conforme os perfis da conta.
 
 ### Requirement: [Perfis] Verificação nas operações da Secretaria
 
-O sistema MUST conferir `[Perfis] Permissões por perfil` em cada consulta e alteração da gestão de células, da gestão de grupos, da deliberação de multiplicações e da gestão de usuários, inclusive em operações diretas.
+O sistema MUST conferir `[Perfis] Permissões por perfil` em cada consulta e alteração da gestão de células, da gestão de grupos, da gestão da trajetória, da deliberação de multiplicações e da gestão de usuários, inclusive em operações diretas.
 
 #### Scenario: Operação sem permissão
 - **WHEN** uma pessoa apenas com o perfil Líder aciona diretamente a transferência de um membro
@@ -150,6 +150,10 @@ O sistema MUST conferir `[Perfis] Permissões por perfil` em cada consulta e alt
 #### Scenario: Alteração de papéis sem permissão
 - **WHEN** uma pessoa apenas com o perfil Líder aciona diretamente a atribuição do papel Secretaria a uma conta
 - **THEN** o sistema recusa a operação e os papéis da conta não mudam.
+
+#### Scenario: Alteração da trajetória sem permissão
+- **WHEN** uma pessoa apenas com o perfil Líder aciona diretamente a exclusão de um passo
+- **THEN** o sistema recusa a operação e a trajetória não muda.
 
 ### Requirement: [Sessão] Célula da sessão
 

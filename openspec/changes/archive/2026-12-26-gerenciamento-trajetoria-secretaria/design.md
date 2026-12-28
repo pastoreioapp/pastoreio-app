@@ -169,7 +169,7 @@ Nenhuma linha muda. No ambiente consultado, os dados já atendem às restriçõe
 - [Renomear um passo muda o sentido de conclusões antigas] → Aviso no `ModalPasso`. A decisão é da Secretaria.
 - [Um passo marcado e excluído enquanto o formulário estava aberto é descartado sem aviso próprio] → Aceito por ser raro. A ficha recarrega ao salvar e mostra o resultado.
 - [Duas pessoas criando ao mesmo tempo podem gerar a mesma `ordem`] → O desempate por `id` mantém a lista estável, e a próxima reordenação corrige.
-- [Sem RLS, uma conta autenticada pode alterar a trajetória direto pela Data API] → Risco já existente e compartilhado com `grupos`. Registrar em `docs/baseline/pendencias.md`.
+- [Sem RLS, uma conta autenticada pode alterar a trajetória direto pela Data API] → Risco já existente e compartilhado com `grupos`. Registrar em `openspec/pendencias.md`.
 
 ## Migration Plan
 

@@ -7,9 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "metrics": "node scripts/metrics/run.mjs",
-    "metrics:history": "node scripts/metrics/run.mjs history",
-    "metrics:test": "node --test scripts/metrics/**/*.test.mjs"
+    "metrics": "node .metrics/scripts/run.mjs",
+    "metrics:history": "node .metrics/scripts/run.mjs history",
+    "metrics:test": "node --test .metrics/scripts/**/*.test.mjs"
   },
   "dependencies": {
     "@date-io/dayjs": "^3.2.0",

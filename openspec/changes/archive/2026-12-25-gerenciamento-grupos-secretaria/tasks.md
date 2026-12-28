@@ -32,7 +32,7 @@
 ## 5. Integração
 
 - [x] 5.1 Percorrer com a conta da Secretaria: montar a cadeia completa até um Setor, vincular células, mover um Distrito entre Campi, realocar células, excluir grupos vazios de baixo para cima e aprovar uma multiplicação de célula com grupo. Depende dos blocos 3 e 4. Verificar: cada passo aparece igual na estrutura, no organograma e no detalhe da célula, e a nova célula nasce no grupo da origem.
-- [x] 5.2 Atualizar `README.md`, com a rota, as actions e a migration, e `docs/baseline/pendencias.md`, retirando a decisão pendente sobre grupos e registrando o que ficou fora de escopo. Verificar: os dois arquivos correspondem ao que foi entregue.
+- [x] 5.2 Atualizar `README.md`, com a rota, as actions e a migration, e `openspec/pendencias.md`, retirando a decisão pendente sobre grupos e registrando o que ficou fora de escopo. Verificar: os dois arquivos correspondem ao que foi entregue.
 - [x] 5.3 Rodar `npm run lint`, `npx tsc --noEmit` e `npm run build`. Verificar: os três terminam sem erro.
 
 ## Workflow follow-up

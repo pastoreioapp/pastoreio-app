@@ -32,7 +32,7 @@ Retomada de apply sem comando explícito no prompt (quando há mais de um change
 
 ## Coleta automática (hooks)
 
-Arquivo [`.cursor/hooks.json`](../../.cursor/hooks.json) chama `scripts/metrics/collector.mjs` nos eventos:
+Arquivo [`.cursor/hooks.json`](../../.cursor/hooks.json) chama `.metrics/scripts/collector.mjs` nos eventos:
 
 - `beforeSubmitPrompt` — inicia turno em apply (`/openspec-apply-change`, `/opsx:apply`, `openspec apply`, skill anexada) e continua o mesmo change nos prompts seguintes da conversa; na primeira apply do change grava o HEAD em `.metrics/git-baselines.json`
 - `subagentStart` / `subagentStop` — orquestração

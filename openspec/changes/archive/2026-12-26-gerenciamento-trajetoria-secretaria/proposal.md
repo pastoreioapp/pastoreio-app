@@ -22,7 +22,7 @@ A trajetória da igreja já está no banco e já aparece na ficha das pessoas, m
 - Ligar passos a cursos. `cursos: [Cursos] Independência da trajetória e da célula` continua valendo, e `passos.curso_id` segue sem uso.
 - Descrição de passo, prazos e responsáveis.
 - Histórico de quem marcou ou desmarcou cada passo.
-- Políticas de acesso por linha no banco e a conferência de célula nas consultas da ficha, que seguem pendentes em `docs/baseline/pendencias.md`.
+- Políticas de acesso por linha no banco e a conferência de célula nas consultas da ficha, que seguem pendentes em `openspec/pendencias.md`.
 
 ## Capabilities
 

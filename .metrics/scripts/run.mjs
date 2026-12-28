@@ -7,8 +7,8 @@ import {
 
 function printUsage() {
   console.error(`Uso:
-  node scripts/metrics/run.mjs <change-slug> [--csv <arquivo.csv>] [--all-rows] [--from <ref>] [--to <ref>]
-  node scripts/metrics/run.mjs history`);
+  node .metrics/scripts/run.mjs <change-slug> [--csv <arquivo.csv>] [--all-rows] [--from <ref>] [--to <ref>]
+  node .metrics/scripts/run.mjs history`);
 }
 
 const args = process.argv.slice(2);

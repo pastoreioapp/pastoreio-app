@@ -21,7 +21,7 @@ Hoje as contas nascem só pelo autocadastro, recebem o perfil Membro e não há 
 - Concessão automática de perfil Líder ou Auxiliar a partir do papel na célula, e o inverso.
 - Exclusão definitiva da conta.
 - Redefinição de senha de outra pessoa pela Secretaria.
-- Políticas de acesso por linha no banco, inclusive a restrição de `user_profiles`, que seguem pendentes em `docs/baseline/pendencias.md`.
+- Políticas de acesso por linha no banco, inclusive a restrição de `user_profiles`, que seguem pendentes em `openspec/pendencias.md`.
 
 ## Capabilities
 

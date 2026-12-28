@@ -54,7 +54,7 @@
 
 - [x] 6.1 Percorrer no navegador, com contas distintas de Secretaria e líder, o fluxo completo: criar célula, vincular, promover, transferir, trocar líder, planejar, enviar, rejeitar, reenviar, aprovar, inativar, esvaziar e excluir. Verificar: cada resultado corresponde aos cenários das specs, em desktop e mobile.
 - [x] 6.2 Conferir que Central, Membros, Encontros e Organograma da célula de origem e da nova refletem a multiplicação aprovada. Verificar: frequências anteriores permanecem na origem.
-- [x] 6.3 Atualizar `README.md` e `docs/baseline/pendencias.md` com o que foi resolvido e o que continua pendente. Verificar: os itens de edição de célula, autorização e efeito da multiplicação e troca de liderança deixam de constar como pendentes.
+- [x] 6.3 Atualizar `README.md` e `openspec/pendencias.md` com o que foi resolvido e o que continua pendente. Verificar: os itens de edição de célula, autorização e efeito da multiplicação e troca de liderança deixam de constar como pendentes.
 - [x] 6.4 Rodar `npm run lint`, `npx tsc --noEmit` e `npm run build`. Verificar: os três terminam sem erro.
 
 ## 7. Liderança compartilhada

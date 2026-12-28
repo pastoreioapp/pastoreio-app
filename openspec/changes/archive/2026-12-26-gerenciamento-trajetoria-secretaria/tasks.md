@@ -34,7 +34,7 @@
 ## 5. Integração
 
 - [ ] 5.1 Percorrer com as contas da Secretaria e de líder: criar uma fase com dois passos, concluir um deles em uma pessoa de teste, trocar o passo de fase, excluir a fase, abrir a edição da pessoa, excluir o passo em outra sessão e salvar. Depende dos blocos 2 e 4. Verificar: cada etapa aparece igual na gestão, na ficha e no formulário; o total de `membros_passos` das pessoas reais é o mesmo do início; os itens de teste foram removidos.
-- [x] 5.2 Atualizar `README.md`, com a rota, as actions, a migration e o módulo `trajetoria`, e `docs/baseline/pendencias.md`: retirar as pendências de trajetória de reserva e de sequência das fases e registrar a falta de RLS nas tabelas da trajetória e as colunas ausentes das migrations. Verificar: os dois arquivos correspondem ao que foi entregue.
+- [x] 5.2 Atualizar `README.md`, com a rota, as actions, a migration e o módulo `trajetoria`, e `openspec/pendencias.md`: retirar as pendências de trajetória de reserva e de sequência das fases e registrar a falta de RLS nas tabelas da trajetória e as colunas ausentes das migrations. Verificar: os dois arquivos correspondem ao que foi entregue.
 - [x] 5.3 Rodar `npm run lint`, `npx tsc --noEmit` e `npm run build`. Verificar: os três terminam sem erro.
 
 ## Workflow follow-up

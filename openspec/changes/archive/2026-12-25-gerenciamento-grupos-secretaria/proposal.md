@@ -23,7 +23,7 @@ A estrutura da igreja (da Sede até o Setor, passando por Rede, Campus, Distrito
 - Mover grupos arrastando no organograma. A movimentação é feita na edição do grupo.
 - Histórico de movimentações e restauração de grupos excluídos.
 - Mudanças no Organograma da célula, usado por líder e auxiliar.
-- Políticas de acesso por linha no banco, que seguem pendentes em `docs/baseline/pendencias.md`.
+- Políticas de acesso por linha no banco, que seguem pendentes em `openspec/pendencias.md`.
 
 ## Capabilities
 

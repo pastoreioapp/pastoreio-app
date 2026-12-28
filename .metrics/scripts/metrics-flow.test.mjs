@@ -88,7 +88,7 @@ test("collector não grava prompt em arquivo (privacidade)", async () => {
       prompt: "[metrics:demo-change] segredo",
       model: "composer-2.5",
     };
-    const r = spawnSync(process.execPath, ["scripts/metrics/collector.mjs"], {
+    const r = spawnSync(process.execPath, [".metrics/scripts/collector.mjs"], {
       input: JSON.stringify(payload),
       cwd: REPO_ROOT,
       encoding: "utf8",

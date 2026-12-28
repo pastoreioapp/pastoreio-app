@@ -26,7 +26,7 @@
 ## 4. Integração
 
 - [x] 4.1 Percorrer com a conta da Secretaria: cadastrar contas, filtrar a listagem, atualizar contato, acumular e revogar papéis, inativar e reativar, e tentar deixar a igreja sem conta gestora ativa. Depende do bloco 3. Verificar: cada passo aparece igual na listagem e no detalhe; a conta inativa não entra; o líder continua sem acesso à gestão de usuários; a Secretaria sem papel de liderança continua sem abrir a Central.
-- [x] 4.2 Atualizar `README.md`, com a rota, as actions, a migration e a variável da chave de serviço, `.env.example`, e `docs/baseline/pendencias.md`, registrando que a concessão dos quatro papéis passou a existir na Secretaria e o que ficou fora de escopo. Verificar: os arquivos correspondem ao que foi entregue.
+- [x] 4.2 Atualizar `README.md`, com a rota, as actions, a migration e a variável da chave de serviço, `.env.example`, e `openspec/pendencias.md`, registrando que a concessão dos quatro papéis passou a existir na Secretaria e o que ficou fora de escopo. Verificar: os arquivos correspondem ao que foi entregue.
 - [x] 4.3 Rodar `npm run lint`, `npx tsc --noEmit` e `npm run build`. Verificar: os três terminam sem erro.
 
 ## Workflow follow-up

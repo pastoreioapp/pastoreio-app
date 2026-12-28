@@ -5,10 +5,19 @@
     "tasks": "40/40",
     "executionMs": 0,
     "costUsd": null,
+    "listPriceUsd": null,
     "tokens": null,
     "compactions": 0,
     "subagentStarts": 0,
-    "usageQuality": "none"
+    "usageQuality": "none",
+    "productFiles": 70,
+    "productInsertions": 7626,
+    "productDeletions": 1695,
+    "productLinesChanged": 9321,
+    "totalFiles": 89,
+    "tokensPer100ProductLines": null,
+    "listPriceUsdPer100ProductLines": null,
+    "sizeQuality": "change-branch"
   },
   {
     "changeSlug": "gerenciamento-grupos-secretaria",
@@ -20,7 +29,15 @@
     "tokens": 39527970,
     "compactions": 0,
     "subagentStarts": 0,
-    "usageQuality": "csv-all-rows"
+    "usageQuality": "csv-all-rows",
+    "productFiles": 38,
+    "productInsertions": 3336,
+    "productDeletions": 133,
+    "productLinesChanged": 3469,
+    "totalFiles": 49,
+    "tokensPer100ProductLines": 1139462.9576246757,
+    "listPriceUsdPer100ProductLines": 0.6480497232631882,
+    "sizeQuality": "change-branch"
   },
   {
     "changeSlug": "gerenciamento-usuarios-secretaria",
@@ -32,7 +49,15 @@
     "tokens": 46023743,
     "compactions": 2,
     "subagentStarts": 3,
-    "usageQuality": "csv-all-rows"
+    "usageQuality": "csv-all-rows",
+    "productFiles": 25,
+    "productInsertions": 2522,
+    "productDeletions": 3,
+    "productLinesChanged": 2525,
+    "totalFiles": 36,
+    "tokensPer100ProductLines": 1822722.4950495048,
+    "listPriceUsdPer100ProductLines": 1.881198091089109,
+    "sizeQuality": "change-branch"
   },
   {
     "changeSlug": "gerenciamento-trajetoria-secretaria",
@@ -44,6 +69,14 @@
     "tokens": 9561712,
     "compactions": 0,
     "subagentStarts": 6,
-    "usageQuality": "csv-all-rows"
+    "usageQuality": "csv-all-rows",
+    "productFiles": 33,
+    "productInsertions": 1930,
+    "productDeletions": 360,
+    "productLinesChanged": 2290,
+    "totalFiles": 47,
+    "tokensPer100ProductLines": 417542.0087336244,
+    "listPriceUsdPer100ProductLines": 0.1297755633187773,
+    "sizeQuality": "change-branch"
   }
 ]

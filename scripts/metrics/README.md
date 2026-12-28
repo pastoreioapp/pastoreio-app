@@ -1,6 +1,6 @@
 # Métricas OpenSpec + Cursor
 
-Instrumentação **local** para medir tempo, progresso de `tasks.md`, orquestração de subagents e consumo (via CSV do Cursor) por **change** do OpenSpec.
+Instrumentação **local** para medir tempo, progresso de `tasks.md`, tamanho da implementação (Git), orquestração de subagents e consumo (via CSV do Cursor) por **change** do OpenSpec.
 
 ## Uso
 
@@ -13,6 +13,9 @@ npm run metrics -- meu-change --csv C:\Users\...\usage.csv
 
 # Sem hooks: atribuir todas as linhas do CSV a este change
 npm run metrics -- meu-change --csv C:\Users\...\usage.csv --all-rows
+
+# Forçar o intervalo Git do tamanho da implementação
+npm run metrics -- meu-change --from main --to feat/meu-change
 
 # Histórico consolidado
 npm run metrics:history
@@ -31,7 +34,7 @@ Retomada de apply sem comando explícito no prompt (quando há mais de um change
 
 Arquivo [`.cursor/hooks.json`](../../.cursor/hooks.json) chama `scripts/metrics/collector.mjs` nos eventos:
 
-- `beforeSubmitPrompt` — inicia turno em apply (`/openspec-apply-change`, `/opsx:apply`, `openspec apply`, skill anexada) e continua o mesmo change nos prompts seguintes da conversa
+- `beforeSubmitPrompt` — inicia turno em apply (`/openspec-apply-change`, `/opsx:apply`, `openspec apply`, skill anexada) e continua o mesmo change nos prompts seguintes da conversa; na primeira apply do change grava o HEAD em `.metrics/git-baselines.json`
 - `subagentStart` / `subagentStop` — orquestração
 - `preCompact` — compactações do agente principal
 - `stop` — encerra o turno
@@ -47,6 +50,21 @@ Dados em `/.metrics/` (ignorado pelo Git).
 
 **Pendente na implementação da Secretaria:** esse change já está arquivado; o relatório mostra **40/40** em `tasks.md`, mas tempo/custo/subagents retroativos só existirão após applies instrumentados ou importação de CSV alinhada ao período real.
 
+## Tamanho da implementação
+
+O relatório mede o diff Git do change para cruzar custo/tokens com volume de código.
+
+Ordem de resolução do intervalo:
+
+1. `--from` e `--to`, se informados
+2. Branch `feat/<change>` (ou outra branch cujo nome termina com o slug) contra `main`
+3. Baseline gravado no início da apply até o `HEAD` atual, incluindo working tree
+4. Branch atual, se o nome contém o slug
+
+**Produto** = `src/` + `migrations/`. O diff completo também aparece, separado por área (`openspec/`, `.metrics/`, outros).
+
+Para comparar crescimento entre features, use `linhas alteradas de produto` (`inserções + exclusões`) e as razões **tokens / 100 linhas** e **valor de tabela / 100 linhas**. Changes já mergeados entram na série enquanto a branch `feat/<change>` existir.
+
 ## Limitações
 
 - O CSV do Cursor **não** traz `conversation_id`; custo/tokens são **estimativa** por intervalo UTC + modelos observados.
@@ -57,6 +75,9 @@ Dados em `/.metrics/` (ignorado pelo Git).
 - Tokens de contexto (`preCompact`) ≠ tokens faturados.
 - `subagentStop` pode não trazer `subagent_id`; inícios e términos são contados separadamente.
 - Retrabalho pós-apply e bugs posteriores: anotação manual.
+- Tamanho depende de Git: sem branch `feat/<change>`, sem baseline de apply e sem `--from/--to`, o bloco fica N/D.
+- Squash merge: a branch da feature continua sendo a fonte do diff; o commit em `main` não precisa citar o slug.
+- Working tree só entra quando o `HEAD` atual é o tip do intervalo medido.
 
 ## Exportar CSV
 

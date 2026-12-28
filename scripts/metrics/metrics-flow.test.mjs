@@ -116,5 +116,44 @@ test("histórico não duplica change ao repetir relatório", async () => {
       (h) => h.changeSlug === "gerenciamento-celulas-secretaria"
     );
     assert.equal(matches.length, 1);
+    assert.equal(matches[0].productFiles, 70);
+    assert.ok(matches[0].productLinesChanged > 0);
+    assert.equal(matches[0].sizeQuality, "change-branch");
+  });
+});
+
+test("relatório sem turnos preserva consumo já importado", async () => {
+  await withTempMetrics(async (dir) => {
+    process.env.METRICS_DIR = dir;
+    const summariesDir = path.join(dir, "summaries");
+    fs.mkdirSync(summariesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(summariesDir, "gerenciamento-grupos-secretaria.json"),
+      JSON.stringify({
+        changeSlug: "gerenciamento-grupos-secretaria",
+        collection: {
+          turnCount: 0,
+          executionMs: 0,
+          hasLocalTurnData: false,
+          observedRange: null,
+        },
+        usage: {
+          totalTokens: 12345,
+          costUsd: 0,
+          billedUsd: 0,
+          listPriceUsd: 1.5,
+          matchedRows: 2,
+          quality: "csv-all-rows",
+          note: "csv prévio",
+        },
+      }),
+      "utf8"
+    );
+    const { buildChangeReport } = await import("./report.mjs");
+    const summary = buildChangeReport("gerenciamento-grupos-secretaria");
+    assert.equal(summary.usage.totalTokens, 12345);
+    assert.equal(summary.usage.listPriceUsd, 1.5);
+    assert.ok(summary.codebase.product.filesChanged > 0);
+    assert.ok(summary.codebase.tokensPer100ProductLines > 0);
   });
 });

@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import {
+  attachUsageRatios,
+  measureChangeSize,
+} from "./lib/codebase-size.mjs";
 import { consolidateChangeMetrics } from "./lib/consolidate.mjs";
 import { formatDuration } from "./lib/intervals.mjs";
 import { getHistoryFile, getSummariesDir } from "./lib/paths.mjs";
@@ -19,6 +23,24 @@ function formatUsd(n) {
 function formatTokens(n) {
   if (n == null) return "N/D";
   return n.toLocaleString("pt-BR");
+}
+
+function formatInt(n) {
+  if (n == null) return "N/D";
+  return Number(n).toLocaleString("pt-BR");
+}
+
+function formatSlice(slice) {
+  if (!slice) return "N/D";
+  return `${formatInt(slice.filesChanged)} arquivos | +${formatInt(slice.insertions)} / -${formatInt(slice.deletions)} | ${formatInt(slice.linesChanged)} linhas alteradas`;
+}
+
+function formatRatio(n, digits = 2) {
+  if (n == null) return "N/D";
+  return n.toLocaleString("pt-BR", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 }
 
 function formatRangeLocal(range) {
@@ -143,6 +165,31 @@ export function formatReportText(summary) {
   }
   lines.push("");
 
+  lines.push("TAMANHO DA IMPLEMENTAÇÃO");
+  const size = summary.codebase;
+  if (!size || size.quality === "none") {
+    lines.push("Intervalo Git:              N/D");
+    if (size?.note) lines.push(`Nota de tamanho:            ${size.note}`);
+  } else {
+    lines.push(`Intervalo Git:              ${size.fromRef} → ${size.toRef}`);
+    lines.push(`Atribuição de tamanho:      ${size.quality}`);
+    lines.push(`Diff completo:              ${formatSlice(size.total)}`);
+    lines.push(`Produto (src+migrations):   ${formatSlice(size.product)}`);
+    lines.push(
+      `Áreas:                      src ${formatInt(size.byArea.src.filesChanged)} | migrations ${formatInt(size.byArea.migrations.filesChanged)} | openspec ${formatInt(size.byArea.openspec.filesChanged)} | outros ${formatInt((size.byArea.other?.filesChanged ?? 0) + (size.byArea.metrics?.filesChanged ?? 0))}`
+    );
+    lines.push(
+      `Tokens / 100 linhas produto: ${formatRatio(size.tokensPer100ProductLines, 0)}`
+    );
+    lines.push(
+      `Tabela / 100 linhas produto: ${formatUsd(size.listPriceUsdPer100ProductLines)}`
+    );
+    if (size.includeWorktree) {
+      lines.push("Working tree:               incluída no tamanho");
+    }
+  }
+  lines.push("");
+
   lines.push("CONTEXTO PRINCIPAL");
   lines.push(
     `Compactações:               ${
@@ -198,6 +245,15 @@ function updateHistory(summary) {
     compactions: summary.collection.compactions,
     subagentStarts: summary.collection.subagentStarts,
     usageQuality: summary.usage.quality,
+    productFiles: summary.codebase?.product?.filesChanged ?? null,
+    productInsertions: summary.codebase?.product?.insertions ?? null,
+    productDeletions: summary.codebase?.product?.deletions ?? null,
+    productLinesChanged: summary.codebase?.product?.linesChanged ?? null,
+    totalFiles: summary.codebase?.total?.filesChanged ?? null,
+    tokensPer100ProductLines: summary.codebase?.tokensPer100ProductLines ?? null,
+    listPriceUsdPer100ProductLines:
+      summary.codebase?.listPriceUsdPer100ProductLines ?? null,
+    sizeQuality: summary.codebase?.quality ?? "none",
   };
   const idx = history.findIndex((h) => h.changeSlug === summary.changeSlug);
   if (idx >= 0) history[idx] = entry;
@@ -210,7 +266,7 @@ function updateHistory(summary) {
 
 /**
  * @param {string} changeSlug
- * @param {{ csvPath?: string; allRows?: boolean }} options
+ * @param {{ csvPath?: string; allRows?: boolean; from?: string; to?: string }} options
  */
 export function buildChangeReport(changeSlug, options = {}) {
   const base = consolidateChangeMetrics(changeSlug);
@@ -236,13 +292,27 @@ export function buildChangeReport(changeSlug, options = {}) {
     csvImportedAt: null,
   };
 
-  const range = base.collection.observedRange;
+  let collection = {
+    ...base.collection,
+    hasLocalTurnData: base.hasLocalTurnData,
+    observedRange: base.collection.observedRange,
+  };
+  if (
+    !base.hasLocalTurnData &&
+    prev?.collection &&
+    (prev.collection.hasLocalTurnData || prev.collection.turnCount > 0)
+  ) {
+    collection = { ...prev.collection };
+  }
+
+  const range = collection.observedRange;
 
   if (
     !options.csvPath &&
     prev?.usage &&
-    rangesEqual(prev.collection?.observedRange, range) &&
-    prev.usage.totalTokens != null
+    prev.usage.totalTokens != null &&
+    (rangesEqual(prev.collection?.observedRange, range) ||
+      !base.hasLocalTurnData)
   ) {
     usage = { ...prev.usage, note: prev.usage.note + " (reutilizado)" };
   } else if (options.csvPath) {
@@ -281,16 +351,23 @@ export function buildChangeReport(changeSlug, options = {}) {
       "Intervalo de turnos mudou; reimporte o CSV com --csv (consumo anterior desatualizado).";
   }
 
+  const codebase = attachUsageRatios(
+    measureChangeSize(changeSlug, {
+      from: options.from,
+      to: options.to,
+      tokens: usage.totalTokens,
+      listPriceUsd: usage.listPriceUsd,
+    }),
+    usage
+  );
+
   const summary = {
     changeSlug,
     generatedAt: new Date().toISOString(),
     tasks: base.tasks,
-    collection: {
-      ...base.collection,
-      hasLocalTurnData: base.hasLocalTurnData,
-      observedRange: range,
-    },
+    collection,
     usage,
+    codebase,
   };
 
   saveSummary(summary);
@@ -310,8 +387,16 @@ export function formatHistoryText() {
       h.listPriceUsd != null
         ? `tabela ${formatUsd(h.listPriceUsd)}`
         : formatUsd(h.costUsd);
+    const size =
+      h.productLinesChanged != null
+        ? `produto ${formatInt(h.productFiles)} arq / ${formatInt(h.productLinesChanged)} linhas`
+        : "produto N/D";
+    const density =
+      h.tokensPer100ProductLines != null
+        ? ` | ${formatRatio(h.tokensPer100ProductLines, 0)} tokens/100 linhas`
+        : "";
     lines.push(
-      `- ${h.changeSlug}: ${h.tasks} | ${formatDuration(h.executionMs)} | ${cost} | tokens ${formatTokens(h.tokens)} | uso ${h.usageQuality}`
+      `- ${h.changeSlug}: ${h.tasks} | ${formatDuration(h.executionMs)} | ${cost} | tokens ${formatTokens(h.tokens)} | ${size}${density} | uso ${h.usageQuality}`
     );
   }
   return lines.join("\n");

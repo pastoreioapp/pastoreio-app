@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { detectApplyTurn } from "./lib/apply-detect.mjs";
+import { captureGitBaseline } from "./lib/codebase-size.mjs";
 import { modelParamsToRecord } from "./lib/model-params.mjs";
 import {
   appendTurnEvent,
@@ -52,6 +53,12 @@ function handleBeforeSubmitPrompt(payload) {
   }
 
   if (!change) return;
+
+  try {
+    captureGitBaseline(change);
+  } catch {
+    /* fail open — tamanho pode ser resolvido depois pela branch */
+  }
 
   const snapshot = taskSnapshot(change);
   setActiveApplyTurn(conversationId, {

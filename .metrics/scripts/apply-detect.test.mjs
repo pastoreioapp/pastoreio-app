@@ -44,5 +44,9 @@ test("Cost Included não vira falha de parse", () => {
   assert.equal(rows.length, 1);
   assert.equal(rows[0].costIncluded, true);
   assert.equal(rows[0].totalTokens, 350);
+  assert.equal(rows[0].inputCacheWrite, 0);
+  assert.equal(rows[0].inputNoCacheWrite, 100);
+  assert.equal(rows[0].cacheRead, 200);
+  assert.equal(rows[0].outputTokens, 50);
   fs.rmSync(dir, { recursive: true, force: true });
 });

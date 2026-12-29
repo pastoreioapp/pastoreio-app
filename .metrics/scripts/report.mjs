@@ -43,6 +43,26 @@ function formatRatio(n, digits = 2) {
   });
 }
 
+function formatShare(n) {
+  if (n == null) return "N/D";
+  return `${(n * 100).toLocaleString("pt-BR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  })}%`;
+}
+
+function formatTokenTypes(info) {
+  if (
+    info?.inputCacheWrite == null &&
+    info?.inputNoCacheWrite == null &&
+    info?.cacheRead == null &&
+    info?.outputTokens == null
+  ) {
+    return null;
+  }
+  return `cache write ${formatTokens(info.inputCacheWrite)} | input ${formatTokens(info.inputNoCacheWrite)} | cache read ${formatTokens(info.cacheRead)} | output ${formatTokens(info.outputTokens)}`;
+}
+
 function formatRangeLocal(range) {
   if (!range) return "N/D";
   const from = Date.parse(range.from);
@@ -107,6 +127,18 @@ export function formatReportText(summary) {
   lines.push("CONSUMO");
   lines.push(`Eventos no CSV:             ${summary.usage.matchedRows || "N/D"}`);
   lines.push(`Tokens totais:              ${formatTokens(summary.usage.totalTokens)}`);
+  lines.push(
+    `Cache write:                ${formatTokens(summary.usage.inputCacheWrite)}`
+  );
+  lines.push(
+    `Input (sem cache write):    ${formatTokens(summary.usage.inputNoCacheWrite)}`
+  );
+  lines.push(
+    `Cache read:                 ${formatTokens(summary.usage.cacheRead)} (${formatShare(summary.usage.cacheReadShare)})`
+  );
+  lines.push(
+    `Output:                     ${formatTokens(summary.usage.outputTokens)}`
+  );
   if (summary.usage.allIncluded) {
     lines.push("Custo cobrado:              Incluído no plano (US$ 0,00 adicional)");
   } else {
@@ -136,6 +168,8 @@ export function formatReportText(summary) {
       lines.push(
         `- ${model}: ${info.rows} eventos | ${formatTokens(info.tokens)} tokens | tabela ${formatUsd(info.listPriceUsd)}`
       );
+      const types = formatTokenTypes(info);
+      if (types) lines.push(`    ${types}`);
     }
   }
   lines.push("");
@@ -242,6 +276,11 @@ function updateHistory(summary) {
     costUsd: summary.usage.billedUsd ?? summary.usage.costUsd,
     listPriceUsd: summary.usage.listPriceUsd ?? null,
     tokens: summary.usage.totalTokens,
+    inputCacheWrite: summary.usage.inputCacheWrite ?? null,
+    inputNoCacheWrite: summary.usage.inputNoCacheWrite ?? null,
+    cacheRead: summary.usage.cacheRead ?? null,
+    outputTokens: summary.usage.outputTokens ?? null,
+    cacheReadShare: summary.usage.cacheReadShare ?? null,
     compactions: summary.collection.compactions,
     subagentStarts: summary.collection.subagentStarts,
     usageQuality: summary.usage.quality,
@@ -274,6 +313,11 @@ export function buildChangeReport(changeSlug, options = {}) {
 
   let usage = {
     totalTokens: null,
+    inputCacheWrite: null,
+    inputNoCacheWrite: null,
+    cacheRead: null,
+    outputTokens: null,
+    cacheReadShare: null,
     costUsd: null,
     billedUsd: null,
     listPriceUsd: null,
@@ -395,8 +439,10 @@ export function formatHistoryText() {
       h.tokensPer100ProductLines != null
         ? ` | ${formatRatio(h.tokensPer100ProductLines, 0)} tokens/100 linhas`
         : "";
+    const cache =
+      h.cacheReadShare != null ? ` | cache read ${formatShare(h.cacheReadShare)}` : "";
     lines.push(
-      `- ${h.changeSlug}: ${h.tasks} | ${formatDuration(h.executionMs)} | ${cost} | tokens ${formatTokens(h.tokens)} | ${size}${density} | uso ${h.usageQuality}`
+      `- ${h.changeSlug}: ${h.tasks} | ${formatDuration(h.executionMs)} | ${cost} | tokens ${formatTokens(h.tokens)}${cache} | ${size}${density} | uso ${h.usageQuality}`
     );
   }
   return lines.join("\n");

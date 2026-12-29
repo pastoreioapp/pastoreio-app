@@ -15,13 +15,42 @@ import { estimateRowListPriceUsd } from "./list-price.mjs";
  * }} UsageRow
  */
 
+function emptyTokenTypes() {
+  return {
+    inputCacheWrite: 0,
+    inputNoCacheWrite: 0,
+    cacheRead: 0,
+    outputTokens: 0,
+  };
+}
+
+/**
+ * @param {{ inputCacheWrite?: number; inputNoCacheWrite?: number; cacheRead?: number; outputTokens?: number }} row
+ */
+function addTokenTypes(target, row) {
+  target.inputCacheWrite += row.inputCacheWrite || 0;
+  target.inputNoCacheWrite += row.inputNoCacheWrite || 0;
+  target.cacheRead += row.cacheRead || 0;
+  target.outputTokens += row.outputTokens || 0;
+}
+
+/**
+ * @param {number} cacheRead
+ * @param {number} totalTokens
+ */
+function cacheReadShare(cacheRead, totalTokens) {
+  if (!totalTokens) return null;
+  return cacheRead / totalTokens;
+}
+
 function summarizeRows(rows) {
   const totalTokens = rows.reduce((s, r) => s + r.totalTokens, 0);
   const billedUsd = rows.reduce((s, r) => s + (r.costUsd || 0), 0);
   const includedRows = rows.filter((r) => r.costIncluded).length;
+  const tokenTypes = emptyTokenTypes();
   let listPriceUsd = 0;
   let listPriceComplete = true;
-  /** @type {Record<string, { rows: number; tokens: number; billedUsd: number; listPriceUsd: number }>} */
+  /** @type {Record<string, { rows: number; tokens: number; billedUsd: number; listPriceUsd: number; inputCacheWrite: number; inputNoCacheWrite: number; cacheRead: number; outputTokens: number }>} */
   const byModel = {};
   const cloudAgents = new Set();
 
@@ -29,23 +58,28 @@ function summarizeRows(rows) {
     const est = estimateRowListPriceUsd(r);
     if (est == null) listPriceComplete = false;
     else listPriceUsd += est;
+    addTokenTypes(tokenTypes, r);
     const key = r.model || "unknown";
     byModel[key] = byModel[key] || {
       rows: 0,
       tokens: 0,
       billedUsd: 0,
       listPriceUsd: 0,
+      ...emptyTokenTypes(),
     };
     byModel[key].rows += 1;
     byModel[key].tokens += r.totalTokens;
     byModel[key].billedUsd += r.costUsd || 0;
     byModel[key].listPriceUsd += est ?? 0;
+    addTokenTypes(byModel[key], r);
     if (r.cloudAgentId) cloudAgents.add(r.cloudAgentId);
   }
 
   const dates = rows.map((r) => r.dateMs);
   return {
     totalTokens,
+    ...tokenTypes,
+    cacheReadShare: cacheReadShare(tokenTypes.cacheRead, totalTokens),
     costUsd: billedUsd,
     billedUsd,
     includedRows,
@@ -143,6 +177,11 @@ export function attributeUsage(rows, range, observedModels, options = {}) {
 function emptyUsage() {
   return {
     totalTokens: null,
+    inputCacheWrite: null,
+    inputNoCacheWrite: null,
+    cacheRead: null,
+    outputTokens: null,
+    cacheReadShare: null,
     costUsd: null,
     billedUsd: null,
     includedRows: 0,

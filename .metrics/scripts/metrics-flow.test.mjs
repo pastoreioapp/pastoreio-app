@@ -61,12 +61,20 @@ test("cenário numérico: 30min, 2 tarefas, US$0,60", async () => {
         model: "composer-2.5",
         totalTokens: 1000,
         costUsd: 0.3,
+        inputCacheWrite: 0,
+        inputNoCacheWrite: 100,
+        cacheRead: 800,
+        outputTokens: 100,
       },
       {
         dateMs: t0 + 20 * 60 * 1000,
         model: "composer-2.5",
         totalTokens: 2000,
         costUsd: 0.3,
+        inputCacheWrite: 50,
+        inputNoCacheWrite: 150,
+        cacheRead: 1600,
+        outputTokens: 200,
       },
     ];
     const usage = attributeUsage(
@@ -76,6 +84,12 @@ test("cenário numérico: 30min, 2 tarefas, US$0,60", async () => {
     );
     assert.equal(usage.costUsd, 0.6);
     assert.equal(usage.matchedRows, 2);
+    assert.equal(usage.inputCacheWrite, 50);
+    assert.equal(usage.inputNoCacheWrite, 250);
+    assert.equal(usage.cacheRead, 2400);
+    assert.equal(usage.outputTokens, 300);
+    assert.equal(usage.cacheReadShare, 2400 / 3000);
+    assert.equal(usage.byModel["composer-2.5"].cacheRead, 2400);
   });
 });
 

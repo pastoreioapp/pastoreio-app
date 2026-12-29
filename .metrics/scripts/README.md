@@ -65,6 +65,17 @@ Ordem de resolução do intervalo:
 
 Para comparar crescimento entre features, use `linhas alteradas de produto` (`inserções + exclusões`) e as razões **tokens / 100 linhas** e **valor de tabela / 100 linhas**. Changes já mergeados entram na série enquanto a branch `feat/<change>` existir.
 
+## Tipos de token
+
+O CSV v3 separa o consumo em quatro colunas, e o relatório passa a somá-las no change e por modelo:
+
+- `Input (w/ Cache Write)` — contexto gravado no cache
+- `Input (w/o Cache Write)` — input novo, ainda não cacheado
+- `Cache Read` — releitura de contexto já visto; em apply de agente costuma ser a maior fatia
+- `Output Tokens` — texto, código e tool calls gerados
+
+`Total Tokens` continua no histórico. A fatia de **cache read** entra no resumo e no `metrics:history` para comparar changes com o mesmo volume e perfis diferentes. CSV antigo sem essas colunas soma zero nos tipos e mantém só o total.
+
 ## Limitações
 
 - O CSV do Cursor **não** traz `conversation_id`; custo/tokens são **estimativa** por intervalo UTC + modelos observados.
@@ -82,6 +93,6 @@ Para comparar crescimento entre features, use `linhas alteradas de produto` (`in
 ## Exportar CSV
 
 1. [Cursor Usage](https://cursor.com/dashboard/usage) → exportar CSV.
-2. Colunas esperadas: `Date`, `Model`, `Total Tokens`, `Cost` (formatos v1–v3).
+2. Colunas esperadas: `Date`, `Model`, `Total Tokens`, `Cost` (formatos v1–v3). O formato v3 também traz `Input (w/ Cache Write)`, `Input (w/o Cache Write)`, `Cache Read` e `Output Tokens`.
 
 Não calcule preço por tabela fixa; use o `Cost` do CSV.

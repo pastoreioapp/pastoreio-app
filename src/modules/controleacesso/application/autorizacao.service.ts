@@ -1,6 +1,6 @@
 import { PAPEIS_CELULA_LIDERANCA } from "@/modules/celulas/domain/papel-celula";
 import type { MembrosCelulaRepository } from "@/modules/celulas/infra/membros-celula.repository";
-import { PAPEIS_LIDERANCA_CELULA } from "../domain/types";
+import { Perfil, PAPEIS_LIDERANCA_CELULA } from "../domain/types";
 import type { UserProfileRepository } from "../infra/user-profile.repository";
 import type { UsuarioRepository } from "../infra/usuario.repository";
 
@@ -64,5 +64,28 @@ export class AutorizacaoService {
     }
 
     return contexto.celulaId;
+  }
+
+  async exigirPapelMembro(userId: string): Promise<void> {
+    await this.exigirPerfil(userId, [Perfil.MEMBRO]);
+  }
+
+  /** Cadastro ligado da sessão para a área do membro. */
+  async obterMembroIdDaSessaoMembro(
+    userId: string,
+  ): Promise<number | null> {
+    await this.exigirPapelMembro(userId);
+    const membro = await this.usuarioRepository.findByUserId(userId);
+    return toMembroId(membro?.id);
+  }
+
+  async exigirMembroIdDaSessao(userId: string): Promise<number> {
+    const membroId = await this.obterMembroIdDaSessaoMembro(userId);
+    if (membroId == null) {
+      throw new Error(
+        "Nenhum cadastro de pessoa está vinculado à sua conta.",
+      );
+    }
+    return membroId;
   }
 }

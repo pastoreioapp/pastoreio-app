@@ -66,4 +66,12 @@ export class TrajetoriaService {
 
     await this.repo.deletePassos(membroId, desmarcados);
   }
+
+  async concluirPassosPorCurso(
+    membroId: number,
+    cursoId: number,
+    dataConclusao: string,
+  ): Promise<void> {
+    await this.repo.concluirPassosPorCurso(membroId, cursoId, dataConclusao);
+  }
 }

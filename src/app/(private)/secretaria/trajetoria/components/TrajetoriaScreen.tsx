@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
 import { IconPlus, IconRoute } from "@tabler/icons-react";
 import { enqueueSnackbar } from "notistack";
@@ -13,6 +13,7 @@ import {
   renomearFase,
   reordenarFases,
   reordenarPassos,
+  listCursosParaVinculoTrajetoria,
 } from "@/app/actions/secretaria/trajetoria";
 import type {
   FaseGestaoDto,
@@ -55,6 +56,13 @@ export function TrajetoriaScreen() {
   const { estrutura, loading, erro, recarregar } = useEstruturaTrajetoria();
   const [dialogo, setDialogo] = useState<DialogoState>(null);
   const [salvando, setSalvando] = useState(false);
+  const [cursos, setCursos] = useState<{ id: number; nome: string }[]>([]);
+
+  useEffect(() => {
+    listCursosParaVinculoTrajetoria()
+      .then(setCursos)
+      .catch(() => setCursos([]));
+  }, []);
 
   if (loading) return <LoadingBox />;
   if (erro) return <ErrorBox message={erro} />;
@@ -213,6 +221,7 @@ export function TrajetoriaScreen() {
           passo={dialogo.passo}
           faseIdInicial={dialogo.faseId}
           fases={fases}
+          cursos={cursos}
           salvando={salvando}
           onClose={fecharDialogo}
           onSalvar={(dto) => void salvarPasso(dialogo.passo, dto)}

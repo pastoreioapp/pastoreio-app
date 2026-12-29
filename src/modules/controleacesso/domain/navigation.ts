@@ -1,7 +1,11 @@
-import { Perfil, SECRETARIA_ROLES } from "./types";
+import { Perfil, SECRETARIA_ROLES, PAPEIS_LIDERANCA_CELULA } from "./types";
 
 export type AppRoutePath =
   | "/dashboard"
+  | "/inicio"
+  | "/minha-celula"
+  | "/cursos"
+  | "/agenda"
   | "/membros"
   | "/organograma"
   | "/encontros"
@@ -24,6 +28,26 @@ export const LIDER_AUXILIAR_ROLES = [
 ] as const;
 
 export const APP_ROUTE_ACCESS: RouteAccessConfig[] = [
+  {
+    title: "Início",
+    href: "/inicio",
+    allowedRoles: [Perfil.MEMBRO],
+  },
+  {
+    title: "Minha célula",
+    href: "/minha-celula",
+    allowedRoles: [Perfil.MEMBRO],
+  },
+  {
+    title: "Cursos",
+    href: "/cursos",
+    allowedRoles: [Perfil.MEMBRO],
+  },
+  {
+    title: "Agenda",
+    href: "/agenda",
+    allowedRoles: [Perfil.MEMBRO],
+  },
   {
     title: "Central da célula",
     href: "/dashboard",
@@ -103,4 +127,22 @@ export function getRouteConfigByPath(
   pathname: string,
 ): RouteAccessConfig | undefined {
   return APP_ROUTE_ACCESS.find((route) => route.href === pathname);
+}
+
+export function resolvePostLoginPath(perfis: readonly string[]): AppRoutePath {
+  const temLideranca = PAPEIS_LIDERANCA_CELULA.some((p) => perfis.includes(p));
+  if (temLideranca) {
+    return "/dashboard";
+  }
+
+  const temSecretaria = SECRETARIA_ROLES.some((p) => perfis.includes(p));
+  if (temSecretaria) {
+    return "/secretaria/celulas";
+  }
+
+  if (perfis.includes(Perfil.MEMBRO)) {
+    return "/inicio";
+  }
+
+  return "/dashboard";
 }

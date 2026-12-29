@@ -26,6 +26,7 @@ import type {
   UpdatePapeisContaDto,
 } from "./dtos";
 import { toContaUsuarioDto } from "./mapper";
+import type { AssociacaoContaMembroService } from "@/modules/secretaria/application/associacao-conta-membro.service";
 
 function semAcesso(userId: string): AcessoConta {
   return { userId, perfis: [], ativo: true };
@@ -75,6 +76,7 @@ export class GestaoUsuarioService {
   constructor(
     private readonly contaAuthRepository: ContaAuthRepository,
     private readonly userProfileRepository: UserProfileRepository,
+    private readonly associacaoContaMembro?: AssociacaoContaMembroService,
   ) {}
 
   async list(solicitanteId: string): Promise<ContaUsuarioDto[]> {
@@ -150,6 +152,21 @@ export class GestaoUsuarioService {
       {
         executar: () =>
           this.userProfileRepository.createAcesso(criada!.id, papeis),
+        desfazer: async () => {},
+      },
+      {
+        executar: async () => {
+          if (!this.associacaoContaMembro) return;
+          await this.associacaoContaMembro.associarOuCriarCadastro(
+            {
+              userId: criada!.id,
+              nome: dto.nome?.trim() || null,
+              email: criada!.email || email || null,
+              telefone: criada!.telefone || telefone || null,
+            },
+            solicitanteId,
+          );
+        },
         desfazer: async () => {},
       },
     ]);

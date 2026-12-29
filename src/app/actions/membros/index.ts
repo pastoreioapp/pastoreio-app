@@ -15,6 +15,7 @@ import { TrajetoriaRepository } from "@/modules/trajetoria/infra/trajetoria.repo
 import { TrajetoriaService } from "@/modules/trajetoria/application/trajetoria.service";
 import { InscricaoRepository } from "@/modules/cursos/infra/inscricao.repository";
 import { InscricaoService } from "@/modules/cursos/application/inscricao.service";
+import { TurmaRepository } from "@/modules/cursos/infra/turma.repository";
 import type {
     CreateMembroDto,
     UpdateMembroDto,
@@ -43,8 +44,12 @@ async function getTrajetoriaService(): Promise<TrajetoriaService> {
 
 async function getInscricaoService(): Promise<InscricaoService> {
     const supabase = await createClient();
-    const repo = new InscricaoRepository(supabase);
-    return new InscricaoService(repo);
+    const trajetoriaRepo = new TrajetoriaRepository(supabase);
+    return new InscricaoService(
+        new InscricaoRepository(supabase),
+        new TurmaRepository(supabase),
+        new TrajetoriaService(trajetoriaRepo),
+    );
 }
 
 async function getCadastroMembroService(): Promise<CadastroMembroService> {

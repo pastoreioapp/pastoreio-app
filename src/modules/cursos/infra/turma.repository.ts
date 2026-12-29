@@ -6,6 +6,19 @@ const TABLE = "turmas";
 export class TurmaRepository {
     constructor(private readonly supabase: SupabaseClient) {}
 
+    async findCursoIdDaTurma(turmaId: number): Promise<number | null> {
+        const { data, error } = await this.supabase
+            .from(TABLE)
+            .select("curso_id, deletado")
+            .eq("id", turmaId)
+            .maybeSingle();
+
+        if (error) throw new Error(error.message);
+        if (!data || (data as { deletado?: boolean }).deletado) return null;
+        const cursoId = (data as { curso_id: number | null }).curso_id;
+        return cursoId != null ? Number(cursoId) : null;
+    }
+
     async findAtivasComCursoAtivo(): Promise<TurmaComCursoRow[]> {
         const { data, error } = await this.supabase
             .from(TABLE)

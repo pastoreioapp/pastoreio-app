@@ -22,20 +22,26 @@ import { inputSx } from "../lib/inputSx";
 /** O `Select` não aceita `null` como valor. */
 const SEM_FASE = "sem-fase";
 
+type CursoOpcao = { id: number; nome: string };
+
 type Props = {
   /** `null` = novo passo. */
   passo: PassoGestaoDto | null;
   faseIdInicial: number | null;
   fases: FaseGestaoDto[];
+  cursos: CursoOpcao[];
   salvando: boolean;
   onClose: () => void;
   onSalvar: (dto: SalvarPassoDto) => void;
 };
 
+const SEM_CURSO = "sem-curso";
+
 export function ModalPasso({
   passo,
   faseIdInicial,
   fases,
+  cursos,
   salvando,
   onClose,
   onSalvar,
@@ -43,6 +49,9 @@ export function ModalPasso({
   const [nome, setNome] = useState(passo?.nome ?? "");
   const [destino, setDestino] = useState(
     faseIdInicial === null ? SEM_FASE : String(faseIdInicial),
+  );
+  const [curso, setCurso] = useState(
+    passo?.cursoId != null ? String(passo.cursoId) : SEM_CURSO,
   );
 
   // A fase escolhida pode ter sido excluída por outra pessoa numa recarga.
@@ -56,6 +65,7 @@ export function ModalPasso({
     onSalvar({
       nome: nome.trim(),
       faseId: destino === SEM_FASE ? null : Number(destino),
+      cursoId: curso === SEM_CURSO ? null : Number(curso),
     });
   };
 
@@ -105,6 +115,21 @@ export function ModalPasso({
                 </MenuItem>
               ))}
               <MenuItem value={SEM_FASE}>Sem fase</MenuItem>
+            </TextField>
+            <TextField
+              label="Curso vinculado"
+              value={curso}
+              onChange={(e) => setCurso(e.target.value)}
+              select
+              fullWidth
+              sx={inputSx}
+            >
+              <MenuItem value={SEM_CURSO}>Nenhum curso</MenuItem>
+              {cursos.map((item) => (
+                <MenuItem key={item.id} value={String(item.id)}>
+                  {item.nome}
+                </MenuItem>
+              ))}
             </TextField>
             {passo ? (
               <Alert severity="info">

@@ -9,6 +9,9 @@ import {
   IconGitPullRequest,
   IconUserCog,
   IconRoute,
+  IconHome,
+  IconSchool,
+  IconCalendar,
 } from "@tabler/icons-react";
 import {
   APP_ROUTE_ACCESS,
@@ -41,6 +44,10 @@ export interface MenuSectionType {
 }
 
 const MENU_ITEM_ICONS: Record<AppRoutePath, MenuIconType> = {
+  "/inicio": IconHome,
+  "/minha-celula": IconUsersGroup,
+  "/cursos": IconSchool,
+  "/agenda": IconCalendar,
   "/dashboard": IconLayoutDashboard,
   "/membros": IconUsers,
   "/organograma": IconSitemap,
@@ -62,6 +69,15 @@ const MENU_SECTIONS: {
     hiddenInMenu?: boolean;
   }[];
 }[] = [
+  {
+    title: "Área do membro",
+    items: [
+      { href: "/inicio", description: "Sua trajetória e próximos passos" },
+      { href: "/minha-celula", description: "Informações da sua célula" },
+      { href: "/cursos", description: "Suas inscrições e turmas disponíveis" },
+      { href: "/agenda", description: "Encontros, aulas e acompanhamentos" },
+    ],
+  },
   {
     title: "Minha célula",
     items: [

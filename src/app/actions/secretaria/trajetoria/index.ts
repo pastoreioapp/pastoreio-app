@@ -15,6 +15,7 @@ import type {
 import { resultadoTrajetoria } from "@/modules/trajetoria/application/erro-trajetoria";
 import { GestaoTrajetoriaService } from "@/modules/trajetoria/application/gestao-trajetoria.service";
 import { TrajetoriaRepository } from "@/modules/trajetoria/infra/trajetoria.repository";
+import { CursoRepository } from "@/modules/cursos/infra/curso.repository";
 import { createClient } from "@/shared/supabase/server";
 
 async function getGestaoTrajetoriaService() {
@@ -50,6 +51,23 @@ async function alterar<T>(
 export async function getEstruturaTrajetoria(): Promise<EstruturaTrajetoriaDto | null> {
   const { service } = await getGestaoTrajetoriaService();
   return service.getEstrutura();
+}
+
+export async function listCursosParaVinculoTrajetoria(): Promise<
+  { id: number; nome: string }[]
+> {
+  const supabase = await createClient();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user) throw new Error("Usuário não autenticado.");
+
+  const autorizacao = new AutorizacaoService(
+    new UserProfileRepository(supabase),
+    new UsuarioRepository(supabase),
+    new MembrosCelulaRepository(supabase),
+  );
+  await autorizacao.exigirPerfil(user.id, SECRETARIA_ROLES);
+
+  return new CursoRepository(supabase).findNaoDeletados();
 }
 
 export async function contarConclusoesPasso(

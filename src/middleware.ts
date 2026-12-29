@@ -1,5 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { resolvePostLoginPath } from '@/modules/controleacesso/domain/navigation'
+import { Perfil } from '@/modules/controleacesso/domain/types'
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({
@@ -38,8 +40,14 @@ export async function middleware(request: NextRequest) {
   }
 
   if (user && (pathname === '/login' || pathname === '/cadastro')) {
+    const { data: perfil } = await supabase
+      .from('user_profiles')
+      .select('profile')
+      .eq('user_id', user.id)
+      .maybeSingle()
+    const perfis = (perfil?.profile as string[] | undefined) ?? [Perfil.MEMBRO]
     const redirectUrl = request.nextUrl.clone()
-    redirectUrl.pathname = '/dashboard'
+    redirectUrl.pathname = resolvePostLoginPath(perfis)
     return NextResponse.redirect(redirectUrl)
   }
 

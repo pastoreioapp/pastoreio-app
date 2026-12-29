@@ -47,7 +47,7 @@ export class TrajetoriaRepository {
   async findPassos(trajetoriaId: number): Promise<PassoDaEstrutura[]> {
     const { data, error } = await this.supabase
       .from(TABLE_PASSOS)
-      .select("id, nome, ordem, grupo_id")
+      .select("id, nome, ordem, grupo_id, curso_id")
       .eq("trajetoria_id", trajetoriaId)
       .eq("deletado", false);
 
@@ -137,6 +137,49 @@ export class TrajetoriaRepository {
       }
       throw new Error(error.message);
     }
+  }
+
+  async findPassosIdsAtivosPorCurso(cursoId: number): Promise<number[]> {
+    const { data, error } = await this.supabase
+      .from(TABLE_PASSOS)
+      .select("id")
+      .eq("curso_id", cursoId)
+      .eq("deletado", false);
+
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((row) => Number((row as { id: number }).id));
+  }
+
+  async concluirPassosPorCurso(
+    membroId: number,
+    cursoId: number,
+    dataConclusao: string,
+  ): Promise<void> {
+    const passoIds = await this.findPassosIdsAtivosPorCurso(cursoId);
+    if (passoIds.length === 0) return;
+
+    const atuais = await this.findPassosDoMembro(membroId);
+    const jaConcluidos = new Set(
+      atuais
+        .filter((p) => p.dataConclusao != null)
+        .map((p) => p.passoId),
+    );
+
+    const pendentes = passoIds.filter((id) => !jaConcluidos.has(id));
+    if (pendentes.length === 0) return;
+
+    const insercoes = pendentes.map((passoId) => ({
+      membro_id: membroId,
+      passo_id: passoId,
+      status: "Concluído",
+      data_conclusao: dataConclusao,
+    }));
+
+    const { error } = await this.supabase
+      .from(TABLE_CONCLUSOES)
+      .upsert(insercoes, { onConflict: "membro_id,passo_id" });
+
+    if (error) throw new Error(error.message);
   }
 
   async deletePassos(membroId: number, passoIds: number[]): Promise<void> {

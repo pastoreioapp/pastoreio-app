@@ -71,6 +71,8 @@ Aqui ficam as **páginas** (uma pasta = uma rota) e as **Server Actions** (funç
 | Onde | O que fica |
 |------|------------|
 | `app/(private)/...` | Páginas que exigem login (dashboard, membros, encontros, etc.) |
+| `app/(private)/inicio`, `/minha-celula`, `/cursos`, `/agenda` | Área do membro (papel Membro) |
+| `app/actions/area-membro` | Consultas e inscrições da própria pessoa na área do membro |
 | `app/(private)/secretaria/celulas` | Gestão de células da Secretaria e do Administrador da Igreja |
 | `app/(private)/secretaria/grupos` | Estrutura de grupos, realocação de células e organograma da igreja |
 | `app/(private)/secretaria/trajetoria` | Gestão de fases e passos da trajetória pastoral (Secretaria e Administrador da Igreja) |
@@ -123,6 +125,10 @@ Dentro de cada módulo:
 | **infra** | Acesso real ao banco (Supabase) ou a APIs externas. Implementa “buscar/salvar no banco” usando o domain. |
 
 **Exemplo**: para listar membros, a Server Action em `app/actions/membros/` chama o `MembroService` em `modules/secretaria/application/`. O service usa o `MembroRepository` em `modules/secretaria/infra/`, que conversa com o Supabase.
+
+### Migrations relevantes ao módulo de membros
+
+Antes de publicar em um banco novo, rode `migrations/diagnostico_modulo_membros.sql` (somente leitura) e aplique `migrations/10-modulo_membros_passo_curso.sql` (`passos.curso_id`).
 
 ### 4. `shared/` — Código compartilhado
 

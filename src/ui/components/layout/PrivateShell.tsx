@@ -29,10 +29,10 @@ export function PrivateShell({ children }: { children: ReactNode }) {
         "--shell-gap": theme.spacing(3),
         display: "flex",
         minHeight: "100dvh",
-        backgroundColor: theme.palette.surface.page,
-        px: { xs: 2, sm: 2.5, md: 3, lg: 6 },
-        py: { xs: 2, sm: 2.5, md: "var(--shell-gap)" },
-        gap: "var(--shell-gap)",
+        backgroundColor: { xs: theme.palette.background.paper, md: theme.palette.surface.page },
+        px: { xs: 0, md: 3, lg: 6 },
+        py: { xs: 0, md: "var(--shell-gap)" },
+        gap: { xs: 0, md: "var(--shell-gap)" },
       }}
     >
       <Sidebar
@@ -46,7 +46,7 @@ export function PrivateShell({ children }: { children: ReactNode }) {
           flexDirection: "column",
           flex: 1,
           minWidth: 0,
-          gap: "var(--shell-gap)",
+          gap: { xs: 0, md: "var(--shell-gap)" },
         }}
       >
         <Header
@@ -61,9 +61,21 @@ export function PrivateShell({ children }: { children: ReactNode }) {
             flexDirection: "column",
             minHeight: 0,
             backgroundColor: theme.palette.background.paper,
-            border: `1px solid ${theme.palette.border.header}`,
-            borderRadius: "24px",
-            boxShadow: `0 1px 2px ${alpha(theme.palette.shadow, 0.04)}, 0 8px 24px ${alpha(theme.palette.primary.main, 0.08)}`,
+            border: { xs: "none", md: `1px solid ${theme.palette.border.header}` },
+            borderRadius: { xs: 0, md: "24px" },
+            boxShadow: {
+              xs: "none",
+              md: `0 1px 2px ${alpha(theme.palette.shadow, 0.04)}, 0 8px 24px ${alpha(theme.palette.primary.main, 0.08)}`,
+            },
+            // Sobe o banner por baixo do header flutuante no mobile.
+            // 62px/82px = altura do header em xs/sm (toolbar + padding + borda).
+            mt: currentPage
+              ? {
+                  xs: `calc(-1 * (${theme.spacing(2)} + 62px))`,
+                  sm: `calc(-1 * (${theme.spacing(2.5)} + 82px))`,
+                  md: 0,
+                }
+              : 0,
           }}
         >
           {currentPage && (
@@ -78,7 +90,7 @@ export function PrivateShell({ children }: { children: ReactNode }) {
               minWidth: 0,
               minHeight: 0,
               // Sobe sobre o banner; o conteúdo define fundo opaco nos cards.
-              mt: currentPage ? { xs: -6, md: -9 } : 0,
+              mt: currentPage ? -9 : 0,
               mx: { xs: 1.5, sm: 2, md: 3 },
               pb: { xs: 2.5, sm: 3, md: 4 },
             }}

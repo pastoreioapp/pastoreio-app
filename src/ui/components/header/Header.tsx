@@ -82,7 +82,12 @@ export function Header({ isMobile, mobileOpen, onMenuClick }: Props) {
                     `0 1px 2px ${alpha(theme.palette.shadow, 0.04)}, 0 8px 24px ${alpha(theme.palette.primary.main, 0.08)}`,
                 px: { xs: 1, sm: 2, md: 3 },
                 py: { xs: 1, md: 1.5 },
-                margin: 0,
+                // No mobile o shell não tem padding; a margem fica no próprio header flutuante.
+                top: { xs: theme.spacing(2), sm: theme.spacing(2.5), md: 0 },
+                mx: { xs: 2, sm: 2.5, md: 0 },
+                mt: { xs: 2, sm: 2.5, md: 0 },
+                width: { xs: "auto", md: "100%" },
+                mb: 0,
             }}
         >
             <Toolbar

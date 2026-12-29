@@ -39,7 +39,6 @@ export function SaudeCelulaCard({
                 background: tokens.background,
                 color: theme.palette.common.white,
                 p: { xs: 3, md: 3.5 },
-                height: "450px",
                 display: "flex",
                 flexDirection: "column",
                 boxShadow: `0 1px 3px ${alpha(theme.palette.common.black, 0.08)}, 0 8px 24px ${alpha(theme.palette.common.black, 0.06)}`,
@@ -58,9 +57,9 @@ export function SaudeCelulaCard({
                 sx={{
                     position: "absolute",
                     right: { xs: -15, md: -20 },
-                    bottom: { xs: -15, md: -22 },
-                    width: { xs: 160, md: 224 },
-                    height: { xs: 160, md: 224 },
+                    bottom: { xs: -15, md: -35 },
+                    width: { xs: 160, md: 160 },
+                    height: { xs: 160, md: 160 },
                     pointerEvents: "none",
                     userSelect: "none",
                     zIndex: 0,
@@ -120,7 +119,7 @@ export function SaudeCelulaCard({
                         opacity: 1,
                         color: tokens.versiculoColor,
                         maxWidth: 240,
-                        mb: 3,
+                        mb: {xs: 3, md: 6 }
                     }}
                 >
                     {versiculo}

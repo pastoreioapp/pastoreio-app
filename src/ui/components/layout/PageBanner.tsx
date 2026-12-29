@@ -22,7 +22,8 @@ function PaisagemBanner() {
                 position: "absolute",
                 right: { xs: -44, sm: 0 },
                 bottom: 0,
-                height: "100%",
+                // No mobile o banner cresce para cima; a ilustração fica na base e o céu extra cobre o header.
+                height: { xs: 204, md: "100%" },
                 pointerEvents: "none",
                 // Dissolve a ilustração antes de ela chegar no título.
                 maskImage: {
@@ -90,11 +91,12 @@ export function PageBanner({ titulo, descricao }: Props) {
             sx={{
                 position: "relative",
                 flexShrink: 0,
-                height: { xs: 152, md: 204 },
+                height: { xs: 272, sm: 300, md: 204 },
                 px: { xs: 2.5, sm: 3, md: 5 },
-                pt: { xs: 2.5, md: 3.5 },
+                // Espaço para o header flutuante sobreposto no mobile.
+                pt: { xs: 11.5, sm: 14.5, md: 3.5 },
                 overflow: "hidden",
-                borderRadius: "23px 23px 0 0",
+                borderRadius: { xs: 0, md: "23px 23px 0 0" },
                 background: `linear-gradient(90deg, ${theme.palette.surface.brandSoftStart} 45%, ${theme.palette.visitor.bg} 75%, ${theme.palette.visitor.chip})`,
             }}
         >

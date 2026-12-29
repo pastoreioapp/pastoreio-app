@@ -91,10 +91,10 @@ const MENU_SECTIONS: {
   {
     title: "Secretaria",
     items: [
-      { href: "/secretaria/celulas", label: "Gerenciar células", description: "Consulte e cadastre células" },
-      { href: "/secretaria/usuarios", label: "Gerenciar usuários", description: "Contas, papéis e acesso ao sistema" },
-      { href: "/secretaria/grupos", label: "Gerenciar grupos", description: "Estrutura hierárquica e organograma" },
-      { href: "/secretaria/trajetoria", label: "Gerenciar trajetória", description: "Fases e passos da trajetória da igreja" },
+      { href: "/secretaria/celulas", label: "Células", description: "Consulte e cadastre células" },
+      { href: "/secretaria/usuarios", label: "Usuários", description: "Contas, papéis e acesso ao sistema" },
+      { href: "/secretaria/grupos", label: "Grupos", description: "Estrutura hierárquica e organograma" },
+      { href: "/secretaria/trajetoria", label: "Trajetória", description: "Fases e passos da trajetória da igreja" },
       {
         href: "/secretaria/multiplicacoes",
         label: "Solicitações de Multiplicação",

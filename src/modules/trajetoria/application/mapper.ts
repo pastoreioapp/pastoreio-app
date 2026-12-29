@@ -11,7 +11,7 @@ import type {
   TrajetoriaDoMembroDto,
 } from "./dtos";
 
-const NOME_SEM_FASE = "Sem fase";
+const NOME_SEM_FASE = "Outros passos";
 
 interface TrajetoriaResumo {
   id: number;

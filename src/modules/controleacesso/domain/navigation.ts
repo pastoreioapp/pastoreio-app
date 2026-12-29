@@ -79,22 +79,22 @@ export const APP_ROUTE_ACCESS: RouteAccessConfig[] = [
     allowedRoles: SECRETARIA_ROLES,
   },
   {
-    title: "Gerenciar usuários",
+    title: "Usuários",
     href: "/secretaria/usuarios",
     allowedRoles: SECRETARIA_ROLES,
   },
   {
-    title: "Gerenciar grupos",
+    title: "Grupos",
     href: "/secretaria/grupos",
     allowedRoles: SECRETARIA_ROLES,
   },
   {
-    title: "Gerenciar trajetória",
+    title: "Trajetória",
     href: "/secretaria/trajetoria",
     allowedRoles: SECRETARIA_ROLES,
   },
   {
-    title: "Solicitações de Multiplicação",
+    title: "Multiplicação",
     href: "/secretaria/multiplicacoes",
     allowedRoles: SECRETARIA_ROLES,
   },

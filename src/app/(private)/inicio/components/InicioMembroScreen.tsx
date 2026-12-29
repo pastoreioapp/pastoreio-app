@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
-import Link from "next/link";
+import { IconRoute, IconUserCircle } from "@tabler/icons-react";
 import { getTrajetoriaMembro } from "@/app/actions/area-membro";
 import type { TrajetoriaDoMembroDto } from "@/modules/trajetoria/application/dtos";
-import { LoadingBox } from "@/ui/components/feedback/LoadingBox";
+import { MembroAreaLayout } from "@/ui/components/area-membro/MembroAreaLayout";
+import { MembroEstadoVazio } from "@/ui/components/area-membro/MembroEstadoVazio";
 import { ErrorBox } from "@/ui/components/feedback/ErrorBox";
+import { LoadingBox } from "@/ui/components/feedback/LoadingBox";
+import { useAppAuthentication } from "@/ui/hooks/useAppAuthentication";
+import { TrajetoriaTrilhaMembro } from "./TrajetoriaTrilhaMembro";
 
 export function InicioMembroScreen() {
+  const { loggedUser } = useAppAuthentication();
   const [data, setData] = useState<TrajetoriaDoMembroDto | null | undefined>(
     undefined,
   );
@@ -38,84 +39,55 @@ export function InicioMembroScreen() {
     };
   }, []);
 
-  if (erro) return <ErrorBox message={erro} />;
-  if (data === undefined) return <LoadingBox />;
+  const totalPassos =
+    data?.grupos.reduce((acumulador, grupo) => acumulador + grupo.passos.length, 0) ?? 0;
 
-  if (data == null) {
-    return (
-      <Box sx={{ px: 2, py: 3 }}>
-        <Typography color="text.secondary">
-          Ainda não há cadastro de pessoa vinculado à sua conta. Complete seu
-          perfil para ver sua trajetória.
-        </Typography>
-      </Box>
-    );
-  }
+  const renderConteudo = () => {
+    if (erro) {
+      return <ErrorBox message={erro} />;
+    }
 
-  const totalPassos = data.grupos.reduce((n, g) => n + g.passos.length, 0);
-  const concluidos = data.grupos.reduce(
-    (n, g) => n + g.passos.filter((p) => p.concluido).length,
-    0,
-  );
+    if (data === undefined) {
+      return <LoadingBox />;
+    }
+
+    if (data === null) {
+      const semCadastro = loggedUser?.membroId == null;
+      return (
+        <MembroEstadoVazio
+          icone={
+            semCadastro ? (
+              <IconUserCircle size={28} stroke={1.75} />
+            ) : (
+              <IconRoute size={28} stroke={1.75} />
+            )
+          }
+          titulo={semCadastro ? "Cadastro ainda não vinculado" : "Trajetória indisponível"}
+          descricao={
+            semCadastro
+              ? "Ainda não há cadastro de pessoa vinculado à sua conta. Complete seu perfil para ver sua trajetória."
+              : "Nenhuma trajetória ativa está disponível no momento. Você pode continuar acessando Cursos e Agenda pelo menu."
+          }
+        />
+      );
+    }
+
+    if (totalPassos === 0) {
+      return (
+        <MembroEstadoVazio
+          icone={<IconRoute size={28} stroke={1.75} />}
+          titulo="Nenhum passo disponível"
+          descricao="Nenhum passo da trajetória está disponível no momento."
+        />
+      );
+    }
+
+    return <TrajetoriaTrilhaMembro trajetoria={data} />;
+  };
 
   return (
-    <Box sx={{ px: 2, py: 3, maxWidth: 560, mx: "auto" }}>
-      <Typography variant="h5" fontWeight={600} gutterBottom>
-        Olá!
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 3 }}>
-        {data.nome} · {concluidos} de {totalPassos || "—"} passos
-      </Typography>
-
-      {totalPassos === 0 ? (
-        <Typography color="text.secondary">
-          Nenhum passo da trajetória está disponível no momento.
-        </Typography>
-      ) : (
-        <Stack spacing={3}>
-          {data.grupos.map((grupo) => (
-            <Box key={grupo.id ?? grupo.nome}>
-              <Typography
-                variant="overline"
-                color="text.secondary"
-                fontWeight={700}
-              >
-                {grupo.nome}
-              </Typography>
-              <Stack spacing={1} sx={{ mt: 1 }}>
-                {grupo.passos.map((passo) => (
-                  <Box
-                    key={passo.id}
-                    sx={{
-                      border: "1px solid",
-                      borderColor: "divider",
-                      borderRadius: 2,
-                      p: 1.5,
-                    }}
-                  >
-                    <Typography fontWeight={600}>{passo.nome}</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {passo.concluido
-                        ? `Concluído${passo.dataConclusao ? ` em ${passo.dataConclusao}` : ""}`
-                        : "Pendente"}
-                    </Typography>
-                    {passo.cursoId != null && !passo.concluido ? (
-                      <Button
-                        component={Link}
-                        href="/cursos"
-                        size="small"
-                        sx={{ mt: 1 }}
-                      >
-                        Ver curso
-                      </Button>
-                    ) : null}
-                  </Box>
-                ))}
-              </Stack>
-            </Box>
-          ))}
-        </Stack>
-      )}
-    </Box>
+    <MembroAreaLayout variant="saudacao" nome={loggedUser?.nome}>
+      {renderConteudo()}
+    </MembroAreaLayout>
   );
 }

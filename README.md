@@ -41,10 +41,11 @@ Estas contas foram criadas para exercitar os perfis no ambiente de desenvolvimen
 
 | Perfil | E-mail | Senha |
 |--------|--------|-------|
-| Auxiliar | `auxiliar@gmail.com` | `auxiliar` |
+| Administrador da Igreja | `admin@gmail.com` | `admin123` |
 | Secretaria | `secretaria@gmail.com` | `secretaria` |
 | Líder | `lider@gmail.com` | `lider123` |
-| Administrador da Igreja | `admin@gmail.com` | `admin123` |
+| Auxiliar | `auxiliar@gmail.com` | `auxiliar` |
+| Membro | `membro@gmail.com` | `membro` |
 
 ---
 

@@ -98,5 +98,30 @@
     "tokensPer100ProductLines": 417542.0087336244,
     "listPriceUsdPer100ProductLines": 0.1297755633187773,
     "sizeQuality": "change-branch"
+  },
+  {
+    "changeSlug": "modulo-membros",
+    "generatedAt": "2026-12-29T13:51:16.509Z",
+    "tasks": "27/27",
+    "executionMs": 1752185,
+    "costUsd": 0,
+    "listPriceUsd": 2.6065529000000005,
+    "tokens": 16486773,
+    "inputCacheWrite": 198924,
+    "inputNoCacheWrite": 602114,
+    "cacheRead": 15484606,
+    "outputTokens": 201129,
+    "cacheReadShare": 0.9392138776945615,
+    "compactions": 2,
+    "subagentStarts": 6,
+    "usageQuality": "estimate-range-model",
+    "productFiles": 63,
+    "productInsertions": 4304,
+    "productDeletions": 38,
+    "productLinesChanged": 4342,
+    "totalFiles": 89,
+    "tokensPer100ProductLines": 379704.58314140944,
+    "listPriceUsdPer100ProductLines": 0.06003115845232612,
+    "sizeQuality": "change-branch"
   }
 ]

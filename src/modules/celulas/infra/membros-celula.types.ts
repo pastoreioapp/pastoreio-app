@@ -60,6 +60,19 @@ export type CandidatoVinculoRow = {
     | null;
 };
 
+export type HistoricoVinculoRow = {
+  id: number;
+  celula_id: number;
+  membro_id: number;
+  papel_celula: string | null;
+  data_entrada: string | null;
+  data_saida: string | null;
+  celulas:
+    | { id: number; nome: string | null; deletado: boolean }
+    | { id: number; nome: string | null; deletado: boolean }[]
+    | null;
+};
+
 export type MembroCadastroRow = {
   id: number;
   nome: string | null;

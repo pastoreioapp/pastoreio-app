@@ -16,9 +16,21 @@ import type {
 } from "../infra/membros-celula.types";
 import type {
   CandidatoVinculoDto,
+  HistoricoVinculoDto,
   MembroDaCelulaListItemDto,
   VinculoCelulaDto,
 } from "./dtos";
+
+type AcessoHistoricoVinculos = {
+  permitirLider: boolean;
+};
+
+function exigirIdPositivo(valor: number, mensagem: string): number {
+  if (!Number.isInteger(valor) || valor <= 0) {
+    throw new Error(mensagem);
+  }
+  return valor;
+}
 
 function hoje(): string {
   return new Date().toISOString().split("T")[0];
@@ -60,6 +72,22 @@ export class MembrosCelulaService {
     data: string,
   ): Promise<MembroDaCelulaListItemDto[]> {
     return this.repo.findMembrosByCelulaIdNaData(celulaId, data);
+  }
+
+  async listHistoricoVinculos(
+    membroId: number,
+    celulaId: number,
+    acesso: AcessoHistoricoVinculos,
+  ): Promise<HistoricoVinculoDto[]> {
+    await this.exigirPessoaDaCelula(membroId, celulaId, acesso);
+    const vinculos = await this.repo.findHistoricoVinculosByMembroId(membroId);
+    return [...vinculos].sort((a, b) => {
+      if (a.ativo !== b.ativo) return a.ativo ? -1 : 1;
+      const dataA = a.dataEntrada ?? "";
+      const dataB = b.dataEntrada ?? "";
+      if (dataA !== dataB) return dataB.localeCompare(dataA);
+      return b.id - a.id;
+    });
   }
 
   async findVinculo(vinculoId: number): Promise<VinculoCelulaDto | null> {
@@ -496,6 +524,27 @@ export class MembrosCelulaService {
     }
 
     return papel;
+  }
+
+  private async exigirPessoaDaCelula(
+    membroId: number,
+    celulaId: number,
+    acesso: AcessoHistoricoVinculos,
+  ): Promise<void> {
+    exigirIdPositivo(membroId, "Pessoa inválida para o histórico de células.");
+    exigirIdPositivo(celulaId, "Célula inválida para o histórico de células.");
+
+    const vinculo = await this.repo.findVinculoAtivoNaCelula(celulaId, membroId);
+    if (!vinculo) {
+      throw new Error("Esta pessoa não pertence à célula informada.");
+    }
+
+    if (
+      !acesso.permitirLider &&
+      vinculo.papelCelula === PapelCelula.LIDER_CELULA
+    ) {
+      throw new Error("A ficha de um líder não está disponível em Membros.");
+    }
   }
 
   private async exigirVinculoAtivo(

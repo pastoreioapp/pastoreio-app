@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Box, Grid, IconButton, Tooltip, Typography, type SxProps, type Theme } from "@mui/material";
 import { IconArrowLeft, IconPencil, IconUserMinus, IconUserSearch } from "@tabler/icons-react";
 import type { MembroDaCelulaListItemDto } from "@/modules/celulas/application/dtos";
@@ -11,6 +11,7 @@ import { InformacaoHeader } from "./informacoesHeader";
 import { InformacoesGroup } from "./informacoesGroup";
 import { EtapasTabs } from "./etapasTabs";
 import { ModalConfirmarDesvinculo } from "./ModalConfirmarDesvinculo";
+import { ModalHistoricoVinculos } from "./ModalHistoricoVinculos";
 import { enqueueSnackbar } from "notistack";
 import { alpha } from "@mui/material/styles";
 import { theme } from "@/ui/utils/theme";
@@ -54,7 +55,13 @@ export function Informacao({
     sx?: SxProps<Theme>;
 }) {
     const [modalAberto, setModalAberto] = useState(false);
+    const [modalHistoricoAberto, setModalHistoricoAberto] = useState(false);
     const [desvinculando, setDesvinculando] = useState(false);
+
+    useEffect(() => {
+        setModalAberto(false);
+        setModalHistoricoAberto(false);
+    }, [data?.id]);
 
     if (!data) return <MensagemNenhumMembroSelecionado />;
 
@@ -213,6 +220,7 @@ export function Informacao({
                         nome={data.nome}
                         funcao={data.funcao}
                         avatarUrl={data.avatarUrl}
+                        onVerHistorico={() => setModalHistoricoAberto(true)}
                     />
                 </Box>
 
@@ -246,6 +254,13 @@ export function Informacao({
                 loading={desvinculando}
                 onClose={() => setModalAberto(false)}
                 onConfirm={handleConfirmarDesvinculo}
+            />
+            <ModalHistoricoVinculos
+                open={modalHistoricoAberto}
+                membroId={data.id}
+                celulaId={data.celulaId}
+                nomeDoMembro={data.nome ?? "este membro"}
+                onClose={() => setModalHistoricoAberto(false)}
             />
         </Box>
     );

@@ -1,6 +1,9 @@
+"use client";
+
 import type { PapelCelula } from "@/modules/celulas/domain/papel-celula";
 import { getFuncaoCores, getFuncaoLabel } from "../../lib/getFuncaoLabel";
-import { Avatar, Box, Typography } from "@mui/material";
+import { Avatar, Box, Button, Typography } from "@mui/material";
+import { IconHistory } from "@tabler/icons-react";
 import { alpha } from "@mui/material/styles";
 import { theme } from "@/ui/utils/theme";
 
@@ -8,10 +11,12 @@ export function InformacaoHeader({
     nome,
     funcao,
     avatarUrl,
+    onVerHistorico,
 }: {
     nome: string | null;
     funcao: PapelCelula | null;
     avatarUrl?: string | null;
+    onVerHistorico: () => void;
 }) {
     const displayNome = nome ?? "";
     const displayFuncao = getFuncaoLabel(funcao);
@@ -22,6 +27,7 @@ export function InformacaoHeader({
                 flexDirection: "column",
                 alignItems: { xs: "center", md: "flex-start" },
                 flexShrink: 0,
+                width: "100%",
                 mt: { xs: -5, md: -6 },
             }}
         >
@@ -53,16 +59,45 @@ export function InformacaoHeader({
             </Typography>
             <Box
                 sx={{
-                    ...getFuncaoCores(funcao),
                     mt: 1,
-                    py: 0.5,
-                    px: 2,
-                    borderRadius: 1,
+                    width: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 1,
+                    flexWrap: "wrap",
                 }}
             >
-                <Typography sx={{ fontSize: "0.8rem", fontWeight: 600 }}>
-                    {displayFuncao}
-                </Typography>
+                <Box
+                    sx={{
+                        ...getFuncaoCores(funcao),
+                        py: 0.5,
+                        px: 2,
+                        borderRadius: 1,
+                    }}
+                >
+                    <Typography sx={{ fontSize: "0.8rem", fontWeight: 600 }}>
+                        {displayFuncao}
+                    </Typography>
+                </Box>
+                <Button
+                    onClick={onVerHistorico}
+                    startIcon={<IconHistory size={16} />}
+                    sx={{
+                        ml: "auto",
+                        textTransform: "none",
+                        fontWeight: 600,
+                        fontSize: "0.8rem",
+                        color: theme.palette.primary.main,
+                        px: 1,
+                        minWidth: 0,
+                        "&:hover": {
+                            bgcolor: alpha(theme.palette.primary.main, 0.06),
+                        },
+                    }}
+                >
+                    Histórico de células
+                </Button>
             </Box>
         </Box>
     );

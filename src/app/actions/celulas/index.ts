@@ -2,6 +2,7 @@
 
 import type {
   CandidatoVinculoDto,
+  HistoricoVinculoDto,
   MembroDaCelulaListItemDto,
 } from "@/modules/celulas/application/dtos";
 import { MembrosCelulaService } from "@/modules/celulas/application/membros-celula.service";
@@ -9,6 +10,7 @@ import { PapelCelula } from "@/modules/celulas/domain/papel-celula";
 import { CelulaRepository } from "@/modules/celulas/infra/celula.repository";
 import { MembrosCelulaRepository } from "@/modules/celulas/infra/membros-celula.repository";
 import { AutorizacaoService } from "@/modules/controleacesso/application/autorizacao.service";
+import { SECRETARIA_ROLES } from "@/modules/controleacesso/domain/types";
 import { UserProfileRepository } from "@/modules/controleacesso/infra/user-profile.repository";
 import { UsuarioRepository } from "@/modules/controleacesso/infra/usuario.repository";
 import { createClient } from "@/shared/supabase/server";
@@ -60,6 +62,31 @@ async function exigirLiderancaDaSessao(): Promise<{
   return { celulaId, audit };
 }
 
+async function resolverAcessoHistoricoVinculos(
+  celulaIdInformada?: number,
+): Promise<{ celulaId: number; permitirLider: boolean }> {
+  const { userId } = await getAuthenticatedUser();
+  const supabase = await createClient();
+  const profiles = await new UserProfileRepository(supabase).findProfiles(
+    userId,
+  );
+  const ehSecretaria = SECRETARIA_ROLES.some((perfil) =>
+    profiles.includes(perfil),
+  );
+
+  if (ehSecretaria) {
+    const celulaId = Number(celulaIdInformada);
+    if (!Number.isInteger(celulaId) || celulaId <= 0) {
+      throw new Error("Informe a célula para consultar o histórico de células.");
+    }
+    return { celulaId, permitirLider: true };
+  }
+
+  const autorizacao = await getAutorizacaoService();
+  const celulaId = await autorizacao.exigirLiderancaCelula(userId);
+  return { celulaId, permitirLider: false };
+}
+
 async function exigirVinculoDaCelulaDaSessao(vinculoId: number): Promise<{
   celulaId: number;
   audit: string;
@@ -107,6 +134,17 @@ export async function listMembrosDaCelulaParaData(
 ): Promise<MembroDaCelulaListItemDto[]> {
   const service = await getMembrosCelulaService();
   return service.listMembrosNaData(celulaId, data);
+}
+
+export async function listHistoricoVinculosDoMembro(
+  membroId: number,
+  celulaId?: number,
+): Promise<HistoricoVinculoDto[]> {
+  const acesso = await resolverAcessoHistoricoVinculos(celulaId);
+  const service = await getMembrosCelulaService();
+  return service.listHistoricoVinculos(Number(membroId), acesso.celulaId, {
+    permitirLider: acesso.permitirLider,
+  });
 }
 
 export async function listCandidatosVinculo(

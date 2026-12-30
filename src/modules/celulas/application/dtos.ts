@@ -154,6 +154,16 @@ export interface VinculoCelulaDto {
   dataSaida: string | null;
 }
 
+export interface HistoricoVinculoDto {
+  id: number;
+  celulaId: number;
+  celulaNome: string;
+  papel: PapelCelula | null;
+  dataEntrada: string | null;
+  dataSaida: string | null;
+  ativo: boolean;
+}
+
 export interface AcompanhamentoPastoralDto {
   id: number;
   membroId: number;

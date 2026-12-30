@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type {
   CandidatoVinculoDto,
+  HistoricoVinculoDto,
   MembroDaCelulaListItemDto,
   VinculoCelulaResumoDto,
 } from "../application/dtos";
@@ -10,11 +11,15 @@ import {
   parsePapelCelula,
 } from "../domain/papel-celula";
 import { mensagemErroBanco } from "./erros-banco";
-import { rowToMembroDaCelulaListItemDto } from "./membros-celula.mapper";
+import {
+  rowToHistoricoVinculoDto,
+  rowToMembroDaCelulaListItemDto,
+} from "./membros-celula.mapper";
 import type {
   CandidatoMembroRow,
   CandidatoVinculoRow,
   GravacaoVinculoLote,
+  HistoricoVinculoRow,
   MembroCadastroRow,
   VinculoCelulaCompleto,
   VinculoLotePayload,
@@ -225,6 +230,24 @@ export class MembrosCelulaRepository {
     if (error) throw new Error(mensagemErroBanco(error));
     if (!data) return null;
     return rowToVinculoCompleto(data as Record<string, unknown>);
+  }
+
+  async findHistoricoVinculosByMembroId(
+    membroId: number,
+  ): Promise<HistoricoVinculoDto[]> {
+    const { data, error } = await this.supabase
+      .from(TABLE)
+      .select(
+        "id, celula_id, membro_id, papel_celula, data_entrada, data_saida, celulas(id, nome, deletado)",
+      )
+      .eq("membro_id", membroId)
+      .eq("deletado", false)
+      .order("data_entrada", { ascending: false, nullsFirst: false })
+      .order("id", { ascending: false });
+
+    if (error) throw new Error(mensagemErroBanco(error));
+
+    return ((data ?? []) as HistoricoVinculoRow[]).map(rowToHistoricoVinculoDto);
   }
 
   async findVinculosAtivosByMembroId(

@@ -1,5 +1,9 @@
-import type { MembroDaCelulaListItemDto } from "../application/dtos";
+import type {
+  HistoricoVinculoDto,
+  MembroDaCelulaListItemDto,
+} from "../application/dtos";
 import { parsePapelCelula } from "../domain/papel-celula";
+import type { HistoricoVinculoRow } from "./membros-celula.types";
 
 type MembrosCelulaRow = {
   id: number;
@@ -84,5 +88,29 @@ export function rowToMembroDaCelulaListItemDto(
     avatarUrl: m.avatar_url != null ? String(m.avatar_url) : null,
     ativo: Boolean(m.ativo),
     dataEntrada: row.data_entrada != null ? String(row.data_entrada) : null,
+  };
+}
+
+function celulaDoHistorico(
+  celulas: HistoricoVinculoRow["celulas"],
+): { id: number; nome: string | null; deletado: boolean } | null {
+  if (celulas == null) return null;
+  return Array.isArray(celulas) ? (celulas[0] ?? null) : celulas;
+}
+
+export function rowToHistoricoVinculoDto(
+  row: HistoricoVinculoRow,
+): HistoricoVinculoDto {
+  const celula = celulaDoHistorico(row.celulas);
+  const nome = celula?.nome?.trim() ?? "";
+
+  return {
+    id: Number(row.id),
+    celulaId: Number(row.celula_id),
+    celulaNome: nome !== "" ? nome : "Célula sem nome",
+    papel: parsePapelCelula(row.papel_celula),
+    dataEntrada: row.data_entrada != null ? String(row.data_entrada) : null,
+    dataSaida: row.data_saida != null ? String(row.data_saida) : null,
+    ativo: row.data_saida == null,
   };
 }

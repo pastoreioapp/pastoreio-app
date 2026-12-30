@@ -35,14 +35,22 @@ const inputSx = {
   "& .MuiInputLabel-root.Mui-focused": { color: theme.palette.primary.main },
 } as const;
 
+export type CadastroUsuarioValoresIniciais = {
+  nome?: string;
+  email?: string;
+  telefone?: string;
+};
+
 export function ModalCadastroUsuario({
   open,
   onClose,
   onSuccess,
+  valoresIniciais,
 }: {
   open: boolean;
   onClose: () => void;
   onSuccess: (conta: ContaUsuarioDto) => void;
+  valoresIniciais?: CadastroUsuarioValoresIniciais | null;
 }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
@@ -54,13 +62,13 @@ export function ModalCadastroUsuario({
 
   useEffect(() => {
     if (!open) return;
-    setNome("");
-    setEmail("");
-    setTelefone("");
+    setNome(valoresIniciais?.nome?.trim() ?? "");
+    setEmail(valoresIniciais?.email?.trim() ?? "");
+    setTelefone(valoresIniciais?.telefone?.trim() ?? "");
     setSenha("");
     setPapeis([]);
     setErroForm(null);
-  }, [open]);
+  }, [open, valoresIniciais]);
 
   function togglePapel(papel: string) {
     setPapeis((atual) =>

@@ -12,6 +12,11 @@ export class MembroService {
     return list.map(toListItemDto);
   }
 
+  async listAtivosSemConta(): Promise<MembroListItemDto[]> {
+    const list = await this.repo.findAtivosSemConta();
+    return list.map(toListItemDto);
+  }
+
   async get(id: number): Promise<MembroDetailDto | null> {
     const membro = await this.repo.findById(id);
     return membro ? toDetailDto(membro) : null;

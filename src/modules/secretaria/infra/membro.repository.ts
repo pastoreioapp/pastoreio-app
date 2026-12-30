@@ -46,6 +46,21 @@ export class MembroRepository {
     return (data ?? []).map(rowToMembro);
   }
 
+  async findAtivosSemConta(): Promise<Membro[]> {
+    const { data, error } = await this.supabase
+      .from(TABLE)
+      .select("*")
+      .eq("deletado", false)
+      .eq("ativo", true)
+      .is("user_id", null)
+      .order("nome", { ascending: true, nullsFirst: false });
+
+    if (error) throw new Error(error.message);
+    return (data ?? [])
+      .map(rowToMembro)
+      .filter((m) => m.userId == null || m.userId === "");
+  }
+
   async findCompativeisAssociacao(
     email: string | null | undefined,
     telefone: string | null | undefined,

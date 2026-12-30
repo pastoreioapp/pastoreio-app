@@ -18,12 +18,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import {
-  IconArrowLeft,
-  IconPencil,
-  IconUserSearch,
-} from "@tabler/icons-react";
-import { MasterDetailEmptyState } from "@/ui/components/layout/MasterDetailEmptyState";
+import { IconPencil } from "@tabler/icons-react";
 import { enqueueSnackbar } from "notistack";
 import {
   inativarUsuario,
@@ -104,24 +99,11 @@ function InformacoesGroup({
   );
 }
 
-function MensagemNenhumaConta() {
-  return (
-    <MasterDetailEmptyState
-      minHeight={320}
-      icon={<IconUserSearch size={48} stroke={1.5} color={theme.palette.text.secondary} />}
-    >
-      Selecione uma conta para ver os detalhes
-    </MasterDetailEmptyState>
-  );
-}
-
 export function UsuarioDetalhe({
   conta,
-  onBack,
   onContaAtualizada,
 }: {
-  conta: ContaUsuarioDto | null;
-  onBack?: () => void;
+  conta: ContaUsuarioDto;
   onContaAtualizada: (conta: ContaUsuarioDto) => void;
 }) {
   const [modalEditar, setModalEditar] = useState(false);
@@ -132,26 +114,22 @@ export function UsuarioDetalhe({
   );
   const [alterandoStatus, setAlterandoStatus] = useState(false);
 
-  const papeisPreservados = useMemo(() => {
-    if (!conta) return [];
-    return conta.perfis.filter((p) =>
-      (PAPEIS_PRESERVADOS as readonly string[]).includes(p),
-    );
-  }, [conta]);
+  const papeisPreservados = useMemo(
+    () =>
+      conta.perfis.filter((p) =>
+        (PAPEIS_PRESERVADOS as readonly string[]).includes(p),
+      ),
+    [conta.perfis],
+  );
 
-  const papeisAtribuiveisAtuais = useMemo(() => {
-    if (!conta) return [];
-    return PAPEIS_ATRIBUIVEIS.filter((p) => conta.perfis.includes(p));
-  }, [conta]);
+  const papeisAtribuiveisAtuais = useMemo(
+    () => PAPEIS_ATRIBUIVEIS.filter((p) => conta.perfis.includes(p)),
+    [conta.perfis],
+  );
 
   useEffect(() => {
-    if (!conta) return;
     setPapeisEdit(PAPEIS_ATRIBUIVEIS.filter((p) => conta.perfis.includes(p)));
-  }, [conta]);
-
-  if (!conta) {
-    return <MensagemNenhumaConta />;
-  }
+  }, [conta.id, conta.perfis]);
 
   const titulo = rotuloConta(conta);
   const podeEditar = !conta.propriaConta;
@@ -172,7 +150,6 @@ export function UsuarioDetalhe({
   }
 
   async function handleSalvarPapeis() {
-    if (!conta) return;
     if (conta.ativo && papeisEdit.length === 0) {
       enqueueSnackbar("Selecione ao menos um papel atribuível.", {
         variant: "error",
@@ -246,38 +223,6 @@ export function UsuarioDetalhe({
             position: "relative",
           }}
         >
-          {onBack && (
-            <Box
-              sx={{
-                position: "absolute",
-                top: 12,
-                left: 12,
-                display: "flex",
-                alignItems: "center",
-              }}
-            >
-              <IconButton
-                onClick={onBack}
-                sx={{
-                  color: theme.palette.common.white,
-                  "&:hover": { bgcolor: alpha(theme.palette.common.white, 0.15) },
-                }}
-              >
-                <IconArrowLeft size={22} />
-              </IconButton>
-              <Typography
-                sx={{
-                  fontSize: "0.9rem",
-                  fontWeight: 600,
-                  color: alpha(theme.palette.common.white, 0.9),
-                  cursor: "pointer",
-                }}
-                onClick={onBack}
-              >
-                Voltar
-              </Typography>
-            </Box>
-          )}
           {podeEditar && (
             <IconButton
               onClick={() => setModalEditar(true)}

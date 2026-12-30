@@ -14,14 +14,6 @@ export function useUsuarios() {
     setFetchTrigger((prev) => prev + 1);
   }, []);
 
-  const aplicarConta = useCallback((conta: ContaUsuarioDto) => {
-    setUsuarios((lista) => {
-      const existe = lista.some((item) => item.id === conta.id);
-      if (!existe) return [...lista, conta];
-      return lista.map((item) => (item.id === conta.id ? conta : item));
-    });
-  }, []);
-
   useEffect(() => {
     let isMounted = true;
 
@@ -51,5 +43,5 @@ export function useUsuarios() {
     };
   }, [fetchTrigger]);
 
-  return { usuarios, loading, erro, refetch, aplicarConta };
+  return { usuarios, loading, erro, refetch };
 }

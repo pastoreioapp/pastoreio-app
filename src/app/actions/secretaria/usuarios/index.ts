@@ -8,6 +8,7 @@ import type {
   UpdateContaUsuarioDto,
   UpdatePapeisContaDto,
 } from "@/modules/controleacesso/application/dtos";
+import type { MembroListItemDto } from "@/modules/secretaria/application/dtos";
 import { GestaoUsuarioService } from "@/modules/controleacesso/application/gestao-usuario.service";
 import { SECRETARIA_ROLES } from "@/modules/controleacesso/domain/types";
 import { ContaAuthRepository } from "@/modules/controleacesso/infra/conta-auth.repository";
@@ -57,6 +58,17 @@ function getService(): GestaoUsuarioService {
 
 function revalidateUsuarios() {
   revalidatePath("/secretaria/usuarios");
+}
+
+function getMembroService(): MembroService {
+  const admin = createAdminClient();
+  const membroRepo = new MembroRepository(admin);
+  return new MembroService(membroRepo);
+}
+
+export async function listPessoasSemConta(): Promise<MembroListItemDto[]> {
+  await exigirSecretaria();
+  return getMembroService().listAtivosSemConta();
 }
 
 export async function listUsuarios(): Promise<ContaUsuarioDto[]> {

@@ -2,7 +2,10 @@ import type { GrupoTrajetoria, Passo } from "./trajetoria";
 
 export type FaseDaEstrutura = Pick<GrupoTrajetoria, "id" | "nome" | "ordem">;
 
-export type PassoDaEstrutura = Pick<Passo, "id" | "nome" | "ordem" | "grupoId">;
+export type PassoDaEstrutura = Pick<
+  Passo,
+  "id" | "nome" | "ordem" | "grupoId" | "cursoId"
+>;
 
 export interface FaseComPassos extends FaseDaEstrutura {
   passos: PassoDaEstrutura[];

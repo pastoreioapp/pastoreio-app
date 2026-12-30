@@ -7,7 +7,13 @@ export function rowToFase(row: FaseRow): FaseDaEstrutura {
 }
 
 export function rowToPasso(row: PassoRow): PassoDaEstrutura {
-  return { id: row.id, nome: row.nome, ordem: row.ordem, grupoId: row.grupo_id };
+  return {
+    id: row.id,
+    nome: row.nome,
+    ordem: row.ordem,
+    grupoId: row.grupo_id,
+    cursoId: row.curso_id ?? null,
+  };
 }
 
 export function rowToMembroPasso(row: MembroPassoRow, membroId: number): MembroPasso {

@@ -16,6 +16,8 @@ export interface PassoDoMembroDto {
   id: number;
   nome: string;
   concluido: boolean;
+  dataConclusao: string | null;
+  cursoId: number | null;
 }
 
 export interface AlteracoesTrajetoriaDto {
@@ -40,6 +42,7 @@ export interface FaseGestaoDto {
 export interface PassoGestaoDto {
   id: number;
   nome: string;
+  cursoId: number | null;
 }
 
 export interface SalvarFaseDto {
@@ -50,6 +53,7 @@ export interface SalvarPassoDto {
   nome: string;
   /** `null` = sem fase. */
   faseId: number | null;
+  cursoId?: number | null;
 }
 
 export type ResultadoTrajetoriaDto<T = null> =

@@ -1011,6 +1011,7 @@ export function CelulaDetalheScreen({ celulaId }: Props) {
             refetch();
           }}
           celulaId={celulaId}
+          onOrientarVinculo={() => setModalVincularAberto(true)}
         />
       )}
 

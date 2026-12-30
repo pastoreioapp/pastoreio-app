@@ -26,6 +26,7 @@ export interface Passo {
   id: number;
   grupoId: number | null;
   trajetoriaId: number | null;
+  cursoId: number | null;
   nome: string;
   descricao: string | null;
   ordem: number | null;

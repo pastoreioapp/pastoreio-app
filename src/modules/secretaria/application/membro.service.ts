@@ -18,6 +18,18 @@ export class MembroService {
   }
 
   async create(dto: CreateMembroDto, criadoPor: string): Promise<Membro> {
+    if (dto.userId == null) {
+      const conflito = await this.repo.findConflitoContatoAtivo(
+        dto.email,
+        dto.telefone,
+      );
+      if (conflito) {
+        throw new Error(
+          "Já existe um cadastro ativo com este e-mail ou telefone. Vincule a pessoa já cadastrada em vez de criar um novo cadastro.",
+        );
+      }
+    }
+
     const now = new Date().toISOString();
     const membro: Membro = {
       id: 0,
@@ -47,6 +59,20 @@ export class MembroService {
   async update(id: number, dto: UpdateMembroDto, atualizadoPor: string): Promise<void> {
     const membro = await this.repo.findById(id);
     if (!membro) throw new Error("Membro não encontrado.");
+
+    const emailFinal = dto.email !== undefined ? dto.email : membro.email;
+    const telefoneFinal =
+      dto.telefone !== undefined ? dto.telefone : membro.telefone;
+    const conflito = await this.repo.findConflitoContatoAtivo(
+      emailFinal,
+      telefoneFinal,
+      id,
+    );
+    if (conflito) {
+      throw new Error(
+        "Já existe um cadastro ativo com este e-mail ou telefone. Vincule a pessoa já cadastrada em vez de criar um novo cadastro.",
+      );
+    }
 
     const now = new Date().toISOString();
     const campos = membroToRow({

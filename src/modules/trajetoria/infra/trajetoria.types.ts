@@ -14,6 +14,7 @@ export interface PassoRow {
   nome: string;
   ordem: number | null;
   grupo_id: number | null;
+  curso_id: number | null;
 }
 
 export interface MembroPassoRow {
@@ -34,6 +35,7 @@ export interface NovoPassoPayload {
   grupo_id: number | null;
   nome: string;
   ordem: number;
+  curso_id?: number | null;
 }
 
 export interface FaseUpdatePayload {
@@ -47,4 +49,5 @@ export interface PassoUpdatePayload {
   grupo_id?: number | null;
   ordem?: number;
   deletado?: boolean;
+  curso_id?: number | null;
 }

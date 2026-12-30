@@ -1,0 +1,167 @@
+{
+  "changeSlug": "modulo-membros",
+  "generatedAt": "2026-12-29T13:51:16.509Z",
+  "tasks": {
+    "total": 27,
+    "done": 27,
+    "pending": 0,
+    "progressLabel": "27/27"
+  },
+  "collection": {
+    "turnCount": 8,
+    "incompleteTurns": 2,
+    "executionMs": 1752185,
+    "newTasksDone": 0,
+    "newTaskIds": [],
+    "subagentStarts": 6,
+    "subagentStops": 4,
+    "compactions": 2,
+    "bySubagentType": {
+      "openspec-implementer": {
+        "starts": 4,
+        "stops": 2,
+        "errors": 0,
+        "aborted": 0,
+        "durationMs": 1271044
+      },
+      "openspec-implementer-complex": {
+        "starts": 2,
+        "stops": 1,
+        "errors": 1,
+        "aborted": 0,
+        "durationMs": 78147
+      },
+      "unknown": {
+        "starts": 0,
+        "stops": 1,
+        "errors": 1,
+        "aborted": 0,
+        "durationMs": 0
+      }
+    },
+    "uiVerifierMs": 0,
+    "models": [
+      "composer-2.5",
+      "gemini-4-neon-xhigh",
+      "claude-sonnet-5-6-high"
+    ],
+    "observedRange": {
+      "from": "2026-12-29T12:23:14.361Z",
+      "to": "2026-12-29T13:13:46.829Z"
+    },
+    "hasLocalTurnData": true
+  },
+  "usage": {
+    "totalTokens": 16486773,
+    "inputCacheWrite": 198924,
+    "inputNoCacheWrite": 602114,
+    "cacheRead": 15484606,
+    "outputTokens": 201129,
+    "cacheReadShare": 0.9392138776945615,
+    "costUsd": 0,
+    "billedUsd": 0,
+    "includedRows": 11,
+    "allIncluded": true,
+    "listPriceUsd": 2.6065529000000005,
+    "listPriceComplete": false,
+    "matchedRows": 11,
+    "byModel": {
+      "gemini-4-neon-xhigh": {
+        "rows": 2,
+        "tokens": 3978681,
+        "billedUsd": 0,
+        "listPriceUsd": 0,
+        "inputCacheWrite": 0,
+        "inputNoCacheWrite": 315307,
+        "cacheRead": 3529478,
+        "outputTokens": 133896
+      },
+      "composer-2.5": {
+        "rows": 8,
+        "tokens": 11872693,
+        "billedUsd": 0,
+        "listPriceUsd": 2.6065529000000005,
+        "inputCacheWrite": 0,
+        "inputNoCacheWrite": 286793,
+        "cacheRead": 11522432,
+        "outputTokens": 63468
+      },
+      "claude-sonnet-5-6-high": {
+        "rows": 1,
+        "tokens": 635399,
+        "billedUsd": 0,
+        "listPriceUsd": 0,
+        "inputCacheWrite": 198924,
+        "inputNoCacheWrite": 14,
+        "cacheRead": 432696,
+        "outputTokens": 3765
+      }
+    },
+    "cloudAgentCount": 0,
+    "csvRange": {
+      "from": "2026-12-29T12:24:06.497Z",
+      "to": "2026-12-29T13:02:02.857Z"
+    },
+    "quality": "estimate-range-model",
+    "note": "Atribuição por intervalo UTC e modelos observados (estimativa). CSV não inclui conversation_id.",
+    "csvActiveMs": 2276360,
+    "csvWallMs": 2276360,
+    "csvPath": "C:\\Users\\Uesr\\Downloads\\modulo-membros.csv",
+    "csvImportedAt": "2026-12-29T13:51:16.319Z"
+  },
+  "codebase": {
+    "quality": "change-branch",
+    "note": "Intervalo da branch do change contra a base em main. Tamanho de produto = src/ + migrations/.",
+    "from": "73e6b4c4c6898ec72457b0d7c1a46faded5c48d9",
+    "to": "85b37fbc5c912fa7ecdfe531b6fd887f7eb1af70",
+    "fromRef": "main...feat/modulo-membros",
+    "toRef": "feat/modulo-membros",
+    "includeWorktree": true,
+    "total": {
+      "filesChanged": 89,
+      "insertions": 5637,
+      "deletions": 88,
+      "linesChanged": 5725
+    },
+    "product": {
+      "filesChanged": 63,
+      "insertions": 4304,
+      "deletions": 38,
+      "linesChanged": 4342
+    },
+    "byArea": {
+      "src": {
+        "filesChanged": 62,
+        "insertions": 4298,
+        "deletions": 38,
+        "linesChanged": 4336
+      },
+      "migrations": {
+        "filesChanged": 1,
+        "insertions": 6,
+        "deletions": 0,
+        "linesChanged": 6
+      },
+      "openspec": {
+        "filesChanged": 13,
+        "insertions": 1053,
+        "deletions": 48,
+        "linesChanged": 1101
+      },
+      "metrics": {
+        "filesChanged": 12,
+        "insertions": 271,
+        "deletions": 0,
+        "linesChanged": 271
+      },
+      "other": {
+        "filesChanged": 1,
+        "insertions": 9,
+        "deletions": 2,
+        "linesChanged": 11
+      }
+    },
+    "tokensPer100ProductLines": 379704.58314140944,
+    "listPriceUsdPer100ProductLines": 0.06003115845232612
+  }
+}

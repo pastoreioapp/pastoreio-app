@@ -9,6 +9,7 @@ import { Header } from "@/ui/components/header/Header";
 import { useAppAuthentication } from "@/ui/hooks/useAppAuthentication";
 import { PageBanner } from "./PageBanner";
 import { getBannerContent } from "./getBannerContent";
+import { isRotaAreaMembro } from "@/ui/components/area-membro/membro-routes";
 import { alpha } from "@mui/material/styles";
 import { theme } from "@/ui/utils/theme";
 
@@ -18,6 +19,7 @@ export function PrivateShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { loggedUser } = useAppAuthentication();
   const currentPage = getCurrentPage(pathname, loggedUser?.perfis);
+  const isAreaMembro = isRotaAreaMembro(currentPage?.href);
 
   useEffect(() => {
     if (!isMobile) setMobileOpen(false);
@@ -78,7 +80,7 @@ export function PrivateShell({ children }: { children: ReactNode }) {
               : 0,
           }}
         >
-          {currentPage && (
+          {currentPage && !isAreaMembro && (
             <PageBanner {...getBannerContent(currentPage, loggedUser?.nome)} />
           )}
           <Box
@@ -89,10 +91,10 @@ export function PrivateShell({ children }: { children: ReactNode }) {
               flexDirection: "column",
               minWidth: 0,
               minHeight: 0,
-              // Sobe sobre o banner; o conteúdo define fundo opaco nos cards.
-              mt: currentPage ? -9 : 0,
-              mx: { xs: 1.5, sm: 2, md: 3 },
-              pb: { xs: 2.5, sm: 3, md: 4 },
+              // Sobe sobre o banner padrão; nas rotas da área do membro o layout próprio controla o jardim e a folha.
+              mt: currentPage && !isAreaMembro ? -9 : 0,
+              mx: isAreaMembro ? 0 : { xs: 1.5, sm: 2, md: 3 },
+              pb: isAreaMembro ? 0 : { xs: 2.5, sm: 3, md: 4 },
             }}
           >
             {children}

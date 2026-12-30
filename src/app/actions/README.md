@@ -6,6 +6,13 @@ Server Actions são **adapters finos** entre a UI e os Services (use cases) dos 
 
 ```
 actions/
+├── area-membro/
+│   └── index.ts       # getTrajetoriaMembro, getAgendaMembro, getCursosMembro,
+│                      # getMinhaCelulaMembro, autoinscreverCursoMembro,
+│                      # retirarInscricaoCursoMembro (membroId da sessão)
+├── auth/
+│   └── index.ts       # getLoggedUser, signOut, finalizarCadastroConta,
+│                      # resolverDestinoPosLogin
 ├── membros/
 │   └── index.ts       # listMembros, createMembro, updateMembro, deleteMembro
 ├── encontros/
@@ -34,9 +41,10 @@ actions/
 │   │   └── index.ts   # listMultiplicacoesEmAnalise, aprovarMultiplicacao,
 │   │                  # rejeitarMultiplicacao
 │   ├── trajetoria/
-│   │   └── index.ts   # getEstruturaTrajetoria, contarConclusoesPasso,
-│   │                  # criarFase, renomearFase, reordenarFases, excluirFase,
-│   │                  # criarPasso, editarPasso, reordenarPassos, excluirPasso
+│   │   └── index.ts   # getEstruturaTrajetoria, listCursosParaVinculoTrajetoria,
+│   │                  # contarConclusoesPasso, criarFase, renomearFase,
+│   │                  # reordenarFases, excluirFase, criarPasso, editarPasso,
+│   │                  # reordenarPassos, excluirPasso (passo com cursoId opcional)
 │   └── usuarios/
 │       └── index.ts   # listUsuarios, getUsuario, createUsuario, updateUsuario,
 │                      # updatePapeisUsuario, inativarUsuario, reativarUsuario
@@ -63,6 +71,10 @@ Cada feature tem **uma pasta** com um **`index.ts`** que exporta todas as action
 
 14. Todas as actions em `secretaria/usuarios` validam `getUser()` e `AutorizacaoService.exigirPerfil` com `SECRETARIA_ROLES` antes de montar o service, e passam o `user.id` autenticado para as regras de continuidade. Só depois disso criam o client administrativo (`@/shared/supabase/admin`, chave `SUPABASE_SERVICE_ROLE_KEY`, somente servidor), usado para as contas da Auth e para `user_profiles`. Conta de líder é recusada em consultas e alterações.
 15. Todas as actions em `secretaria/trajetoria`, inclusive a consulta e a contagem de conclusões, validam `getUser()` e `AutorizacaoService.exigirPerfil` com `SECRETARIA_ROLES` antes do service. As alterações e a contagem devolvem um `ResultadoTrajetoriaDto`: trate `success: false`, mostre `error` e recarregue a estrutura, inclusive após uma exceção, porque a reordenação e a exclusão de fase podem parar no meio. `getEstruturaTrajetoria` devolve `null` quando não há trajetória ativa. As actions em `actions/trajetoria` continuam atendendo líder, auxiliar e Secretaria.
+
+16. As actions em `area-membro` validam o papel Membro com `AutorizacaoService` e usam só o `membroId` da sessão. Consultas sem cadastro ligado devolvem ausência de dados (`null` ou listas vazias), sem criar cadastro no login.
+
+17. `auth/finalizarCadastroConta` roda após autocadastro com sessão imediata e associa ou cria o cadastro; recusa ambígua encerra a sessão e remove a conta nova quando a chave de serviço está disponível.
 
 ## Template
 

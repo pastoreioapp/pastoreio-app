@@ -13,6 +13,9 @@ import { SECRETARIA_ROLES } from "@/modules/controleacesso/domain/types";
 import { ContaAuthRepository } from "@/modules/controleacesso/infra/conta-auth.repository";
 import { UserProfileRepository } from "@/modules/controleacesso/infra/user-profile.repository";
 import { UsuarioRepository } from "@/modules/controleacesso/infra/usuario.repository";
+import { AssociacaoContaMembroService } from "@/modules/secretaria/application/associacao-conta-membro.service";
+import { MembroService } from "@/modules/secretaria/application/membro.service";
+import { MembroRepository } from "@/modules/secretaria/infra/membro.repository";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { createClient } from "@/shared/supabase/server";
 import { revalidatePath } from "next/cache";
@@ -40,9 +43,15 @@ async function exigirSecretaria(): Promise<string> {
 /** Chame somente depois de `exigirSecretaria`: o client ignora RLS. */
 function getService(): GestaoUsuarioService {
   const admin = createAdminClient();
+  const membroRepo = new MembroRepository(admin);
+  const associacao = new AssociacaoContaMembroService(
+    membroRepo,
+    new MembroService(membroRepo),
+  );
   return new GestaoUsuarioService(
     new ContaAuthRepository(admin),
     new UserProfileRepository(admin),
+    associacao,
   );
 }
 

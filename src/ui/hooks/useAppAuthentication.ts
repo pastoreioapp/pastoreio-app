@@ -17,7 +17,12 @@ import {
 } from "@/ui/stores/features/authSessionSlice";
 import { RootState } from "@/ui/stores";
 import { useRouter } from "next/navigation";
-import { getLoggedUser, signOut } from "@/app/actions/auth";
+import {
+  finalizarCadastroConta,
+  getLoggedUser,
+  resolverDestinoPosLogin,
+  signOut,
+} from "@/app/actions/auth";
 
 const CLIENT_SIGN_OUT_TIMEOUT_MS = 1500;
 const AUTH_SESSION_ERROR_MESSAGE =
@@ -52,7 +57,8 @@ export function useAppAuthentication() {
       if (error) throw error;
 
       if (data.user) {
-        router.push("/dashboard");
+        const destino = await resolverDestinoPosLogin();
+        router.push(destino);
       }
     } catch (error: unknown) {
       console.error("Login error:", error);
@@ -119,7 +125,8 @@ export function useAppAuthentication() {
       }
 
       if (data.user && data.session) {
-        router.push("/dashboard");
+        const { redirectTo } = await finalizarCadastroConta();
+        router.push(redirectTo);
       }
     } catch (error: unknown) {
       console.error("Register error:", error);

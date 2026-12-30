@@ -132,6 +132,7 @@ export class GestaoTrajetoriaService {
         grupo_id: dto.faseId,
         nome,
         ordem: proximaOrdem(destino),
+        curso_id: dto.cursoId ?? null,
       },
       userId,
     );
@@ -157,6 +158,7 @@ export class GestaoTrajetoriaService {
       {
         nome,
         grupo_id: dto.faseId,
+        curso_id: dto.cursoId ?? null,
         ...(dto.faseId !== faseAtual ? { ordem: proximaOrdem(destino) } : {}),
       },
       userId,

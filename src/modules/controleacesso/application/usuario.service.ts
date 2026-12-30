@@ -4,11 +4,13 @@ import type {
     UpdateUsuarioDto,
     UpdateUsuarioResultDto,
 } from "./dtos";
+import type { AssociacaoContaMembroService } from "@/modules/secretaria/application/associacao-conta-membro.service";
 
 export class UsuarioService {
     constructor(
         private readonly usuarioRepository: UsuarioRepository,
         private readonly avatarRepository: AvatarRepository,
+        private readonly associacaoContaMembro?: AssociacaoContaMembroService,
     ) {}
 
     async update(
@@ -25,6 +27,20 @@ export class UsuarioService {
         const telefoneLimpo = dados.telefone
             ? String(dados.telefone).replace(/\D/g, "")
             : "";
+
+        const cadastroExistente =
+            await this.usuarioRepository.findByUserId(userId);
+        if (!cadastroExistente && this.associacaoContaMembro) {
+            await this.associacaoContaMembro.associarOuCriarCadastro(
+                {
+                    userId,
+                    nome: nomeCompleto || null,
+                    email: dados.email || null,
+                    telefone: telefoneLimpo || null,
+                },
+                userId,
+            );
+        }
 
         await this.usuarioRepository.upsertByUserId(
             userId,

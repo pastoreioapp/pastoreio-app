@@ -9,6 +9,9 @@ import {
   IconGitPullRequest,
   IconUserCog,
   IconRoute,
+  IconHome,
+  IconSchool,
+  IconCalendar,
 } from "@tabler/icons-react";
 import {
   APP_ROUTE_ACCESS,
@@ -41,6 +44,10 @@ export interface MenuSectionType {
 }
 
 const MENU_ITEM_ICONS: Record<AppRoutePath, MenuIconType> = {
+  "/inicio": IconHome,
+  "/minha-celula": IconUsersGroup,
+  "/cursos": IconSchool,
+  "/agenda": IconCalendar,
   "/dashboard": IconLayoutDashboard,
   "/membros": IconUsers,
   "/organograma": IconSitemap,
@@ -63,6 +70,15 @@ const MENU_SECTIONS: {
   }[];
 }[] = [
   {
+    title: "Área do membro",
+    items: [
+      { href: "/inicio", description: "Sua trajetória e próximos passos" },
+      { href: "/minha-celula", description: "Informações da sua célula" },
+      { href: "/cursos", description: "Suas inscrições e turmas disponíveis" },
+      { href: "/agenda", description: "Encontros, aulas e acompanhamentos" },
+    ],
+  },
+  {
     title: "Minha célula",
     items: [
       { href: "/dashboard", label: "Visão geral", description: "Visão geral do rebanho" },
@@ -75,10 +91,10 @@ const MENU_SECTIONS: {
   {
     title: "Secretaria",
     items: [
-      { href: "/secretaria/celulas", label: "Gerenciar células", description: "Consulte e cadastre células" },
-      { href: "/secretaria/usuarios", label: "Gerenciar usuários", description: "Contas, papéis e acesso ao sistema" },
-      { href: "/secretaria/grupos", label: "Gerenciar grupos", description: "Estrutura hierárquica e organograma" },
-      { href: "/secretaria/trajetoria", label: "Gerenciar trajetória", description: "Fases e passos da trajetória da igreja" },
+      { href: "/secretaria/celulas", label: "Células", description: "Consulte e cadastre células" },
+      { href: "/secretaria/usuarios", label: "Usuários", description: "Contas, papéis e acesso ao sistema" },
+      { href: "/secretaria/grupos", label: "Grupos", description: "Estrutura hierárquica e organograma" },
+      { href: "/secretaria/trajetoria", label: "Trajetória", description: "Fases e passos da trajetória da igreja" },
       {
         href: "/secretaria/multiplicacoes",
         label: "Solicitações de Multiplicação",

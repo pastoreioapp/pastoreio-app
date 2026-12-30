@@ -46,6 +46,8 @@ interface RegisterMembroProps {
     onSuccess: (membroAtualizado?: Partial<MembroDaCelulaListItemDto>) => void;
     celulaId?: number;
     membro?: MembroDaCelulaListItemDto | null;
+    /** Chamado quando o cadastro é recusado por e-mail ou telefone já usados. */
+    onOrientarVinculo?: () => void;
 }
 
 export interface MembroPayload {
@@ -225,6 +227,7 @@ export function RegisterMembro({
     onSuccess,
     celulaId,
     membro,
+    onOrientarVinculo,
 }: RegisterMembroProps) {
     const [tabValue, setTabValue] = useState("1");
     const [isSaving, setIsSaving] = useState(false);
@@ -435,10 +438,19 @@ export function RegisterMembro({
                     funcao: dados.cargo,
                 });
             }, 400);
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const mensagemBase =
+                error instanceof Error ? error.message : "Erro ao salvar.";
+            const cadastroDuplicado =
+                mensagemBase.includes("Vincule a pessoa já cadastrada");
+            if (cadastroDuplicado) {
+                onOrientarVinculo?.();
+            }
             setSnackbar({
                 open: true,
-                message: error.message || "Erro ao salvar.",
+                message: cadastroDuplicado
+                    ? `${mensagemBase} Use a opção de vincular pessoa já cadastrada.`
+                    : mensagemBase,
                 severity: "error",
             });
         } finally {

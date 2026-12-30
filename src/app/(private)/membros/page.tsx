@@ -142,6 +142,7 @@ function MembrosContent() {
                             onClose={handleCloseRegister}
                             onSuccess={handleRegisterSuccess}
                             celulaId={celulaId}
+                            onOrientarVinculo={() => setModalVincularAberto(true)}
                         />
                     )}
                     {celulaId != null ? (

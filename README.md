@@ -41,10 +41,11 @@ Estas contas foram criadas para exercitar os perfis no ambiente de desenvolvimen
 
 | Perfil | E-mail | Senha |
 |--------|--------|-------|
-| Auxiliar | `auxiliar@gmail.com` | `auxiliar` |
+| Administrador da Igreja | `admin@gmail.com` | `admin123` |
 | Secretaria | `secretaria@gmail.com` | `secretaria` |
 | Líder | `lider@gmail.com` | `lider123` |
-| Administrador da Igreja | `admin@gmail.com` | `admin123` |
+| Auxiliar | `auxiliar@gmail.com` | `auxiliar` |
+| Membro | `membro@gmail.com` | `membro` |
 
 ---
 
@@ -71,6 +72,8 @@ Aqui ficam as **páginas** (uma pasta = uma rota) e as **Server Actions** (funç
 | Onde | O que fica |
 |------|------------|
 | `app/(private)/...` | Páginas que exigem login (dashboard, membros, encontros, etc.) |
+| `app/(private)/inicio`, `/minha-celula`, `/cursos`, `/agenda` | Área do membro (papel Membro) |
+| `app/actions/area-membro` | Consultas e inscrições da própria pessoa na área do membro |
 | `app/(private)/secretaria/celulas` | Gestão de células da Secretaria e do Administrador da Igreja |
 | `app/(private)/secretaria/grupos` | Estrutura de grupos, realocação de células e organograma da igreja |
 | `app/(private)/secretaria/trajetoria` | Gestão de fases e passos da trajetória pastoral (Secretaria e Administrador da Igreja) |

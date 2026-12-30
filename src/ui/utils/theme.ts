@@ -57,6 +57,7 @@ const surface = {
     brandSoftEnd: "#F8FAFE",
     brandSoftBlue: "#DCE9F9",
     sage: "#DCE8E6",
+    mint: "#E4F2E9",
     handle: "#D5DBE7",
     scrollbar: "#C9C9C9",
 };
@@ -70,6 +71,9 @@ const border = {
     light: "#EEF0F4",
     neutral: "#E5E7EB",
     timeline: "#DDE3EA",
+    track: "#C5D0E4",
+    mint: "#C3DCCD",
+    mintStrong: "#B4CDBF",
     brandSoft: "#E3E9F6",
     strong: "#C5C5C5",
     connector: "#D3D3D3",
@@ -133,6 +137,51 @@ const saude = {
     ruimTexto: "#FBE7E6",
 };
 
+const jardim = {
+    colinaClara: "#DADAB6",
+    colinaSuave: "#ADC6AA",
+    colinaMedia: "#88B199",
+    gramaInicio: "#C4D692",
+    gramaFim: "#609577",
+    colinaViva: "#80AD7B",
+    colinaFunda: "#507E5F",
+    colinaEscura: "#335F4D",
+    soloPlanta: "#A0B765",
+    folhaSombra: "#163C36",
+    folhaNervura: "#FFE8AC",
+    cauleBroto: "#295C43",
+    folhaBrotoEscura: "#52874A",
+    folhaBrotoClara: "#82AC4F",
+    cauleRamo: "#315B40",
+    folhaRamo1: "#47875F",
+    folhaRamo2: "#37765B",
+    folhaRamo3: "#6B9D54",
+    folhaRamo4: "#518952",
+    folhaRamo5: "#95B84E",
+    folhaMuda: "#53864F",
+    folhaLivro1: "#608F6D",
+    folhaLivro2: "#5B946B",
+    mato: "#478669",
+    sombraPlanta: "#36694E",
+    copaArvore: "#436B51",
+    troncoMuda: "#714B36",
+    troncoArvore: "#674532",
+    troncoLuz: "#AE7150",
+    mioloFlor: "#FFE498",
+    buqueBase: "#EB896E",
+    flor1: "#FFB486",
+    flor2: "#FFCE98",
+    flor3: "#FFA38B",
+    flor4: "#FFD2B0",
+    flor5: "#FFB193",
+    buqueSombra: "#BB5146",
+    florMatoClara: "#FFF8DC",
+    florMatoPessego: "#FFCEA1",
+    florMuda1: "#F59265",
+    florMuda2: "#FCBB79",
+    petala: "#F29874",
+};
+
 const shadow = "#101828";
 
 type CustomColors = {
@@ -142,6 +191,7 @@ type CustomColors = {
     visitor: typeof visitor;
     accent: typeof accent;
     saude: typeof saude;
+    jardim: typeof jardim;
     shadow: string;
 };
 
@@ -203,6 +253,7 @@ export const theme = createTheme(
             visitor,
             accent,
             saude,
+            jardim,
             shadow,
             action: {
                 disabledBackground: "rgba(73,82,88,0.12)",

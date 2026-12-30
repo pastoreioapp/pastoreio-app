@@ -50,16 +50,6 @@ Estes pontos impedem ou condicionam a publicação da gestão de células. Sem e
 
 **Decisão de produto:** a chave de serviço não entra em variável `NEXT_PUBLIC_`. A recusa da conta inativa vale na montagem da sessão.
 
-## Já decidido e ainda não feito
-
-### Célula da sessão para membro e auxiliar
-
-**O que acontece hoje:** o produto já definiu que membro e auxiliar também possuem célula. No software, a sessão só recebe célula quando a pessoa tem vínculo ativo de liderança, ou seja, papel de líder ou de auxiliar. O auxiliar já pode receber essa célula de liderança. O membro comum não recebe célula na sessão.
-
-**O que falta:** o membro comum precisa passar a ter a própria célula reconhecida na sessão, do mesmo modo que o produto já definiu.
-
-**Decisão de produto:** a existência da célula do membro e do auxiliar já está decidida. Ainda falta definir o que o membro autenticado deve ver depois de entrar, porque hoje ele não tem área no menu.
-
 ## Telas e fluxos ainda incompletos
 
 ### Recuperação de senha por código
@@ -86,13 +76,11 @@ Estes pontos impedem ou condicionam a publicação da gestão de células. Sem e
 
 **Decisão de produto:** ainda falta definir se Ajustes, Tema, Suporte e notificações entram nesta entrega ou se devem sair do menu até existirem.
 
-### Ligar uma conta existente a um cadastro já existente
+### Associação manual de conta antiga a cadastro
 
-**O que acontece hoje:** o cadastro feito na tela grava a pessoa sem conta ligada. O login não cria cadastro e não procura um cadastro antigo pelo e-mail. Se a pessoa salvar o próprio perfil e ainda não houver cadastro ligado à conta, o sistema cria um cadastro novo. Não existe tela para escolher uma conta e um cadastro e associá-los.
+**O que acontece hoje:** contas novas no autocadastro, no Google ou pela Secretaria ligam ou criam cadastro automaticamente. Contas já existentes só associam ao salvar o perfil. Não há tela administrativa para escolher conta e cadastro e ligá-los.
 
-**O que falta:** um fluxo para ligar a conta de quem já foi cadastrado pela liderança ao cadastro que já existe, sem criar uma segunda pessoa.
-
-**Decisão de produto:** ainda falta definir quem faz essa associação, se a conta pode existir sem cadastro e se salvar o perfil deve continuar criando cadastro novo.
+**O que falta:** fluxo manual para regularizar contas antigas sem associação automática no login.
 
 ### Atalhos da Central da célula
 
@@ -182,14 +170,6 @@ O banco também mantém colunas que **não aparecem nas migrations** deste repos
 
 **Decisão de produto:** ainda falta definir quais campos o perfil próprio pode alterar e quais ficam só no cadastro da liderança ou da secretaria.
 
-### Cadastro da pessoa não recusa duplicidade
-
-**O que acontece hoje:** o cadastro novo não compara e-mail, telefone ou nome com pessoas já gravadas. Duas fichas podem nascer para a mesma pessoa.
-
-**O que falta:** a recusa de cadastro repetido, se o produto quiser impedir duplicata.
-
-**Decisão de produto:** ainda falta definir se há recusa e por qual dado a pessoa é considerada a mesma: e-mail, telefone, nome, ou uma combinação.
-
 ### Um único Salvar mistura vários assuntos, sem transação
 
 **O que acontece hoje:** o botão Salvar do formulário de membro grava, em sequência, os dados da pessoa, o papel na célula, os passos da trajetória e a inscrição em curso. Essas gravações não formam uma transação, isto é, um bloco que ou conclui inteiro ou desfaz o que já tinha gravado. Se uma etapa falhar no meio, a pessoa pode ficar gravada sem o vínculo, sem a trajetória ou sem o curso. Sem célula informada, o sistema cria a pessoa e não vincula. Quando o vínculo é de líder, o salvamento grava os dados e preserva a liderança.
@@ -226,19 +206,13 @@ O banco também mantém colunas que **não aparecem nas migrations** deste repos
 
 Estas escolhas ainda não foram respondidas. Sem elas, o time pode programar a tela errada ou a regra errada.
 
-**Destino depois de entrar, para membro e administrador do sistema.** O auxiliar já entra na Central. A Secretaria e o Administrador da Igreja, sem perfil de liderança, entram na gestão de células. Ainda falta dizer para onde vão o membro e o administrador do sistema.
-
-**Área do membro autenticado.** Hoje o perfil padrão é Membro e essa pessoa não tem menu. Ainda falta dizer se o membro vê a própria ficha, a própria célula, ou outra área.
+**Destino depois de entrar, para administrador do sistema.** O membro entra em `/inicio`. Líder e auxiliar entram na Central. A Secretaria e o Administrador da Igreja, sem liderança, entram na gestão de células. Ainda falta dizer para onde vai o administrador do sistema.
 
 **Área do administrador do sistema.** O rótulo existe. Ainda falta dizer se esse perfil entra neste aplicativo e o que ele pode abrir. O Administrador da Igreja já abre a gestão de células e as solicitações de multiplicação.
 
 **Quem manda no acesso: perfil, papel na célula, ou os dois.** O menu segue o perfil de acesso. A célula da sessão segue o vínculo de liderança. Os dois podem divergir. Nas operações deste change, a Secretaria confere o perfil e a liderança confere o vínculo da célula da sessão. Ainda falta dizer qual fonte vale para as demais áreas e para o carregamento dos dados da célula.
 
 **Como o perfil de liderança passa a existir.** A Secretaria já atribui Líder de Célula e Auxiliar na gestão de usuários. Trocar o líder de uma célula continua sem conceder o perfil Líder à conta, e atribuir o perfil não cria vínculo na célula. Ainda falta dizer se o papel na célula deve passar a conceder o perfil automaticamente.
-
-**O que o membro vê da própria célula.** Já está decidido que membro e auxiliar possuem célula. Ainda falta dizer quais telas o membro abre e quais dados ele consulta.
-
-**Associação entre conta e cadastro.** Ainda falta dizer quem liga uma conta a um cadastro já existente, se a conta pode existir sem cadastro e se salvar o perfil deve criar cadastro novo.
 
 **Canal de recuperação para conta só com telefone.** Ainda falta dizer se essa conta recupera senha por SMS, por e-mail cadastrado, ou se não recupera por este fluxo.
 

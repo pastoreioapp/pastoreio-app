@@ -11,7 +11,7 @@ import type {
   TrajetoriaDoMembroDto,
 } from "./dtos";
 
-const NOME_SEM_FASE = "Sem fase";
+const NOME_SEM_FASE = "Outros passos";
 
 interface TrajetoriaResumo {
   id: number;
@@ -28,10 +28,15 @@ export function toTrajetoriaDoMembroDto(
       .filter((p) => p.dataConclusao != null)
       .map((p) => p.passoId),
   );
+  const datas = new Map(
+    passosDoMembro.map((p) => [p.passoId, p.dataConclusao]),
+  );
   const toPasso = (passo: PassoDaEstrutura): PassoDoMembroDto => ({
     id: passo.id,
     nome: passo.nome,
     concluido: concluidos.has(passo.id),
+    dataConclusao: datas.get(passo.id) ?? null,
+    cursoId: passo.cursoId ?? null,
   });
 
   const grupos: GrupoComPassosDto[] = estrutura.fases
@@ -56,7 +61,11 @@ export function toTrajetoriaDoMembroDto(
 }
 
 function toPassoGestaoDto(passo: PassoDaEstrutura): PassoGestaoDto {
-  return { id: passo.id, nome: passo.nome };
+  return {
+    id: passo.id,
+    nome: passo.nome,
+    cursoId: passo.cursoId ?? null,
+  };
 }
 
 export function toEstruturaTrajetoriaDto(

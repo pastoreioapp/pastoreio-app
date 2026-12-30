@@ -1,4 +1,4 @@
--- Colunas usadas pelo cadastro/edição de Cursos EMP.
+-- Colunas usadas pelo cadastro/edição de Curso.
 
 ALTER TABLE public.inscricoes
   ADD COLUMN IF NOT EXISTS status varchar,

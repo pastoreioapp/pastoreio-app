@@ -169,6 +169,14 @@ Todo grupo MUST ter nome e um dos tipos Setor, Área, Distrito, Campus, Rede ou 
 - **WHEN** a Secretaria transforma em Setor uma Área sem subgrupos e indica a Área superior
 - **THEN** o grupo passa a ser um Setor dessa Área e mantém as suas células.
 
+### Requirement: [Membros] Acompanhamento pastoral
+
+A Secretaria SHALL consultar e registrar acompanhamentos pastorais na ficha de qualquer pessoa com vínculo ativo em célula não excluída, inclusive líder, conforme `celulas: [Membros] Histórico individual` e `celulas: [Membros] Registro de acompanhamento pastoral`.
+
+#### Scenario: Registro para líder
+- **WHEN** a Secretaria registra um acompanhamento pastoral de um líder no detalhe da célula
+- **THEN** o acompanhamento passa a constar na ficha desse líder.
+
 ### Requirement: [Membros] Cadastro pela Secretaria
 
 A Secretaria SHALL cadastrar e editar pessoas no detalhe de qualquer célula não excluída, conforme `celulas: [Membros] Cadastro de pessoa`. O novo cadastro recebe vínculo com a célula consultada.

@@ -74,8 +74,11 @@ export function DashboardScreen() {
         }
     };
 
-    // TODO: Requer Server Action tocando acompanhamento_pastoral_membros — decisão de produto pendente
-    const handleRegistrarPastoreio = () => emBreve();
+    const handleRegistrarPastoreio = (id: string) => {
+        router.push(
+            `/membros?membroId=${id}&aba=acompanhamentos&registrarAcompanhamento=true`,
+        );
+    };
     // TODO: Requer Server Action tocando acompanhamento_pastoral_membros — decisão de produto pendente
     const handleMarcarAcompanhado = () => emBreve();
     // TODO: Requer tabela dashboard_dispensas + persistência (membroId, dataLimite) — decisão de produto pendente

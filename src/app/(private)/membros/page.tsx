@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import PageContainer from "@/ui/components/pages/PageContainer";
 import { Box, useMediaQuery, useTheme } from "@mui/material";
@@ -29,11 +29,20 @@ function MembrosContent() {
     const celulaId = loggedUser?.celulaId;
     const membroIdParam = searchParams.get("membroId");
     const membroIdInicial = membroIdParam ? Number(membroIdParam) : null;
+    const abaParam = searchParams.get("aba");
+    const registrarAcompanhamentoParam =
+        searchParams.get("registrarAcompanhamento") === "true";
     const [isOpenRegister, setIsOpenRegister] = useState(false);
     const [modalVincularAberto, setModalVincularAberto] = useState(false);
     const [membroEditando, setMembroEditando] =
         useState<MembroDaCelulaListItemDto | null>(null);
     const [cursosRefreshKey, setCursosRefreshKey] = useState(0);
+    const [abrirRegistroAcompanhamento, setAbrirRegistroAcompanhamento] =
+        useState(false);
+    const abaInicial =
+        abaParam === "acompanhamentos" || registrarAcompanhamentoParam
+            ? "4"
+            : "1";
 
     const {
         membros,
@@ -58,6 +67,36 @@ function MembrosContent() {
         setIsOpenRegister(true);
         router.replace("/membros", { scroll: false });
     }, [searchParams, celulaId, loading, erro, router]);
+
+    useEffect(() => {
+        if (!registrarAcompanhamentoParam) return;
+        if (celulaId == null || loading || erro) return;
+
+        if (!membroSelecionado) {
+            if (membroIdInicial != null) {
+                router.replace("/membros", { scroll: false });
+            }
+            return;
+        }
+
+        setAbrirRegistroAcompanhamento(true);
+        router.replace(
+            `/membros?membroId=${membroSelecionado.id}&aba=acompanhamentos`,
+            { scroll: false },
+        );
+    }, [
+        registrarAcompanhamentoParam,
+        celulaId,
+        loading,
+        erro,
+        membroSelecionado,
+        membroIdInicial,
+        router,
+    ]);
+
+    const handleRegistroAcompanhamentoConsumido = useCallback(() => {
+        setAbrirRegistroAcompanhamento(false);
+    }, []);
 
     const mostrarLista = !isMobile || !membroSelecionado;
     const mostrarInfo = !isMobile || !!membroSelecionado;
@@ -127,6 +166,13 @@ function MembrosContent() {
                                 desvincularMembro={desvincularMembroDaCelula}
                                 onDesvincular={refetch}
                                 refreshKey={cursosRefreshKey}
+                                abaInicial={abaInicial}
+                                abrirRegistroAcompanhamento={
+                                    abrirRegistroAcompanhamento
+                                }
+                                onRegistroAcompanhamentoConsumido={
+                                    handleRegistroAcompanhamentoConsumido
+                                }
                                 onEditar={() => {
                                     if (membroSelecionado) {
                                         setMembroEditando(membroSelecionado);

@@ -580,7 +580,7 @@ export function RegisterMembro({
                             px={4}
                         >
                             <Typography color="text.secondary">
-                                Nenhum curso EMP disponível para este cadastro.
+                                Nenhum curso disponível para este cadastro.
                             </Typography>
                         </Box>
                     ) : cursosData.length > 0 ? (

@@ -36,6 +36,9 @@ export function Informacao({
     podeDesvincular: podeDesvincularProp,
     onEditar,
     refreshKey = 0,
+    abaInicial,
+    abrirRegistroAcompanhamento = false,
+    onRegistroAcompanhamentoConsumido,
     sx,
 }: {
     data: MembroDaCelulaListItemDto | null;
@@ -45,6 +48,9 @@ export function Informacao({
     podeDesvincular?: boolean;
     onEditar?: () => void;
     refreshKey?: number;
+    abaInicial?: string;
+    abrirRegistroAcompanhamento?: boolean;
+    onRegistroAcompanhamentoConsumido?: () => void;
     sx?: SxProps<Theme>;
 }) {
     const [modalAberto, setModalAberto] = useState(false);
@@ -221,7 +227,17 @@ export function Informacao({
                     ))}
                 </Grid>
 
-                <EtapasTabs key={`${data.id}-${refreshKey}`} membroId={data.id} />
+                <EtapasTabs
+                    key={`${data.id}-${refreshKey}`}
+                    membroId={data.id}
+                    celulaId={data.celulaId}
+                    nomeDoMembro={data.nome ?? "este membro"}
+                    abaInicial={abaInicial}
+                    abrirRegistroAcompanhamento={abrirRegistroAcompanhamento}
+                    onRegistroAcompanhamentoConsumido={
+                        onRegistroAcompanhamentoConsumido
+                    }
+                />
             </Box>
 
             <ModalConfirmarDesvinculo

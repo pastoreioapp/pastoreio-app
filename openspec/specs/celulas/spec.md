@@ -259,10 +259,11 @@ O cadastro SHALL permitir registrar ministério, discipulado e relações famili
 
 ### Requirement: [Membros] Histórico individual
 
-A ficha SHALL reunir, apenas para consulta, frequências de encontros e aulas de cursos e acompanhamentos pastorais. Membros não registra acompanhamentos pastorais.
+A ficha SHALL reunir frequências de encontros, frequências de aulas e acompanhamentos pastorais. Frequências de encontros e de aulas são apenas para consulta.
 
-- A presença registrada determina se a pessoa esteve presente ou ausente. A justificativa acompanha o registro sem converter falta em presença.
-- Todo acompanhamento pastoral conta como presença e mantém o tipo e as observações disponíveis.
+- A presença registrada indica presença ou ausência. A justificativa acompanha o registro sem converter falta em presença.
+- Todo acompanhamento pastoral conta como presença e mantém tipo e observações.
+- O registro segue `[Membros] Registro de acompanhamento pastoral`.
 
 #### Scenario: Falta justificada
 - **WHEN** a liderança consulta um encontro em que a pessoa faltou com justificativa
@@ -271,6 +272,10 @@ A ficha SHALL reunir, apenas para consulta, frequências de encontros e aulas de
 #### Scenario: Consulta de aula
 - **WHEN** a liderança consulta a frequência de uma aula na ficha
 - **THEN** pode verificar presença e justificativa, mas não lançar frequência.
+
+#### Scenario: Consulta de acompanhamento
+- **WHEN** a liderança consulta um acompanhamento pastoral já registrado na ficha
+- **THEN** o histórico apresenta a data, o tipo e as observações.
 
 ### Requirement: [Membros] Pessoas acompanhadas pela célula
 
@@ -290,6 +295,35 @@ Em Membros, líder e auxiliar SHALL consultar as mesmas pessoas e ter as mesmas 
 #### Scenario: Líderes da célula
 - **WHEN** o líder ou um auxiliar acessa Membros
 - **THEN** nenhum líder da célula consta na lista e a ficha de um líder não abre nem por atalho.
+
+### Requirement: [Membros] Registro de acompanhamento pastoral
+
+Líder e auxiliar SHALL registrar acompanhamento pastoral na ficha de `[Membros] Pessoas acompanhadas pela célula`. A Secretaria segue `secretaria: [Membros] Acompanhamento pastoral`. Membro não registra.
+
+- Tipos: Visita, Ligação, Mensagem, Encontro, Oração ou Outro. Data é obrigatória; observações, opcionais.
+- A data não pode ser futura no fuso de São Paulo.
+- Vale `[Vínculos] Vínculo ativo` na célula do registro.
+- Consta na ficha, conta como presença e atualiza `[Central] Atenção pastoral`.
+
+#### Scenario: Registro pela liderança
+- **WHEN** o líder registra um acompanhamento de um membro da célula da sessão com data e tipo válidos
+- **THEN** o acompanhamento passa a constar na ficha dessa pessoa.
+
+#### Scenario: Data futura
+- **WHEN** a liderança tenta registrar um acompanhamento com data posterior ao dia atual
+- **THEN** o sistema recusa o registro e o histórico da pessoa não muda.
+
+#### Scenario: Pessoa fora da célula
+- **WHEN** a liderança tenta registrar acompanhamento de uma pessoa sem vínculo ativo na célula da sessão
+- **THEN** o sistema recusa o registro.
+
+#### Scenario: Ficha de líder em Membros
+- **WHEN** o líder ou o auxiliar tenta registrar acompanhamento de um líder da célula da sessão
+- **THEN** o sistema recusa o registro.
+
+#### Scenario: Membro sem registro
+- **WHEN** uma pessoa apenas com o papel Membro tenta registrar acompanhamento pastoral
+- **THEN** o sistema recusa o registro.
 
 ### Requirement: [Multiplicação] Envio para análise
 

@@ -274,7 +274,7 @@ export function MembroAtencaoItem({
                 </MenuItem>
                 <MenuItem onClick={acionar(onRegistrarPastoreio)} sx={ACAO_PRINCIPAL_SX}>
                     <ListItemIcon><IconNotebook size={20} /></ListItemIcon>
-                    <ListItemText>Registrar pastoreio</ListItemText>
+                    <ListItemText>Registrar acompanhamento</ListItemText>
                 </MenuItem>
                 <MenuItem onClick={acionar(onVerFicha)} sx={ACAO_PRINCIPAL_SX}>
                     <ListItemIcon><IconId size={20} /></ListItemIcon>

@@ -36,7 +36,7 @@ export function toFrequenciasCurso(rows: FrequenciaCursoRow[]): FrequenciaDoMemb
 export function toAcompanhamentosPastorais(rows: AcompanhamentoPastoralRow[]): FrequenciaDoMembroDto[] {
   return rows.map((row) => ({
     id: `${TipoFrequencia.ACOMPANHAMENTO_PASTORAL}-${row.acompanhamentos_pastorais.id}`,
-    data: row.acompanhamentos_pastorais.data,
+    data: row.acompanhamentos_pastorais.data.slice(0, 10),
     tipo: TipoFrequencia.ACOMPANHAMENTO_PASTORAL,
     tipoLabel: TIPO_FREQUENCIA_LABEL[TipoFrequencia.ACOMPANHAMENTO_PASTORAL],
     presente: true,

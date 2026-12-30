@@ -40,7 +40,7 @@ A conclusão MUST exigir uma data, mesmo que fora do período da turma. Cancelar
 
 ### Requirement: [Cursos] Elegibilidade das turmas
 
-O catálogo MUST incluir turmas não excluídas de cursos existentes e não excluídos, independentemente da classificação EMP, da atividade do curso ou da situação da turma.
+O catálogo MUST incluir turmas não excluídas de cursos existentes e não excluídos, independentemente da classificação, da atividade do curso ou da situação da turma.
 
 - Inscrições de cursos ou turmas excluídos não aparecem na ficha.
 - A edição inclui inscrições visíveis mesmo quando a turma não consta no catálogo.

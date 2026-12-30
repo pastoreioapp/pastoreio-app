@@ -153,3 +153,19 @@ export interface VinculoCelulaDto {
   papelCelula: PapelCelula | null;
   dataSaida: string | null;
 }
+
+export interface AcompanhamentoPastoralDto {
+  id: number;
+  membroId: number;
+  data: string;
+  tipo: string | null;
+  tipoLabel: string;
+  observacoes: string | null;
+}
+
+export interface CreateAcompanhamentoPastoralDto {
+  membroId: number;
+  data: string;
+  tipo: string;
+  observacoes?: string | null;
+}

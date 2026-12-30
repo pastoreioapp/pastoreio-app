@@ -1,13 +1,18 @@
+"use client";
+
 import { TabContext, TabList, TabPanel } from "@mui/lab";
-import { Box, Tab, Typography } from "@mui/material";
-import { useState } from "react";
+import { Box, Button, Tab, Typography } from "@mui/material";
+import { useEffect, useState } from "react";
 import { EtapaCard } from "./etapaCard";
 import { CursoCard } from "./cursoCard";
 import { FrequenciaCalendario } from "./frequenciaCalendario";
+import { AcompanhamentoCard } from "./acompanhamentoCard";
+import { ModalRegistrarAcompanhamento } from "./ModalRegistrarAcompanhamento";
 import { useTrajetoriaMembro } from "../../hooks/useTrajetoriaMembro";
 import { useCursosDoMembro } from "../../hooks/useCursosDoMembro";
 import { useFrequenciasMembro } from "../../hooks/useFrequenciasMembro";
-import { IconInfoCircleFilled } from "@tabler/icons-react";
+import { useAcompanhamentosMembro } from "../../hooks/useAcompanhamentosMembro";
+import { IconInfoCircleFilled, IconPlus } from "@tabler/icons-react";
 import { LoadingBox } from "@/ui/components/feedback/LoadingBox";
 import { ErrorBox } from "@/ui/components/feedback/ErrorBox";
 import { theme } from "@/ui/utils/theme";
@@ -24,8 +29,27 @@ const STYLE_TAB = {
     },
 };
 
-export function EtapasTabs({ membroId }: { membroId: number }) {
-    const [tab, setTab] = useState("1");
+type Props = {
+    membroId: number;
+    celulaId: number;
+    nomeDoMembro: string;
+    abaInicial?: string;
+    abrirRegistroAcompanhamento?: boolean;
+    onRegistroAcompanhamentoConsumido?: () => void;
+};
+
+export function EtapasTabs({
+    membroId,
+    celulaId,
+    nomeDoMembro,
+    abaInicial = "1",
+    abrirRegistroAcompanhamento = false,
+    onRegistroAcompanhamentoConsumido,
+}: Props) {
+    const [tab, setTab] = useState(abaInicial);
+    const [modalAcompanhamentoAberto, setModalAcompanhamentoAberto] =
+        useState(false);
+    const [frequenciasRefreshKey, setFrequenciasRefreshKey] = useState(0);
     const { trajetoria, loading, erro } = useTrajetoriaMembro(membroId);
     const {
         cursos,
@@ -36,7 +60,29 @@ export function EtapasTabs({ membroId }: { membroId: number }) {
         frequencias,
         loading: freqLoading,
         erro: freqErro,
-    } = useFrequenciasMembro(membroId);
+    } = useFrequenciasMembro(membroId, frequenciasRefreshKey);
+    const {
+        acompanhamentos,
+        loading: acompLoading,
+        erro: acompErro,
+        refetch: refetchAcompanhamentos,
+    } = useAcompanhamentosMembro(membroId, celulaId);
+
+    useEffect(() => {
+        setTab(abaInicial);
+    }, [abaInicial, membroId]);
+
+    useEffect(() => {
+        if (!abrirRegistroAcompanhamento) return;
+        setTab("4");
+        setModalAcompanhamentoAberto(true);
+        onRegistroAcompanhamentoConsumido?.();
+    }, [abrirRegistroAcompanhamento, membroId, onRegistroAcompanhamentoConsumido]);
+
+    function handleAcompanhamentoRegistrado() {
+        refetchAcompanhamentos();
+        setFrequenciasRefreshKey((atual) => atual + 1);
+    }
 
     return (
         <Box
@@ -56,6 +102,9 @@ export function EtapasTabs({ membroId }: { membroId: number }) {
                 >
                     <TabList
                         onChange={(e, v) => setTab(v)}
+                        variant="scrollable"
+                        scrollButtons="auto"
+                        allowScrollButtonsMobile
                         TabIndicatorProps={{
                             sx: {
                                 backgroundColor: theme.palette.primary.main,
@@ -64,8 +113,9 @@ export function EtapasTabs({ membroId }: { membroId: number }) {
                         }}
                     >
                         <Tab label="Trajetória" value="1" sx={STYLE_TAB} />
-                        <Tab label="Cursos EMP" value="2" sx={STYLE_TAB} />
+                        <Tab label="Cursos" value="2" sx={STYLE_TAB} />
                         <Tab label="Frequência" value="3" sx={STYLE_TAB} />
+                        <Tab label="Acompanhamentos" value="4" sx={STYLE_TAB} />
                     </TabList>
                 </Box>
                 <TabPanel
@@ -192,7 +242,78 @@ export function EtapasTabs({ membroId }: { membroId: number }) {
                         </Box>
                     )}
                 </TabPanel>
+                <TabPanel value="4" sx={{ px: 0, pt: 3, pb: 0 }}>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            justifyContent: "flex-end",
+                            mb: 2,
+                        }}
+                    >
+                        <Button
+                            variant="contained"
+                            startIcon={<IconPlus size={18} />}
+                            onClick={() => setModalAcompanhamentoAberto(true)}
+                            sx={{
+                                textTransform: "none",
+                                fontWeight: 600,
+                                borderRadius: 2,
+                                boxShadow: "none",
+                            }}
+                        >
+                            Registrar acompanhamento
+                        </Button>
+                    </Box>
+                    {acompLoading && <LoadingBox />}
+                    {acompErro && <ErrorBox message={acompErro} />}
+                    {!acompLoading && !acompErro && acompanhamentos.length > 0 && (
+                        <Box
+                            display="flex"
+                            justifyContent="center"
+                            gap={2}
+                            flexWrap="wrap"
+                        >
+                            {acompanhamentos.map((item) => (
+                                <AcompanhamentoCard
+                                    key={item.id}
+                                    data={item.data}
+                                    tipoLabel={item.tipoLabel}
+                                    observacoes={item.observacoes}
+                                />
+                            ))}
+                        </Box>
+                    )}
+                    {!acompLoading && !acompErro && acompanhamentos.length === 0 && (
+                        <Box
+                            display="flex"
+                            justifyContent="center"
+                            alignItems="center"
+                            py={4}
+                        >
+                            <Typography
+                                sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1,
+                                    color: "text.secondary",
+                                }}
+                            >
+                                <IconInfoCircleFilled size={24} />
+                                Nenhum acompanhamento registrado.
+                            </Typography>
+                        </Box>
+                    )}
+                </TabPanel>
             </TabContext>
+
+            <ModalRegistrarAcompanhamento
+                open={modalAcompanhamentoAberto}
+                membroId={membroId}
+                celulaId={celulaId}
+                nomeDoMembro={nomeDoMembro}
+                onClose={() => setModalAcompanhamentoAberto(false)}
+                onSuccess={handleAcompanhamentoRegistrado}
+            />
         </Box>
     );
 }

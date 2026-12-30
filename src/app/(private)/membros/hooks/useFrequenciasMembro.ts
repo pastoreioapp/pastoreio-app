@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { getFrequenciasDoMembro } from "@/app/actions/frequencias";
 import type { FrequenciaDoMembroDto } from "@/modules/frequencias/application/dtos";
 
-export function useFrequenciasMembro(membroId: number) {
+export function useFrequenciasMembro(membroId: number, refreshKey = 0) {
     const [frequencias, setFrequencias] = useState<FrequenciaDoMembroDto[]>([]);
     const [loading, setLoading] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
@@ -32,7 +32,7 @@ export function useFrequenciasMembro(membroId: number) {
         return () => {
             isMounted = false;
         };
-    }, [membroId]);
+    }, [membroId, refreshKey]);
 
     return { frequencias, loading, erro };
 }

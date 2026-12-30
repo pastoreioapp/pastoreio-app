@@ -84,17 +84,9 @@ Estes pontos impedem ou condicionam a publicação da gestão de células. Sem e
 
 ### Atalhos da Central da célula
 
-**O que acontece hoje:** na Central, os atalhos Registrar pastoreio, Marcar acompanhado e Adiar mostram a mensagem de funcionalidade disponível em breve.
+**O que acontece hoje:** na Central, Registrar acompanhamento abre a ficha da pessoa para gravar o acompanhamento pastoral. Marcar como acompanhado e Adiar 7 dias ainda mostram a mensagem de funcionalidade disponível em breve.
 
-**O que falta:** cada atalho precisa abrir o fluxo correspondente, ou sair da Central até existir.
-
-### Registrar acompanhamento pastoral
-
-**O que acontece hoje:** a ficha e a Central conseguem mostrar acompanhamento pastoral que já esteja gravado. A ficha não oferece registro. Os botões de pastoreio da Central estão em breve. O indicador de atenção usa a última data de acompanhamento; sem essa data, a gravidade depende só das faltas.
-
-**O que falta:** um fluxo para registrar o acompanhamento, com os campos que o produto definir, e para esse registro alimentar a ficha e a Central.
-
-**Decisão de produto:** ainda falta definir quem registra, em qual tela e com quais campos.
+**O que falta:** Marcar como acompanhado e Adiar 7 dias precisam abrir o fluxo correspondente, ou sair da Central até existir.
 
 ### Remover a foto do perfil
 
@@ -242,13 +234,11 @@ Estas escolhas ainda não foram respondidas. Sem elas, o time pode programar a t
 
 **Evoluções da gestão de grupos.** A hierarquia fixa já é gerenciada pela Secretaria e pelo Administrador da Igreja. Ficaram fora desta entrega: responsáveis por grupo e seus perfis, metas, tipos configuráveis, movimentação pelo organograma, histórico e restauração de grupos excluídos. As policies de acesso no banco continuam na pendência de proteção de dados.
 
-**Acompanhamento pastoral.** Ainda falta dizer quem registra, em qual tela e com quais campos.
-
 **Catálogo de cursos.** Ainda falta dizer quem mantém cursos e turmas e quais turmas o cadastro oferece.
 
 **Frequência de aula de curso.** Ainda falta dizer se o Pastoreio lança essa presença ou só consulta o que já existir.
 
-**Atalhos em breve da Central.** Ainda falta dizer o destino de Novo membro e o significado de Registrar pastoreio, Marcar acompanhado e Adiar.
+**Atalhos em breve da Central.** Ainda falta dizer o destino de Novo membro e o significado de Marcar acompanhado e Adiar.
 
 **Histórico de vínculos encerrados.** Ainda falta dizer se a liderança consulta quem já saiu da célula.
 

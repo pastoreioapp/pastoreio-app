@@ -127,10 +127,6 @@ Dentro de cada módulo:
 
 **Exemplo**: para listar membros, a Server Action em `app/actions/membros/` chama o `MembroService` em `modules/secretaria/application/`. O service usa o `MembroRepository` em `modules/secretaria/infra/`, que conversa com o Supabase.
 
-### Migrations relevantes ao módulo de membros
-
-Antes de publicar em um banco novo, rode `migrations/diagnostico_modulo_membros.sql` (somente leitura) e aplique `migrations/10-modulo_membros_passo_curso.sql` (`passos.curso_id`).
-
 ### 4. `shared/` — Código compartilhado
 
 Aqui fica o que **várias partes** do projeto usam, por exemplo o cliente do Supabase (browser e servidor): `shared/supabase/client.ts` e `shared/supabase/server.ts`. O cliente administrativo em `shared/supabase/admin.ts` usa a chave de serviço só no servidor. Não colocamos aqui lógica de negócio, só infraestrutura compartilhada.

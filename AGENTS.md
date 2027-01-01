@@ -1,392 +1,107 @@
 # Arquitetura do Projeto (Next.js Full Stack + Clean Architecture)
 
-Este documento define **regras arquiteturais obrigatórias** do projeto. Ele existe para:
+Regras arquiteturais **obrigatórias**. Não são sugestões.
 
-* Garantir consistência técnica
-* Evitar acoplamento indevido ao framework
-* Facilitar refatorações
-* Servir como **fonte de verdade** para humanos e IA (Cursor / LLMs)
+## Precedência e carregamento
 
-**As regras abaixo não são sugestões. São decisões arquiteturais.**
+1. Este arquivo vale em toda sessão: regras obrigatórias, limites de responsabilidade e o mapa abaixo.
+2. `.cursor/rules/*.mdc` detalha só a camada dos arquivos em edição. Não duplica exemplos.
+3. `docs/padroes/` guarda templates e trechos longos. Consulte sob demanda, só o arquivo da camada.
 
----
+Em conflito, este arquivo prevalece. A regra da camada detalha, sem contradizer. Pergunte antes de violar qualquer regra daqui.
 
-## 1. Princípios Arquiteturais
+Nenhum agente precisa ler toda a documentação. Leia este arquivo e a regra da camada em que está trabalhando.
 
-### 1.1 Regra de ouro
+## Mapa das regras aplicáveis
 
-> O domínio não conhece Next.js, React, Supabase ou qualquer framework.
+| Contexto | Arquivos em edição | Regra da camada | Exemplos sob demanda |
+|----------|--------------------|-----------------|----------------------|
+| Domain | `src/modules/*/domain/**` | `.cursor/rules/domain.mdc` | `docs/padroes/domain.md` |
+| Application | `src/modules/*/application/**` | `.cursor/rules/application.mdc` | `docs/padroes/application.md` |
+| Infra | `src/modules/*/infra/**` | `.cursor/rules/infra.mdc` | `docs/padroes/infra.md` |
+| Server Action / API | `src/app/actions/**`, `src/app/api/**` | `.cursor/rules/server-actions.mdc` | `docs/padroes/server-actions.md` |
+| Hook, store, context | `src/ui/hooks/**`, `src/ui/stores/**`, `src/app/**/hooks/**` | `.cursor/rules/ui-hooks.mdc` | `docs/padroes/ui-hooks.md` |
+| Página / layout | `src/app/**/page.tsx`, `src/app/**/layout.tsx` | `.cursor/rules/pages.mdc` | `docs/padroes/pages.md` |
+| Página com UI própria | as mesmas páginas e layouts | também `.cursor/rules/design-system.mdc` | `docs/padroes/design-visual.md` |
+| Componente visual | `src/ui/components/**`, `src/app/**/components/**` | `.cursor/rules/ui-components.mdc` e `design-system.mdc` | `docs/padroes/ui-components.md`, `docs/padroes/design-visual.md` |
+| Tema | `src/ui/utils/theme.ts` | `.cursor/rules/design-system.mdc` | `docs/padroes/design-visual.md` |
+| Migration | `migrations/**` | este arquivo, seção 6 | — |
 
-Se amanhã Next.js for removido, o domínio deve continuar funcionando sem alterações.
-Se isso não for verdade, a implementação está incorreta.
+## 1. Princípios
 
-### 1.2 Framework como detalhe
+O domínio não conhece Next.js, React, Supabase ou qualquer framework. Se Next.js for removido, o domínio continua funcionando sem alterações.
 
-* Next.js (`app/`) é apenas um **adapter**
-* React é apenas **camada de apresentação**
-* Supabase é apenas **infraestrutura**
+- Next.js (`app/`) é adapter. React é apresentação. Supabase é infraestrutura.
+- Nenhuma regra de negócio depende diretamente dessas tecnologias.
+- Fluxo: `UI → Adapters (Server Actions / API) → Application → Infra e/ou Domain`. Infra pode depender de Domain. Dependências inversas são proibidas.
+- Concessão: `application` pode depender de repositórios concretos de `infra` da mesma feature. O isolamento obrigatório continua sendo do `domain`.
 
-Nenhuma regra de negócio pode depender diretamente dessas tecnologias.
-
-### 1.3 Fluxo obrigatório de dependências
-
-```text
-UI → Adapters (Server Actions / API)
-Adapters → Application (Use Cases)
-Application → Infra e/ou Domain
-Infra → Domain (quando necessário)
-```
-
-❌ Dependências inversas são proibidas.
-
-### 1.4 Concessão adotada neste projeto
-
-> A camada de `application` pode depender diretamente de repositórios concretos da camada `infra` pois isso simplifica o entendimento e a manutenção do código para a equipe.
-> O isolamento obrigatório continua sendo do `domain`, que não deve conhecer infraestrutura.
-
----
-
-## 2. Estrutura Oficial do Projeto
+## 2. Estrutura
 
 ```text
-src/
-│
-├── app/                     # Framework Next.js (routing, server actions, api)
-│   ├── api/                 # API Routes (adapters HTTP)
-│   ├── actions/             # Server Actions (adapters UI → backend)
-│   ├── (pages)/             # Pages / layouts
-│   └── layout.tsx
-│
-├── ui/                      # Camada de apresentação (React)
-│   ├── components/          # Componentes visuais
-│   ├── hooks/               # Hooks compartilhados de UI
-│   ├── contexts/            # Contexts globais
-│   └── stores/              # Redux / Zustand
-│
-├── modules/                 # Domínio + Application + Infra por feature
-│   └── <feature>/
-│       ├── domain/          # Entidades, VOs, interfaces
-│       ├── application/     # Use Cases, DTOs
-│       └── infra/           # Implementações (ex.: repositórios Supabase)
-│
-└── shared/                  # Código compartilhado
-    └── supabase/            # Clientes Supabase (client.ts, server.ts)
-                             # Usados por modules/*/infra e app/
+src/app/                 # routing, server actions, api, pages
+src/ui/                  # components, hooks, contexts, stores
+src/modules/<feature>/   # domain, application, infra
+src/shared/supabase/     # clients usados por infra e app/
 ```
 
----
+Cada feature organiza `domain`, `application` e `infra`. `domain` e `application` são testáveis sem framework. Fetch/HTTP não pertencem ao domínio nem à aplicação. React, Next.js, hooks e contexts não pertencem a `modules/*/domain` nem a `modules/*/application`.
 
-## 3. Regras por Camada
+## 3. Limites de responsabilidade
 
-### 3.1 `modules/` por feature
+**Domain** (`modules/*/domain`): regras, invariantes e validações. Nunca acessa banco, DTOs de UI, HTTP ou infraestrutura.
 
-Cada feature deve organizar seu código em `domain`, `application` e `infra`.
+**Application** (`modules/*/application`): orquestra o caso de uso, chama repositórios da própria feature e pode usar interfaces quando houver ganho real. Pode importar repositórios concretos de `infra/` da mesma feature. Nunca conhece React, Next.js, Supabase SDK, hooks, contexts ou fetch.
 
-* `domain` e `application` devem ser 100% testáveis sem framework
-* `infra` concentra dependências técnicas
-* React, Next.js, hooks e contexts não pertencem a `modules/*/domain` nem `modules/*/application`
-* Fetch / HTTP também não pertencem ao domínio nem à aplicação
+**Infra** (`modules/*/infra`): banco, integrações, repositórios concretos, mappers, payloads e row types. Pode implementar interfaces do domínio quando houver benefício claro. Extraia `Payload`/`Record`/`Row`/`Mapper` para arquivos dedicados quando o repository crescer (`usuario.types.ts`, `usuario.mapper.ts`).
 
-### 3.2 Domain (`modules/*/domain`)
+**Hooks**: local principal `ui/hooks`. Hooks de uma única feature podem ficar co-localizados (`app/(private)/membros/hooks`). Chamam Server Actions ou APIs, gerenciam loading/error/success e adaptam dados para a UI. Não contêm regra de negócio, não criam entidades de domínio e não instanciam repositories ou services.
 
-Responsabilidades:
+**Contexts** (`ui/contexts`): estado global de UI, sessão, tema, permissões.
 
-* Regras de negócio
-* Invariantes
-* Validações
+**Stores** (`ui/stores`): estado compartilhado e cache de UI. Nunca substituem Use Cases.
 
-Nunca deve:
+**Server Actions** (`app/actions`): CRUD interno, forms e ações da UI. Sempre chamam um Use Case. Sem regra de negócio. Sem try/catch: o erro sobe pelo Next.js.
 
-* Acessar banco
-* Conhecer DTOs de UI
-* Conhecer formato HTTP
-* Conhecer infraestrutura
+**API Routes** (`app/api/**/route.ts`): consumidores externos, contrato HTTP ou versionamento. Traduzem HTTP → DTO → Use Case → HTTP.
 
-### 3.3 Application (`modules/*/application`)
+CRUD interno da UI usa Server Actions. CRUD exposto usa API Routes. Os dois podem reutilizar o mesmo Use Case.
 
-Responsabilidades:
+**UI**: chama actions; não instancia repositories ou services. Imports de domain/application na UI são só de tipos (`import type`), salvo DTO já usado como tipo.
 
-* Orquestrar regras
-* Executar fluxos de negócio
-* Chamar repositórios da própria feature
-* Opcionalmente usar interfaces quando houver ganho real de desacoplamento
+**Páginas**: adapters que compõem UI. Sem regra de negócio e sem instanciar service, repository ou client de infraestrutura.
 
-Pode:
+## 4. Convenções
 
-* Importar repositórios concretos de `infra/` da mesma feature
-* Manter a orquestração principal do caso de uso fora de `app/` e `ui/`
+Arquivos: entidade `membro.ts` (kebab-case); tipos gerais de domain `types.ts`; service `membro.service.ts`; DTOs e mapper de application `dtos.ts` e `mapper.ts`; repository `membro.repository.ts`; tipos e mapper de infra `usuario.types.ts` e `mapper.ts` ou `membros-celula.mapper.ts`; actions `actions/<feature>/index.ts`; componente PascalCase `.tsx`; hook `use` + camelCase.
 
-Nunca deve:
+Tipos: entidade/DTO `interface` PascalCase; enum PascalCase; service `*Service`; repository `*Repository`; DTO com sufixo `Dto`; props React `type Props`.
 
-* Conhecer React ou Next.js
+Propriedades: domínio e DTOs em camelCase português (`criadoEm`, `celulaId`); banco em snake_case; rotas públicas em kebab-case português. Só mappers de `infra/` convertem snake_case ↔ camelCase.
 
-### 3.4 Infra (`modules/*/infra`)
+Imports: relativos na mesma feature; `@/` entre módulos, shared e em Server Actions; `import type` quando for só tipo.
 
-Responsabilidades:
+Exports: named exports. `export default` só onde o Next.js exige (`page.tsx`, `layout.tsx`).
 
-* Acesso a banco (Supabase)
-* Integrações externas
-* Repositórios concretos consumidos pela camada de `application`
-* Mappers, payloads, row types e tipos auxiliares de persistência
+Simplicidade para time misto. Interfaces só com benefício claro de desacoplamento. Reutilize Use Cases entre actions e API.
 
-Pode também:
+## 5. Erros
 
-* Implementar interfaces do domínio quando isso trouxer benefício claro
+- Repository: destruture `{ data, error }`; se `error`, `throw new Error(error.message)`; não encontrado → mensagem descritiva em português; sem `console.error`.
+- Service: pode lançar `new Error("Mensagem descritiva")`.
+- Action: sem try/catch.
+- Hook/UI: try/catch na action; `error instanceof Error ? error.message : "mensagem padrão"`; erro em estado local (`setErro`).
 
-Diretriz de legibilidade:
+## 6. Supabase e migrations
 
-* Quando um repository começar a acumular muitos tipos auxiliares (`Payload`, `Record`, `Row`, `Mapper`), extraia esses tipos para arquivos dedicados em `infra/`
-* O objetivo é manter a classe do repository enxuta, com foco nas operações de persistência
-* Para tipos específicos de uma entidade, prefira nomes como `usuario.types.ts`, `usuario.mapper.ts`, etc.
+- Server: `await createClient()` de `@/shared/supabase/server`. Browser: `createClient()` síncrono de `@/shared/supabase/client`. Nunca crie o client no escopo do módulo. Repository recebe `SupabaseClient` no constructor.
+- Tabela como constante. `.maybeSingle()` se puder não existir; `.single()` se deve existir. Listagens com `.eq("deletado", false)`.
+- Auth server-side: `supabase.auth.getUser()`, nunca `getSession()`. Auditoria (`criado_por`, `atualizado_por`): a action obtém `user.id` e passa ao service.
+- `migrations/` só altera estrutura (`CREATE`, `ALTER`, `DROP`, índices, constraints, comentários). Sem `INSERT`/`UPDATE`/`DELETE`. Correção de dados é manual, após diagnóstico. Diagnóstico fica em arquivo separado, só com `SELECT`.
 
-Aqui podem existir dependências técnicas.
+## 7. Fluxo ao implementar
 
-### 3.5 UI (`ui/`)
-
-#### Hooks
-
-Local principal: `ui/hooks`
-
-Exceção oficial:
-
-* Hooks específicos de uma única feature podem ficar co-localizados com a própria feature
-* Exemplos válidos: `app/(private)/membros/hooks`, `app/(private)/encontros/hooks`
-* Use `ui/hooks` para hooks compartilhados entre múltiplas features ou áreas
-
-Responsabilidades:
-
-* Chamar Server Actions ou APIs
-* Gerenciar loading / error / success
-* Adaptar dados para UI
-
-Nunca devem:
-
-* Conter regra de negócio
-* Criar entidades de domínio
-* Instanciar repositories ou services diretamente
-
-#### Contexts
-
-Local: `ui/contexts`
-
-Responsabilidades:
-
-* Estado global de UI
-* Sessão, tema, permissões
-
-#### Stores (Redux / Zustand)
-
-Local: `ui/stores`
-
-Responsabilidades:
-
-* Estado compartilhado
-* Cache de UI
-
-Nunca substituem Use Cases.
-
-### 3.6 Adapters Next.js (`app/`)
-
-#### API Routes
-
-Local: `app/api/**/route.ts`
-
-Usar quando:
-
-* Existirem consumidores externos
-* Precisar de contrato HTTP
-* Versionamento for necessário
-
-Função:
-
-* Traduzir HTTP → DTO
-* Chamar Use Case
-* Traduzir resposta → HTTP
-
-#### Server Actions
-
-Local: `app/actions`
-
-Usar quando:
-
-* CRUD interno da UI
-* Forms
-* Ações acionadas pelo frontend
-
-Regras:
-
-* Sempre chamar um Use Case
-* Nunca conter regra de negócio
-
-#### Decisão arquitetural para CRUDs
-
-* CRUD interno da UI → **Server Actions**
-* CRUD exposto / externo → **API Routes**
-* Ambos podem coexistir usando o mesmo Use Case
-
----
-
-## 4. Convenções de Nomenclatura
-
-### 4.1 Arquivos
-
-| Camada | Padrão | Exemplos |
-|--------|--------|----------|
-| Domain (entidades) | `<entidade>.ts` (kebab-case) | `membro.ts`, `papel-celula.ts`, `membro-celula.ts` |
-| Domain (tipos gerais) | `types.ts` | `types.ts` |
-| Application (services) | `<entidade>.service.ts` | `membro.service.ts`, `encontro.service.ts` |
-| Application (DTOs) | `dtos.ts` | `dtos.ts` |
-| Application (mappers) | `mapper.ts` | `mapper.ts` |
-| Infra (repositórios) | `<entidade>.repository.ts` | `membro.repository.ts`, `user-profile.repository.ts` |
-| Infra (tipos) | `<entidade>.types.ts` | `usuario.types.ts` |
-| Infra (mappers) | `mapper.ts` ou `<entidade>.mapper.ts` | `mapper.ts`, `membros-celula.mapper.ts` |
-| Server Actions | `index.ts` dentro de pasta da feature | `actions/membros/index.ts` |
-| Componentes React | **PascalCase** `.tsx` | `ErrorBox.tsx`, `PrivateShell.tsx` |
-| Hooks | **camelCase** com prefixo `use` | `useMembros.ts`, `useEncontros.ts` |
-
-### 4.2 Classes e Tipos
-
-| Artefato | Padrão | Exemplos |
-|----------|--------|----------|
-| Entidades | `interface` PascalCase | `Membro`, `Encontro`, `Celula` |
-| Enums | `enum` PascalCase | `PapelCelula`, `Perfil` |
-| Services | `class` PascalCase + `Service` | `MembroService`, `EncontroService` |
-| Repositories | `class` PascalCase + `Repository` | `MembroRepository`, `EncontroRepository` |
-| DTOs | `interface` PascalCase + `Dto` | `MembroListItemDto`, `CreateMembroDto` |
-| Props React | `type Props` (local) | `type Props = { title: string }` |
-
-### 4.3 Propriedades
-
-| Local | Convenção | Exemplo |
-|-------|-----------|---------|
-| Domínio e DTOs | **camelCase** em português | `criadoEm`, `dataNascimento`, `celulaId` |
-| Banco (Supabase rows) | **snake_case** | `criado_em`, `data_nascimento`, `celula_id` |
-| Rotas públicas | **kebab-case** em português | `/membros`, `/esqueci-senha`, `/redefinir-senha` |
-
-A conversão entre snake_case (banco) e camelCase (domínio) é responsabilidade exclusiva dos **mappers em `infra/`**.
-
-### 4.4 Imports
-
-| Contexto | Estilo | Exemplo |
-|----------|--------|---------|
-| Dentro da mesma feature | **Relativo** | `../domain/membro`, `./dtos` |
-| Cross-module / shared | **Alias `@/`** | `@/modules/celulas/domain/papel-celula` |
-| Server Actions | **Sempre `@/`** | `@/modules/secretaria/application/membro.service` |
-| Apenas tipos | **`import type`** | `import type { SupabaseClient } from "@supabase/supabase-js"` |
-
-### 4.5 Exports
-
-* Sempre **named exports** (nunca `export default`, exceto onde Next.js exige em `page.tsx` / `layout.tsx`).
-
----
-
-## 5. Padrões de Tratamento de Erros
-
-### 5.1 Repositórios (Infra)
-
-* Sempre destruture `{ data, error }` do resultado do Supabase.
-* Lance `new Error(error.message)` se `error` existir.
-* Para dados não encontrados, lance `new Error("Mensagem descritiva em português")`.
-* **Não** use `console.error` - deixe o erro subir para quem chamou.
-
-```typescript
-const { data, error } = await this.supabase.from(TABLE).select("*");
-if (error) throw new Error(error.message);
-```
-
-### 5.2 Services (Application)
-
-* Podem lançar exceções de validação com `new Error("Mensagem descritiva")`.
-
-### 5.3 Server Actions
-
-* **Não** adicionam try/catch - erros do service/repository propagam naturalmente via Next.js.
-
-### 5.4 UI (Hooks e Componentes)
-
-* Hooks envolvem chamadas a Server Actions em `try/catch`.
-* Usam narrowing com `error instanceof Error ? error.message : "Mensagem padrão"`.
-* Armazenam erro em estado local (`setErro`).
-
-```typescript
-try {
-  const data = await listMembros();
-  setMembros(data);
-} catch (error) {
-  setErro(error instanceof Error ? error.message : "Erro ao carregar membros");
-}
-```
-
----
-
-## 6. Padrões Supabase
-
-### 6.1 Criação de Client
-
-| Contexto | Import | Chamada |
-|----------|--------|---------|
-| Server (Actions, API Routes) | `@/shared/supabase/server` | `const supabase = await createClient()` (async) |
-| Client (Hooks, Providers) | `@/shared/supabase/client` | `const supabase = createClient()` (sync, singleton) |
-
-Regras:
-
-* **Nunca** crie o client no escopo do módulo (fora de funções/hooks) - risco de execução durante SSR.
-* O client do servidor precisa de `await` (usa `cookies()`). O client do browser é síncrono.
-* Repositories recebem `SupabaseClient` via constructor - **não** criam o client internamente.
-
-### 6.2 Queries
-
-* Declare o nome da tabela como constante: `const TABLE = "membros"`.
-* Use `.maybeSingle()` quando um resultado pode não existir.
-* Use `.single()` quando o resultado **deve** existir (insert/update com `.select()`).
-* Aplique `soft delete` com `.eq("deletado", false)` nas listagens.
-
-### 6.3 Migrations
-
-* Arquivos em `migrations/` contêm **apenas alteração de estrutura** das tabelas (`CREATE`, `ALTER`, `DROP`, índices, constraints, comentários de schema).
-* **Não** coloque `INSERT`, `UPDATE`, `DELETE` nem outras correções de dados na migration.
-* Correções que exijam essas operações são feitas **manualmente**, fora da migration, depois de um diagnóstico e antes de publicar quando o schema novo depender desses dados.
-* Consultas de diagnóstico podem ficar em arquivo separado, só com `SELECT`.
-
-### 6.4 Autenticação
-
-* Use `supabase.auth.getUser()` (validação server-side) - **nunca** `getSession()` (pode ser spoofada via localStorage).
-* Para auditoria (`criado_por`, `atualizado_por`), obtenha o `user.id` na Server Action e passe como parâmetro ao service.
-
----
-
-## 7. Diretrizes para IA (Cursor / LLM)
-
-Ao criar ou modificar código, a IA deve usar este fluxo:
-
-### 7.1 Antes de gerar código
-
-- [ ] Identificar em qual camada o código deve ficar (`domain`, `application`, `infra`, `app/actions`, `ui`)
-- [ ] Verificar se já existe um módulo para a feature ou se é necessário criar um novo
-- [ ] Verificar se já existe um service/repository que pode ser reutilizado
-
-### 7.2 Ao implementar
-
-- [ ] Preferir a ordem: Domain → Application (Service + DTOs) → Infra (Repository) → Adapter → UI
-- [ ] Seguir as regras de camadas da seção 3
-- [ ] Seguir as convenções da seção 4
-- [ ] Seguir os padrões de erro da seção 5
-- [ ] Seguir os padrões Supabase da seção 6
-
-### 7.3 Antes de concluir
-
-- [ ] O arquivo está na pasta correta segundo a estrutura da seção 2?
-- [ ] Nenhum import de React/Next/Supabase existe em `modules/*/domain/`?
-- [ ] Nenhum import de React/Next existe em `modules/*/application/`?
-- [ ] A Server Action apenas instancia e chama um Service?
-- [ ] A UI não instancia repositories ou services diretamente?
-- [ ] Propriedades de domínio estão em camelCase (não snake_case)?
-- [ ] Exports são **named** (não default, exceto `page.tsx` / `layout.tsx`)?
-- [ ] Imports cross-module usam `@/` e imports locais usam `./`?
-
-### 7.4 Regras gerais
-
-1. Preferir simplicidade para um time misto de juniores e seniores
-2. Usar interfaces apenas quando houver benefício claro de desacoplamento
-3. Reutilizar Use Cases (Services) entre Server Actions e API Routes
-4. Perguntar antes de violar qualquer regra aqui definida
+1. Identifique a camada e se já existe módulo, service ou repository reutilizável.
+2. Ordem: Domain → Application (Service + DTOs) → Infra → Adapter → UI.
+3. Siga a regra da camada no mapa. Abra `docs/padroes/` só se precisar do template.
+4. Antes de concluir: pasta correta; domain sem React/Next/Supabase; application sem React/Next/Supabase; action só instancia e chama service; UI sem repository/service; domínio em camelCase; named exports; `@/` no cross-module e `./` no local.

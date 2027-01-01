@@ -1,0 +1,33 @@
+---
+description: Regras para hooks, stores e contexts da apresentação
+globs: src/ui/hooks/**,src/ui/stores/**,src/ui/contexts/**,src/app/**/hooks/**
+alwaysApply: false
+---
+
+# Hooks, stores e contexts
+
+Detalhe da camada. Regras obrigatórias e precedência: `AGENTS.md`. Templates: `docs/padroes/ui-hooks.md`.
+
+## Restrições
+
+- Sem regra de negócio. Sem criar entidade de domínio.
+- Nunca instancie repository ou service. Chame Server Actions.
+- Nunca importe `@/modules/*/infra/`.
+- Domain e DTOs: só `import type`.
+
+## Hooks
+
+- Compartilhados: `src/ui/hooks/`. De uma feature: co-localizados em `src/app/**/hooks/`.
+- Prefixo `use`. Chamam actions de `@/app/actions/...`.
+- Estado local: `loading`, `erro`, `data`. Retornam objeto com estado e ações.
+- Action em `try/catch`. Narrowing `error instanceof Error ? error.message : "mensagem padrão"`.
+- Client browser: `createClient()` de `@/shared/supabase/client`, síncrono, nunca no escopo do módulo.
+
+## Stores e contexts
+
+- Stores: `src/ui/stores/`. Estado de UI e cache. Não substituem Use Cases nem actions.
+- Contexts: `src/ui/contexts/`. Sessão, tema, permissões, estado global de UI.
+
+## Imports
+
+- `@/` entre raízes. `./` na mesma feature. `import type` quando for só tipo.

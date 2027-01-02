@@ -1,4 +1,4 @@
-import { LISTA_CONTAS } from "../../tests/support/contas.mjs";
+import { LISTA_CONTAS } from "../../contas.mjs";
 import { consultarValor } from "./sql-local.mjs";
 
 async function autenticar(url, anonKey, conta) {

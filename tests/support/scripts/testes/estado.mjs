@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync, existsSync, unlinkSync } from "node:fs";
 import path from "node:path";
-import { caminhoEstadoLocal } from "../../tests/support/ambiente-local.mjs";
+import { caminhoEstadoLocal } from "../../ambiente-local.mjs";
 import { PROJECT_ID } from "./constantes.mjs";
 
 export function gravarEstadoLocal(estado) {

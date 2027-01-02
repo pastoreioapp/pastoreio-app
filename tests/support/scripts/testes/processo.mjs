@@ -4,8 +4,11 @@ import { fileURLToPath } from "node:url";
 
 export const raiz = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../..",
+  "../../../..",
 );
+
+/** Diretório que contém `tests/support/supabase/` (flag --workdir do CLI). */
+export const supabaseWorkdir = path.join(raiz, "tests", "support");
 
 export function executar(comando, args, opcoes = {}) {
   const resultado = spawnSync(comando, args, {
@@ -29,7 +32,7 @@ export function executar(comando, args, opcoes = {}) {
 
 export function executarNpxSupabase(args, opcoes = {}) {
   const comando = process.platform === "win32" ? "npx.cmd" : "npx";
-  return executar(comando, ["supabase", ...args], {
+  return executar(comando, ["supabase", "--workdir", supabaseWorkdir, ...args], {
     ...opcoes,
     shell: process.platform === "win32",
   });

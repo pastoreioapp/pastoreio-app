@@ -65,7 +65,7 @@ export function schemaProdutoAplicado() {
 
   if (valor === "parcial") {
     throw new Error(
-      "Schema local incompleto. Execute node scripts/testes/ambiente.mjs reset.",
+      "Schema local incompleto. Execute node tests/support/scripts/testes/ambiente.mjs reset.",
     );
   }
 

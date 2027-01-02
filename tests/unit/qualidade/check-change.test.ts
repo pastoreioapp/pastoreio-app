@@ -1,8 +1,11 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { verificarChange } from "../../../scripts/qualidade/check-change.mjs";
+import { verificarChange } from "../../support/scripts/qualidade/check-change.mjs";
 
-const fixtures = path.resolve(__dirname, "../../../scripts/qualidade/fixtures/check-change");
+const fixtures = path.resolve(
+  __dirname,
+  "../../support/scripts/qualidade/fixtures/check-change",
+);
 
 describe("check:change", () => {
   it("aceita registro aprovado", () => {

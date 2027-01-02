@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { verificarChange } from "./check-change.mjs";
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const HISTORICOS = new Set([
   "2026-12-24-gerenciamento-celulas-secretaria",
   "2026-12-25-gerenciamento-grupos-secretaria",

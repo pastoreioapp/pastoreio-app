@@ -12,7 +12,7 @@ export function caminhoEstadoLocal() {
 export function carregarEstadoLocal() {
   if (!existsSync(arquivoEstado)) {
     throw new Error(
-      "Estado local ausente. Execute node scripts/testes/ambiente.mjs up.",
+      "Estado local ausente. Execute node tests/support/scripts/testes/ambiente.mjs up.",
     );
   }
 

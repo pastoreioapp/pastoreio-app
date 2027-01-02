@@ -1,7 +1,7 @@
 import { AUDITORIA_FIXTURE } from "./constantes.mjs";
-import { LISTA_CONTAS } from "../../tests/support/contas.mjs";
-import { CELULAS, VINCULOS } from "../../tests/support/celulas.mjs";
-import { TRAJETORIA } from "../../tests/support/trajetoria.mjs";
+import { LISTA_CONTAS } from "../../contas.mjs";
+import { CELULAS, VINCULOS } from "../../celulas.mjs";
+import { TRAJETORIA } from "../../trajetoria.mjs";
 import { executarSql, consultarValor } from "./sql-local.mjs";
 
 function sqlLiteral(valor) {

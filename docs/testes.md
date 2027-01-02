@@ -39,8 +39,10 @@ Ausência de testes obrigatórios falha a suíte. `passWithNoTests` está deslig
 - `tests/unit/` — regras puras e serviços isolados
 - `tests/integration/` — persistência, constraints e concorrência
 - `tests/e2e/` — jornadas entre telas e perfis
-- `tests/support/` — fixtures fictícias e clientes de teste
+- `tests/support/` — fixtures fictícias, clientes de teste, Supabase local (`tests/support/supabase/`), scripts de qualidade (`tests/support/scripts/`) e plugin ESLint de limites de camada
 - `.metrics/scripts/*.test.mjs` — continua em `node:test` (`npm run metrics:test`)
+- `npm run metrics:html` — gera `.metrics/dist/relatorio-openspec.html` a partir dos agregados, sem reexecutar o coletor
+
 
 ## Política
 

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { PORTAS, PROJECT_ID } from "./constantes.mjs";
-import { executar, raiz } from "./processo.mjs";
+import { executar, raiz, supabaseWorkdir } from "./processo.mjs";
 
 const HOSTS_LOCAIS = new Set(["localhost", "127.0.0.1"]);
 
@@ -45,9 +45,11 @@ export function recusarDestinoRemotoNoProcesso() {
 }
 
 function lerConfigToml() {
-  const arquivo = path.join(raiz, "supabase", "config.toml");
+  const arquivo = path.join(supabaseWorkdir, "supabase", "config.toml");
   if (!existsSync(arquivo)) {
-    throw new Error("supabase/config.toml ausente. O projeto de teste não está configurado.");
+    throw new Error(
+      "tests/support/supabase/config.toml ausente. O projeto de teste não está configurado.",
+    );
   }
   return readFileSync(arquivo, "utf8");
 }
@@ -93,9 +95,9 @@ export function exigirIdentidadeDoProjeto() {
     );
   }
 
-  if (existsSync(path.join(raiz, "supabase", ".temp", "project-ref"))) {
+  if (existsSync(path.join(supabaseWorkdir, "supabase", ".temp", "project-ref"))) {
     throw new Error(
-      "Há vínculo remoto em supabase/.temp/project-ref. O ambiente de teste não se vincula a projeto hospedado.",
+      "Há vínculo remoto em tests/support/supabase/.temp/project-ref. O ambiente de teste não se vincula a projeto hospedado.",
     );
   }
 

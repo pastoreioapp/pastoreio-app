@@ -20,27 +20,30 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Verificação rápida
         run: npm run check:fast
+
+      - name: Testes de métricas
+        run: npm run metrics:test
 
       - name: Conferir registro de archive
         run: npm run check:archive
 
       - name: Subir ambiente descartável
-        run: node scripts/testes/ambiente.mjs up
+        run: node tests/support/scripts/testes/ambiente.mjs up
 
       - name: Integração
         run: npm run test:integration
 
       - name: Build com ambiente local
-        run: node scripts/qualidade/com-ambiente.mjs npm run build
-
-      - name: Instalar Chromium
-        run: npx playwright install --with-deps chromium
+        run: node tests/support/scripts/qualidade/com-ambiente.mjs npm run build
 
       - name: E2E
         run: npm run test:e2e
 
       - name: Encerrar ambiente
         if: always()
-        run: node scripts/testes/ambiente.mjs down
+        run: node tests/support/scripts/testes/ambiente.mjs down

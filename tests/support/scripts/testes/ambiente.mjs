@@ -204,7 +204,9 @@ try {
   } else if (comando === "reset") {
     await resetar();
   } else {
-    throw new Error("Use: node scripts/testes/ambiente.mjs up|down|reset");
+    throw new Error(
+      "Use: node tests/support/scripts/testes/ambiente.mjs up|down|reset",
+    );
   }
 } catch (erro) {
   console.error(erro instanceof Error ? erro.message : String(erro));

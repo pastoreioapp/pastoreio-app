@@ -3,8 +3,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { executarNode, executarNpm, imprimirFalha, rodarPassos } from "./executar.mjs";
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const ambiente = path.join(raiz, "scripts", "testes", "ambiente.mjs");
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
+const ambiente = path.join(
+  raiz,
+  "tests",
+  "support",
+  "scripts",
+  "testes",
+  "ambiente.mjs",
+);
 
 rodarPassos([
   { nome: "check:fast", executar: () => executarNpm("check:fast") },
@@ -31,11 +38,14 @@ try {
     {
       nome: "build",
       executar: () =>
-        executarNode(path.join(raiz, "scripts", "qualidade", "com-ambiente.mjs"), [
-          process.platform === "win32" ? "npm.cmd" : "npm",
-          "run",
-          "build",
-        ]),
+        executarNode(
+          path.join(raiz, "tests", "support", "scripts", "qualidade", "com-ambiente.mjs"),
+          [
+            process.platform === "win32" ? "npm.cmd" : "npm",
+            "run",
+            "build",
+          ],
+        ),
     },
     { nome: "test:e2e", executar: () => executarNpm("test:e2e") },
   ];

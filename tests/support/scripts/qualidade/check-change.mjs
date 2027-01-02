@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const ESTADOS_OK = new Set(["aprovado"]);
 const ESTADOS_BLOQUEANTES = new Set([
   "pendente",

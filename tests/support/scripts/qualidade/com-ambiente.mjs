@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const estadoArquivo = path.join(raiz, "tests", "support", ".estado-local.json");
 
 function ehLocal(url) {
@@ -17,7 +17,7 @@ function ehLocal(url) {
 
 if (!existsSync(estadoArquivo)) {
   console.error(
-    "Estado local ausente. Suba o ambiente com node scripts/testes/ambiente.mjs up.",
+    "Estado local ausente. Suba o ambiente com node tests/support/scripts/testes/ambiente.mjs up.",
   );
   process.exit(1);
 }
@@ -37,7 +37,9 @@ const env = {
 
 const [comando, ...args] = process.argv.slice(2);
 if (!comando) {
-  console.error("Use: node scripts/qualidade/com-ambiente.mjs <comando> [...args]");
+  console.error(
+    "Use: node tests/support/scripts/qualidade/com-ambiente.mjs <comando> [...args]",
+  );
   process.exit(1);
 }
 

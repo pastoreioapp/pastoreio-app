@@ -4,8 +4,7 @@
 
 ## 1. Schema do passo e curso
 
-- [x] 1.1 Escrever `migrations/diagnostico_modulo_membros.sql`, só com `SELECT`, para listar se `passos.curso_id` já existe e cadastros ativos com e-mail ou telefone repetido. Verificar: o arquivo não contém `INSERT`, `UPDATE` nem `DELETE`; em banco de teste, o diagnóstico aponta os conflitos plantados.
-- [x] 1.2 Escrever a migration de schema com `ADD COLUMN IF NOT EXISTS curso_id` em `passos`, referência a `cursos(id)`, sem correção de dados. Depende de 1.1. Verificar em banco de teste: a migration aplica duas vezes sem erro; um passo aceita `curso_id` nulo ou de curso existente.
+- [x] 1.1 Escrever a migration de schema com `ADD COLUMN IF NOT EXISTS curso_id` em `passos`, referência a `cursos(id)`, sem correção de dados. Depende de 1.1. Verificar em banco de teste: a migration aplica duas vezes sem erro; um passo aceita `curso_id` nulo ou de curso existente.
 
 ## 2. Associação da conta ao cadastro
 

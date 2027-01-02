@@ -45,6 +45,9 @@ rules:
     - Use os mesmos IDs das tasks no registro de aceite do change.
     - Em task de UI, a verificação exercita o fluxo no navegador em desktop. No mobile, confere layout e alcance das ações da tela alterada, sem repetir o fluxo.
     - Em task sem teste automatizado, a verificação é lint, comportamento observável ou artefato entregue.
+    - A task declara cenário, nível (`unitario`, `integracao`, `e2e` ou `visual`) e evidência. Correção reproduzível ganha teste de regressão versionado. Script pontual de diagnóstico continua temporário.
+    - Falha, bloqueio ou cenário obrigatório não testado impede marcar a task e arquivar o change. Lint, build ou fechamento de agente não substituem aceite funcional.
+    - Changes novos registram o aceite em `verificacao.json`, com identificador estável por cenário, IDs das tasks, risco, nível, estado, tentativa e referência de teste ou evidência. Não incluir logs.
 
 operations:
   apply:
@@ -65,9 +68,12 @@ operations:
       - Rode a verificação global uma vez ao integrar o change, não a cada bloco.
       - Só o agente principal atualiza `tasks.md`. Marque juntas as tasks comprovadas do bloco e confirme o progresso no OpenSpec uma vez por bloco. Filtre a saída repetida, preservando estado, progresso, tasks em foco, novas instruções, avisos e erros.
       - Rode npm run lint antes de marcar a última task como concluída.
+      - Testes de regressão ficam versionados em `tests/`. Não descarte teste permanente ao terminar o apply. Confira se o artefato prometido existe.
+      - Atualize `verificacao.json` com o resultado observado. Não marque task com cenário obrigatório falho, bloqueado ou não testado.
   archive:
     guidance:
       - Após o arquivamento, revise as specs consolidadas em openspec/specs/ afetadas pelo change. Confira os subcontextos e reordene os requisitos por subcontexto e depois por nome em pt-BR, sem índices nem sumários.
       - Confira se cada regra tem uma única fonte e se as referências apontam para títulos vigentes. Corrija apenas as specs vigentes, nunca os changes arquivados.
       - Execute openspec validate --all --strict após a revisão.
+      - Antes de arquivar, rode `npm run check:change -- <slug>`. Sem registro aprovado por cenário, não arquive.
       - Resuma quais comportamentos das specs passaram a valer.

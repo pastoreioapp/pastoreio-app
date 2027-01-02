@@ -1,0 +1,14 @@
+{
+  "change": "pendente",
+  "cenarios": [
+    {
+      "id": "fixture.pendente",
+      "tasks": ["1.1"],
+      "risco": "critico",
+      "nivel": "integracao",
+      "estado": "pendente",
+      "tentativa": 1,
+      "evidencia": "ainda não executado"
+    }
+  ]
+}

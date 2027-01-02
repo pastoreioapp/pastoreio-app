@@ -1,1 +1,18 @@
-{ "extends": "next/core-web-vitals" }
+{
+  "extends": "next/core-web-vitals",
+  "plugins": ["limites-camada"],
+  "overrides": [
+    {
+      "files": [
+        "src/modules/*/domain/**/*.{ts,tsx}",
+        "src/modules/*/application/**/*.{ts,tsx}",
+        "src/ui/**/*.{ts,tsx}",
+        "src/app/**/*.{ts,tsx}"
+      ],
+      "excludedFiles": ["src/app/actions/**", "src/app/api/**"],
+      "rules": {
+        "limites-camada/limites-camada": "error"
+      }
+    }
+  ]
+}

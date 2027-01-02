@@ -1,0 +1,6 @@
+{
+  "name": "eslint-plugin-limites-camada",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js"
+}

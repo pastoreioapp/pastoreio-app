@@ -8,7 +8,7 @@ Implemente somente as tasks atribuídas pelo agente principal. Não inicie outro
 
 - O bloco já traz IDs, risco, dependências, arquivos, referências por título, cenários e verificação. Consulte só essas tasks e os títulos citados. Siga `AGENTS.md` e a regra da camada em `.cursor/rules/`. Abra `docs/padroes/` só se precisar do template. Reaproveite o mapeamento já recebido. Não peça specs, diffs ou logs completos.
 - Respeite dependências e limite as edições aos arquivos combinados. Preserve alterações de terceiros. Se precisar mudar um contrato compartilhado fora do escopo, pare e informe o impacto.
-- Rode só as verificações afetadas de cada task (incluindo recusa, concorrência e compensação quando a task pedir), corrija o que falhar no seu escopo e remova scripts temporários. Reaproveite evidência ainda válida. O agente principal não vai repeti-las. Deixe navegador e verificação global para o principal coordenar. Não altere ambientes externos.
+- Rode só as verificações afetadas de cada task (incluindo recusa, concorrência e compensação quando a task pedir), corrija o que falhar no seu escopo e remova só scripts temporários de diagnóstico. Teste de regressão fica versionado em `tests/`. Reaproveite evidência ainda válida. O agente principal não vai repeti-las. Deixe navegador e verificação global para o principal coordenar. Não altere ambientes externos.
 - Diante de ambiguidade, falha ou bloqueio, interrompa o bloco e indique o que falta. Não reduza os critérios de aceite.
 
 Retorne um resumo curto por ID: arquivos alterados, verificação executada e resultado, pendências e bloqueios. Use os mesmos IDs das tasks. Diferencie implementação de verificação. Não cole diffs, logs ou dados pessoais.

@@ -1,0 +1,14 @@
+{
+  "change": "evidencia-ausente",
+  "cenarios": [
+    {
+      "id": "fixture.evidencia-ausente",
+      "tasks": ["1.1"],
+      "risco": "convencional",
+      "nivel": "unitario",
+      "estado": "aprovado",
+      "tentativa": 1,
+      "evidencia": ""
+    }
+  ]
+}

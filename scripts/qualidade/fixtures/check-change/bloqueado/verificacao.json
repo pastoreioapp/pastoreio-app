@@ -1,0 +1,14 @@
+{
+  "change": "bloqueado",
+  "cenarios": [
+    {
+      "id": "fixture.bloqueado",
+      "tasks": ["1.1"],
+      "risco": "critico",
+      "nivel": "e2e",
+      "estado": "bloqueado",
+      "tentativa": 1,
+      "evidencia": "ambiente indisponível"
+    }
+  ]
+}

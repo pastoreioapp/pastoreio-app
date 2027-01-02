@@ -224,8 +224,6 @@ Estas escolhas ainda não foram respondidas. Sem elas, o time pode programar a t
 
 **Campos do perfil próprio e do cadastro.** Ainda falta dizer quais dados a pessoa altera sozinha, quais a liderança altera, e qual vocabulário vale para estado civil e filhos.
 
-**Duplicidade no cadastro.** Ainda falta dizer se o sistema deve recusar pessoa repetida e por qual dado.
-
 **Um Salvar para pessoa, papel, trajetória e curso.** Ainda falta dizer se isso é uma única operação e o que acontece quando uma parte falha.
 
 **Campos obrigatórios do cadastro e da edição.** Ainda falta dizer quais campos o servidor deve exigir em cada operação.
@@ -248,4 +246,3 @@ Estas escolhas ainda não foram respondidas. Sem elas, o time pode programar a t
 
 **Proteção nas operações de dados e no banco.** As operações deste change já recusam no servidor. Ainda falta dizer onde a recusa das demais operações deve ocorrer e se as regras do banco em uso entram nesta entrega.
 
-**Sequência da trajetória e trajetória ausente.** Ainda falta dizer se a fase anterior é obrigatória e o que o formulário mostra quando não há trajetória ativa.

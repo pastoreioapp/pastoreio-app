@@ -51,11 +51,11 @@ O sistema MUST exigir uma sessão autenticada para acessar as áreas privadas.
 
 Ao autenticar, o sistema SHALL usar os perfis da conta e o cadastro de membro já associado, se houver.
 
-- Na ausência de perfil válido, atribuir e gravar o perfil Membro.
-- Autenticar uma conta já existente não cria cadastro de membro.
+- Sem perfil válido, atribuir e gravar o perfil Membro.
+- Autenticar conta já existente não cria cadastro de membro.
 - Criar conta aplica `celulas: [Membros] Associação da conta ao cadastro`.
-- O primeiro perfil identifica a pessoa no perfil próprio, mas não limita suas permissões.
-- O cadastro pela Secretaria grava os papéis informados e não aplica o perfil Membro por omissão, conforme `[Usuários] Cadastro de conta`.
+- O primeiro perfil identifica a pessoa no perfil próprio, sem limitar permissões.
+- A Secretaria grava os papéis informados, conforme `[Usuários] Cadastro de conta`.
 
 #### Scenario: Primeira entrada sem cadastro ou perfil
 - **WHEN** uma conta já existente, sem perfil nem cadastro associado, inicia uma sessão
@@ -124,11 +124,11 @@ O papel Secretaria MUST conceder acesso completo às funcionalidades e telas do 
 
 ### Requirement: [Perfis] Permissões por perfil
 
-O sistema MUST permitir o acesso a uma área quando pelo menos um perfil da conta a autorizar, inclusive no acesso direto.
+O sistema MUST autorizar a área quando pelo menos um perfil da conta a permitir, inclusive no acesso direto.
 
-- Somente líder e auxiliar têm acesso à Central da célula, Membros, Organograma, Encontros e Multiplicação.
-- Somente Secretaria e Administrador da Igreja têm acesso à gestão de células, grupos e organograma da igreja, trajetória e usuários e à deliberação das multiplicações, em todas as células e grupos.
-- O perfil Membro autoriza a área da própria pessoa, conforme `[Membro] Acesso à própria área`. Isoladamente, não concede as permissões da liderança nem da Secretaria.
+- Só líder e auxiliar acessam Central, Membros, Organograma, Encontros e Multiplicação.
+- Só Secretaria e Administrador da Igreja acessam células, grupos, organograma, trajetória, usuários e multiplicações, em todas as células e grupos.
+- Membro autoriza a própria área, conforme `[Membro] Acesso à própria área`. Isolado, não concede liderança nem Secretaria.
 
 #### Scenario: Permissões acumuladas
 - **WHEN** uma pessoa com os perfis Líder e Secretaria consulta o detalhe de uma célula

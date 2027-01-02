@@ -202,6 +202,7 @@ export function Informacao({
                     )}
                     <Tooltip title="Editar">
                         <IconButton
+                            aria-label="Editar"
                             onClick={handleEditar}
                             sx={{
                                 color: theme.palette.common.white,

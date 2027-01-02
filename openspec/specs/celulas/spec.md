@@ -182,11 +182,15 @@ Ao criar conta, ou ao salvar o perfil de conta ainda sem cadastro ligado, o sist
 
 ### Requirement: [Membros] Cadastro de pessoa
 
-O cadastro MUST exigir nome, nascimento, e-mail, telefone, endereço, cargo e ministério. Na edição, só o nome é obrigatório. Quando informado, o e-mail precisa ser válido.
+O cadastro MUST exigir os campos da criação. Na edição, só o nome é obrigatório. E-mail informado precisa ser válido.
 
 - Valem `[Membros] Cadastro independente da conta` e `[Membros] Dados ministeriais e familiares`.
-- Sem célula informada, não há vínculo. Com célula, vale `[Vínculos] Papel inicial`.
-- Na criação, e-mail ou telefone informado que coincida com outro cadastro ativo não excluído MUST recusar a operação, com a mesma normalização de `[Membros] Associação da conta ao cadastro`. Coincidência só de nome não impede.
+- Sem célula, não há vínculo. Com célula, vale `[Vínculos] Papel inicial`.
+- Na criação, contato repetido em cadastro ativo MUST recusar, com a normalização de `[Membros] Associação da conta ao cadastro`. Só o nome repetido não impede.
+
+#### Scenario: Campos obrigatórios na criação
+- **WHEN** a liderança tenta cadastrar sem nome, nascimento, e-mail, telefone, endereço, cargo ou ministério
+- **THEN** o sistema recusa o cadastro.
 
 #### Scenario: Atualização de cadastro incompleto
 - **WHEN** a liderança corrige o nome de uma pessoa sem data de nascimento registrada
@@ -300,10 +304,13 @@ Em Membros, líder e auxiliar SHALL consultar as mesmas pessoas e ter as mesmas 
 
 Líder e auxiliar SHALL registrar acompanhamento pastoral na ficha de `[Membros] Pessoas acompanhadas pela célula`. A Secretaria segue `secretaria: [Membros] Acompanhamento pastoral`. Membro não registra.
 
-- Tipos: Visita, Ligação, Mensagem, Encontro, Oração ou Outro. Data é obrigatória; observações, opcionais.
-- A data não pode ser futura no fuso de São Paulo.
+- Data é obrigatória; observações, opcionais. A data não pode ser futura no fuso de São Paulo.
 - Vale `[Vínculos] Vínculo ativo` na célula do registro.
 - Consta na ficha, conta como presença e atualiza `[Central] Atenção pastoral`.
+
+#### Scenario: Tipo do acompanhamento
+- **WHEN** a liderança registra um acompanhamento
+- **THEN** o tipo é Visita, Ligação, Mensagem, Encontro, Oração ou Outro.
 
 #### Scenario: Registro pela liderança
 - **WHEN** o líder registra um acompanhamento de um membro da célula da sessão com data e tipo válidos
@@ -396,12 +403,16 @@ Quando a inscrição da pessoa no curso ligado ao passo passa a Concluído, o si
 
 ### Requirement: [Trajetória] Progressão entre fases
 
-O líder e o auxiliar SHALL registrar o progresso no cadastro ou na edição da pessoa em Membros. A ficha permite apenas consultar a trajetória definida em `secretaria: [Trajetória] Fases e passos`, com o progresso por fase. A própria pessoa consulta em `[Membro] Consulta da própria trajetória`.
+O líder e o auxiliar SHALL registrar o progresso no cadastro ou na edição em Membros. A ficha só consulta `secretaria: [Trajetória] Fases e passos`. A pessoa consulta em `[Membro] Consulta da própria trajetória`.
 
-- A data de conclusão identifica um passo concluído, conforme `[Trajetória] Registro das conclusões`.
-- Os passos podem ser marcados em qualquer ordem, mesmo com fases anteriores incompletas.
-- Passos sem fase constam à parte, depois das fases. Fase sem passos não consta.
-- Passo ligado a curso também pode ser concluído por `[Trajetória] Conclusão pelo curso ligado`.
+- Passo concluído identifica-se pela data, conforme `[Trajetória] Registro das conclusões`.
+- Os passos podem ser marcados em qualquer ordem, mesmo com fase anterior incompleta.
+- Passo ligado a curso também conclui por `[Trajetória] Conclusão pelo curso ligado`.
+
+#### Scenario: Passos sem fase e fase vazia
+- **GIVEN** uma trajetória com passo sem fase e uma fase sem passos
+- **WHEN** a liderança consulta a ficha
+- **THEN** o passo sem fase consta à parte, depois das fases, e a fase sem passos não consta.
 
 #### Scenario: Avanço entre fases
 - **WHEN** a pessoa conclui o último passo pendente de uma fase
@@ -419,10 +430,10 @@ O líder e o auxiliar SHALL registrar o progresso no cadastro ou na edição da 
 
 ### Requirement: [Trajetória] Registro das conclusões
 
-O sistema MUST alterar só as conclusões dos passos marcados ou desmarcados naquele cadastro ou edição. Passo marcado recebe a data do dia; desmarcado, perde a conclusão. As demais mantêm a data original. A conclusão automática pelo curso ligado segue `[Trajetória] Conclusão pelo curso ligado`.
+O sistema MUST alterar só as conclusões marcadas ou desmarcadas naquele cadastro ou edição. Marcado recebe a data do dia; desmarcado perde a conclusão. As demais mantêm a data original. Curso ligado segue `[Trajetória] Conclusão pelo curso ligado`.
 
-- Alterar um passo já excluído não tem efeito nem impede salvar os demais dados. Vale `secretaria: [Trajetória] Exclusão de passo`.
-- Se a trajetória não tiver passos ou não carregar, o sistema informa a situação.
+- Passo já excluído não muda e não impede salvar os demais dados. Vale `secretaria: [Trajetória] Exclusão de passo`.
+- Sem passos ou sem carga, o sistema informa a situação.
 
 #### Scenario: Trajetória indisponível durante a edição
 - **GIVEN** que não foi possível carregar a trajetória da pessoa
